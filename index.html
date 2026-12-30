@@ -1,0 +1,2296 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>קריירה מהפרופיל · What's your next career move?</title>
+    <meta name="description" content="הפרופיל שלך כבר יודע מה הצעד הבא שלך. מקצוע אחד ועסק אחד, תפורים עליך. Your profile already knows your next career move." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --bg-soft: #f2f3f7;
+        --surface: #ffffff;
+        --surface-2: #f6f7fb;
+        --ink: #161a2e;
+        --ink-soft: #4b5470;
+        --ink-faint: #7d869e;
+        --line: #d9dce8;
+        --yellow: #ffd21f;
+        --yellow-ink: #1b1437;
+        --primary: #2f3fc4;
+        --primary-ink: #ffffff;
+        --primary-soft: #e6e9fd;
+        --accent: #c2410c;
+        --accent-soft: #fdeadd;
+        --good: #0e7a5f;
+        --good-soft: #dcf2ea;
+        --warn: #8a5d00;
+        --warn-soft: #fdf0cd;
+        --radius: 20px;
+        --shadow: 6px 6px 0 rgba(22, 26, 46, 0.9);
+        --shadow-sm: 3px 3px 0 rgba(22, 26, 46, 0.9);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1120;
+          --bg-soft: #121830;
+          --surface: #171d36;
+          --surface-2: #1c2444;
+          --ink: #f0f2fb;
+          --ink-soft: #aeb7d2;
+          --ink-faint: #7f89a8;
+          --line: #2e3760;
+          --yellow: #ffd21f;
+          --yellow-ink: #1b1437;
+          --primary: #8b96ff;
+          --primary-ink: #10142e;
+          --primary-soft: #262e5e;
+          --accent: #fb923c;
+          --accent-soft: #3d2413;
+          --good: #4ade80;
+          --good-soft: #123526;
+          --warn: #fbbf24;
+          --warn-soft: #3a2f0d;
+          --shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+          --shadow-sm: 3px 3px 0 rgba(0, 0, 0, 0.55);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Heebo", "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 0 18px 70px; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Language bar ---------- */
+      .langbar { display: flex; justify-content: flex-end; padding: 14px 0 0; }
+      .lang-toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--surface); }
+      .lang-toggle button {
+        font: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer; border: none;
+        background: transparent; color: var(--ink); padding: 6px 18px; min-height: 2.4rem;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 26px 0 6px; text-align: start; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--yellow); color: var(--yellow-ink);
+        border: 2px solid var(--ink); border-radius: 999px;
+        font-weight: 800; font-size: 0.9rem; padding: 5px 15px;
+        box-shadow: var(--shadow-sm);
+      }
+      .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow-ink); }
+      h1.headline {
+        font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.08; font-weight: 900;
+        letter-spacing: -0.5px; margin: 22px 0 6px;
+      }
+      h1.headline .row { display: block; }
+      h1.headline .fresh { color: var(--primary); }
+      .hero .body-line { font-size: clamp(1.15rem, 3.4vw, 1.5rem); font-weight: 700; margin: 0 0 18px; color: var(--ink); }
+      .promo { font-size: 1.08rem; color: var(--ink-soft); max-width: 640px; margin: 0 0 8px; }
+      .promo b { color: var(--ink); }
+      .hero-cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 4px; }
+      .hero-card {
+        flex: 1 1 220px; border: 2px solid var(--ink); border-radius: var(--radius);
+        padding: 16px 18px; background: var(--surface); box-shadow: var(--shadow-sm);
+      }
+      .hero-card .k { font-weight: 900; font-size: 1.25rem; }
+      .hero-card p { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .hero-card.yellow { background: var(--yellow); color: var(--yellow-ink); }
+      .hero-card.yellow p { color: var(--yellow-ink); opacity: 0.85; }
+
+      /* ---------- Panels & forms ---------- */
+      .panel {
+        background: var(--surface); border: 2px solid var(--ink);
+        border-radius: calc(var(--radius) + 8px); box-shadow: var(--shadow);
+        padding: 26px 24px; margin-top: 28px;
+      }
+      .panel h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 900; line-height: 1.25; }
+      .panel .sub { color: var(--ink-soft); margin: 0 0 20px; font-size: 0.99rem; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+      .field { margin-bottom: 18px; }
+      .field label, .field .flabel { display: block; font-weight: 700; margin-bottom: 7px; font-size: 1rem; }
+      .field .opt { font-weight: 500; color: var(--ink-faint); font-size: 0.88rem; }
+      .field .hint { font-weight: 400; color: var(--ink-faint); font-size: 0.87rem; margin-top: 5px; }
+      input[type="text"], input[type="email"], select, textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 11px 14px;
+      }
+      textarea { min-height: 110px; resize: vertical; line-height: 1.55; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
+      .privacy-note {
+        display: flex; gap: 9px; align-items: flex-start; background: var(--good-soft);
+        border-radius: 12px; padding: 11px 14px; font-size: 0.92rem; margin-top: 6px;
+      }
+      .privacy-note svg { flex: 0 0 auto; margin-top: 3px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip-btn {
+        font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+        border: 2px solid var(--line); background: var(--surface-2); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; min-height: 2.75rem;
+        transition: border-color 0.15s, background 0.15s, color 0.15s;
+      }
+      .chip-btn:hover { border-color: var(--ink); }
+      .chip-btn[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); color: var(--yellow-ink); font-weight: 800; }
+      .chip-btn:focus-visible, .btn:focus-visible, a.btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .opt-group { margin-bottom: 24px; }
+      .opt-group .flabel { display: block; font-weight: 800; margin-bottom: 4px; font-size: 1.05rem; }
+      .opt-group .fsub { color: var(--ink-faint); font-size: 0.88rem; margin-bottom: 10px; }
+      .actions { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+      .btn {
+        font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; text-align: center;
+        border-radius: 14px; padding: 14px 22px; border: 2px solid var(--ink);
+        background: var(--yellow); color: var(--yellow-ink); box-shadow: var(--shadow-sm);
+        text-decoration: none; display: inline-block;
+      }
+      .btn:hover { filter: brightness(1.04); }
+      .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(22,26,46,0.9); }
+      .btn.primary { background: var(--primary); color: var(--primary-ink); }
+      .btn.secondary { background: var(--surface); color: var(--ink); box-shadow: none; font-size: 1rem; }
+      .btn.small { font-size: 0.95rem; padding: 9px 16px; min-height: 2.6rem; }
+      .error {
+        display: none; background: var(--accent-soft); color: var(--ink);
+        border: 1.5px solid var(--accent); border-radius: 12px; padding: 12px 16px; font-weight: 600;
+      }
+      .error.show { display: block; }
+      .step-tag {
+        display: inline-block; background: var(--primary-soft); color: var(--ink);
+        font-weight: 800; font-size: 0.85rem; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px;
+      }
+      .skip-zone {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 16px 18px; margin-bottom: 24px; background: var(--surface-2);
+      }
+      .skip-zone p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.93rem; }
+      .upload-preview { display: none; margin-top: 10px; }
+      .upload-preview.show { display: block; }
+      .upload-preview img { max-width: 220px; width: 100%; border-radius: 14px; border: 2px solid var(--ink); display: block; }
+      .upload-preview .row { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+      input[type="file"] { font: inherit; color: var(--ink-soft); }
+
+      /* ---------- Results ---------- */
+      .signals-box {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px;
+      }
+      .signals-box h3 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; }
+      .sig-group { margin-bottom: 10px; }
+      .sig-group .sg-label { font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); display: block; margin-bottom: 5px; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+      .tags .tag { background: var(--primary-soft); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; font-weight: 600; }
+      .tags .tag.good { background: var(--good-soft); }
+      .dir-card {
+        border: 2px solid var(--ink); border-radius: calc(var(--radius) + 8px);
+        background: var(--surface); box-shadow: var(--shadow);
+        padding: 26px 24px; margin-bottom: 24px;
+      }
+      .dir-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+      .dir-kicker { font-weight: 900; color: var(--accent); font-size: 0.95rem; margin-bottom: 2px; }
+      .dir-card h3 { margin: 0; font-size: 1.65rem; font-weight: 900; line-height: 1.2; }
+      .dir-card .tagline { color: var(--ink-soft); margin: 4px 0 0; font-size: 1rem; }
+      .match { text-align: center; min-width: 92px; }
+      .match .pct { font-size: 1.9rem; font-weight: 900; color: var(--primary); line-height: 1; }
+      .match .mlabel { font-size: 0.82rem; color: var(--ink-faint); font-weight: 600; }
+      .matchbar { height: 10px; background: var(--bg-soft); border-radius: 999px; margin: 16px 0 4px; overflow: hidden; border: 1px solid var(--line); }
+      .matchbar i { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+      .dir-card h4 { margin: 20px 0 8px; font-size: 1.05rem; font-weight: 800; }
+      .dir-card p { margin: 0 0 8px; }
+      .dir-card ul { margin: 0; padding-inline-start: 20px; }
+      .dir-card li { margin-bottom: 6px; }
+      .evidence { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+      .evidence .ev { background: var(--primary-soft); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; font-weight: 600; }
+      .license-note {
+        background: var(--warn-soft); border-radius: 12px; padding: 11px 15px; margin-top: 12px; font-size: 0.95rem;
+      }
+      .locked-box {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 18px 20px; margin-top: 18px; background: var(--surface-2);
+      }
+      .locked-box h4 { margin: 0 0 8px; }
+      .locked-box ul { margin: 0 0 6px; padding-inline-start: 20px; color: var(--ink-soft); }
+      .deep-body { margin-top: 6px; }
+      .ikigai { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+      @media (max-width: 640px) { .ikigai { grid-template-columns: 1fr; } }
+      .ikigai .ik { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 15px; }
+      .ikigai .ik b { display: block; font-size: 0.92rem; color: var(--primary); margin-bottom: 3px; }
+      .ikigai .ik p { font-size: 0.94rem; color: var(--ink-soft); margin: 0; }
+      .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .plan { grid-template-columns: 1fr; } }
+      .plan .step { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+      .plan .step b { display: block; color: var(--primary); margin-bottom: 4px; font-size: 0.92rem; }
+      .plan .step p { font-size: 0.93rem; color: var(--ink-soft); margin: 0; }
+      .verdict {
+        display: inline-block; font-weight: 900; border-radius: 999px; padding: 4px 14px;
+        background: var(--good-soft); border: 1.5px solid var(--good); font-size: 0.95rem;
+      }
+      .searchline {
+        display: flex; gap: 8px; align-items: stretch; margin-top: 10px;
+        background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px;
+      }
+      .searchline code { flex: 1; font-family: inherit; font-size: 0.95rem; align-self: center; word-break: break-word; }
+      .searchline button, .searchline a {
+        font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+        background: var(--surface); border: 1.5px solid var(--primary); color: var(--primary);
+        border-radius: 9px; padding: 6px 13px; min-height: 2.4rem; text-decoration: none;
+        display: inline-flex; align-items: center;
+      }
+      .week-list { list-style: none; margin: 0; padding: 0; }
+      .week-list li {
+        display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px;
+      }
+      .week-list .wk {
+        flex: 0 0 auto; background: var(--primary); color: var(--primary-ink);
+        font-weight: 800; font-size: 0.82rem; border-radius: 8px; padding: 2px 9px; margin-top: 2px;
+      }
+      .share-caption {
+        width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink);
+        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; min-height: 170px; direction: rtl; text-align: start;
+      }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .btn-row .btn { flex: 1 1 180px; }
+      .unlocked-banner {
+        background: var(--good-soft); border: 1.5px solid var(--good); border-radius: 14px;
+        padding: 13px 17px; font-weight: 700; margin-bottom: 20px;
+      }
+      .published-list { list-style: none; margin: 0; padding: 0; }
+      .published-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .published-list li:last-child { border-bottom: none; }
+      .published-list .pname { font-weight: 800; }
+      .published-list .pdirs { color: var(--ink-soft); font-size: 0.94rem; }
+
+      /* ---------- Info sections ---------- */
+      .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+      @media (max-width: 720px) { .how-grid { grid-template-columns: 1fr; } }
+      .how-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--surface-2); }
+      .how-card .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--ink); color: var(--bg); font-weight: 900; font-size: 0.95rem; margin-bottom: 8px;
+      }
+      .how-card b { display: block; font-size: 1.02rem; margin-bottom: 3px; }
+      .how-card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+      .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+      @media (max-width: 640px) { .price-grid { grid-template-columns: 1fr; } }
+      .price-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; background: var(--surface); }
+      .price-card.deep { background: var(--yellow); color: var(--yellow-ink); box-shadow: var(--shadow-sm); }
+      .price-card .p-title { font-weight: 900; font-size: 1.15rem; }
+      .price-card .p-price { font-weight: 900; font-size: 1.9rem; line-height: 1.15; margin: 4px 0; }
+      .price-card .p-tag { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 10px; }
+      .price-card.deep .p-tag { color: var(--yellow-ink); opacity: 0.85; }
+      .price-card ul { margin: 0; padding-inline-start: 20px; font-size: 0.96rem; }
+      .price-card li { margin-bottom: 5px; }
+      .price-badge {
+        display: inline-block; background: var(--ink); color: var(--bg);
+        font-weight: 800; font-size: 0.8rem; border-radius: 999px; padding: 2px 11px; margin-bottom: 8px;
+      }
+      .toast {
+        position: fixed; inset-inline: 0; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
+        margin: 0 auto; width: fit-content; max-width: 90vw;
+        background: var(--ink); color: var(--bg); font-weight: 700;
+        padding: 11px 22px; border-radius: 999px;
+        opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 50; text-align: center;
+      }
+      .toast.show { opacity: 1; }
+      footer { margin-top: 44px; color: var(--ink-faint); font-size: 0.88rem; text-align: center; }
+      @media print {
+        .panel.form-panel, .langbar, .btn-row, .toast, #share-panel, #feedback-panel { display: none !important; }
+        body { background: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="langbar">
+        <div class="lang-toggle" role="group" aria-label="Language / שפה">
+          <button type="button" id="lang-he" aria-pressed="true">עברית</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">לשנה החדשה · עובד גם מאינסטגרם · גם פרופיל סגור</span></span>
+        <h1 class="headline" dir="ltr" style="text-align:start">
+          <span class="row">What's your next career move?</span>
+          <span class="row fresh">New year. Start fresh.</span>
+        </h1>
+        <p class="body-line" dir="ltr" style="text-align:start">Your profile already knows. Let the algorithm show you.</p>
+        <p class="promo" data-i18n-html="promoHtml">הפרופיל שלך אומר מה אתה הכי אוהב, איפה ה־<b>passion</b> שלך ומה תחומי העניין שלך. בעזרת אלגוריתם חכם שבניתי, הוא יכול להציע לך את המקצוע הבא שלך, או עסק שתפור עליך. נסה את זה, או שתף. אולי זה יכול לעזור למישהו לשנה החדשה.</p>
+        <div class="hero-cards">
+          <div class="hero-card">
+            <div class="k" data-i18n="heroProf">המקצוע הבא שלך</div>
+            <p data-i18n="heroProfSub">שדרוג ממה שאתה עושה היום, מבוסס על מה שהפרופיל שלך כבר מראה.</p>
+          </div>
+          <div class="hero-card yellow">
+            <div class="k" data-i18n="heroBiz">עסק שתפור עליך</div>
+            <p data-i18n="heroBizSub">עסק פרטי אחד שיושב בדיוק על היכולות ותחומי העניין שלך.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= STEP 0: ENTRY ================= -->
+      <section class="panel form-panel" id="entry-panel" aria-labelledby="h-entry">
+        <span class="step-tag" data-i18n="step0Tag">מתחילים כאן</span>
+        <h2 id="h-entry" data-i18n="entryTitle">שם, אימייל ופרופיל. זה הכול</h2>
+        <p class="sub" data-i18n="entrySub">בלי סיסמה ובלי להיכנס לחשבון שלך. הפרופיל סגור? מעולה, שישאר סגור.</p>
+        <div class="grid2">
+          <div class="field">
+            <label for="f-name" data-i18n="nameLabel">איך קוראים לך?</label>
+            <input type="text" id="f-name" data-i18n-ph="namePh" placeholder="שם פרטי מספיק" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="emailLabel">אימייל</label>
+            <input type="email" id="f-email" placeholder="you@example.com" autocomplete="email" dir="ltr" style="text-align:start" />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="f-ig"><span data-i18n="igLabel">האינסטגרם שלך</span> <span class="opt" data-i18n="optional">(לא חובה)</span></label>
+            <input type="text" id="f-ig" placeholder="@username" autocomplete="off" dir="ltr" style="text-align:start" />
+          </div>
+          <div class="field">
+            <label for="f-invite"><span data-i18n="inviteLabel">קוד הזמנה מחבר</span> <span class="opt" data-i18n="optional2">(לא חובה)</span></label>
+            <input type="text" id="f-invite" placeholder="" autocomplete="off" />
+          </div>
+        </div>
+        <div class="privacy-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="closedNote">הפרופיל סגור? שישאר סגור. לא מבקשים סיסמה ולא נכנסים לחשבון. בשלב הבא אפשר להעלות צילום מסך מהפרופיל, להדביק ביו, או לענות רק על שאלות הקשה. הכול רץ בדפדפן שלך, והנתונים האישיים לא מתפרסמים אף פעם.</span>
+        </div>
+        <div class="actions">
+          <div class="error" id="entry-error" role="alert"></div>
+          <button type="button" class="btn" id="start-btn" data-i18n="discover">לגלות את שני הכיוונים שלי</button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 1: WIZARD ================= -->
+      <section class="panel form-panel" id="wizard-panel" hidden aria-labelledby="h-wizard">
+        <span class="step-tag" data-i18n="stepOf">שלב 1 מתוך 2</span>
+        <h2 id="h-wizard"></h2>
+        <p class="sub" data-i18n="wizSub">לא חופרים. שתי שאלות הקשה מהירות מעולם הקואצ'ינג, או דלג וקבל תוצאה מיד מהפרופיל. אפשר להשלים ולדייק גם אחרי התוצאה.</p>
+
+        <div class="skip-zone">
+          <button type="button" class="btn primary" id="skip-btn" data-i18n="skipBtn">דלג על השאלות. תוצאה מיד</button>
+          <p id="skip-note"></p>
+        </div>
+
+        <div class="opt-group">
+          <span class="flabel" data-i18n="qEnergy">1 · מה מטעין אותך באנרגיה?</span>
+          <div class="fsub" data-i18n="pickTwo">אפשר לבחור עד שניים</div>
+          <div class="chips" id="q-energy" data-max="2"></div>
+        </div>
+
+        <div class="opt-group">
+          <span class="flabel" data-i18n="qStyle">2 · איזה סגנון עבודה מתאים לך?</span>
+          <div class="chips" id="q-style" data-max="1"></div>
+        </div>
+
+        <div class="opt-group">
+          <span class="flabel" data-i18n="qInterests">3 · מה רואים בפרופיל שלך? תחומי העניין שלך</span>
+          <div class="fsub" data-i18n="pickMany">אפשר לבחור כמה שרוצים. זה מה שהאלגוריתם חוצה עם שוק העבודה</div>
+          <div class="chips" id="q-interests" data-max="99"></div>
+        </div>
+
+        <div class="field">
+          <span class="flabel" data-i18n="closedTitle">הפרופיל סגור? שישאר סגור.</span>
+          <p class="sub" style="margin-bottom:12px" data-i18n="closedSub">לדיוק גבוה יותר אפשר להעלות צילום מסך מהפרופיל או להדביק את הביו וכמה כיתובי פוסטים. צילום המסך נשאר במכשיר שלך בלבד, לא נשלח לשום מקום ולא מתפרסם.</p>
+          <label for="f-shot" data-i18n="uploadLabel">העלאת צילום מסך מהפרופיל (לא חובה)</label>
+          <input type="file" id="f-shot" accept="image/png,image/jpeg,image/webp" />
+          <div class="upload-preview" id="shot-preview">
+            <img id="shot-img" alt="" />
+            <div class="row">
+              <span data-i18n="imgReady">צילום המסך מוכן. הוא נשאר אצלך במכשיר.</span>
+              <button type="button" class="btn secondary small" id="shot-remove" data-i18n="remove">הסרה</button>
+            </div>
+          </div>
+          <div class="error" id="shot-error" role="alert" style="margin-top:10px"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-bio" data-i18n="bioLabel">או הדבק את הביו וכמה כיתובי פוסטים</label>
+          <textarea id="f-bio" data-i18n-ph="bioPh" placeholder="הביו שלך מהאינסטגרם, כמו שהוא. אפשר להוסיף גם: מה אתה עושה היום, במה אתה טוב, ומה אתה אוהב לעשות."></textarea>
+          <div class="hint" data-i18n="bioHint">ככל שיש יותר חומר אמיתי מהפרופיל, ההתאמה חדה יותר. הטקסט לא יוצא מהדפדפן שלך.</div>
+        </div>
+
+        <div class="actions">
+          <div class="error" id="wiz-error" role="alert"></div>
+          <button type="button" class="btn" id="suggest-btn" data-i18n="suggestBtn">הצע לי שני כיוונים</button>
+        </div>
+      </section>
+
+      <!-- ================= RESULTS ================= -->
+      <section id="results" hidden aria-labelledby="h-results">
+        <div class="panel">
+          <span class="step-tag" data-i18n="step2Tag">שלב 2 מתוך 2 · התוצאה</span>
+          <h2 id="h-results"></h2>
+          <p class="sub" id="results-sub"></p>
+          <div id="unlocked-slot"></div>
+          <div id="signals-slot"></div>
+          <div id="directions-slot"></div>
+          <div id="ikigai-slot"></div>
+        </div>
+
+        <!-- Share gate / deep unlock -->
+        <div class="panel" id="share-panel">
+          <h2 data-i18n="shareTitle">גרסת העומק: למה, ואיך בונים את זה</h2>
+          <p class="sub" data-i18n="shareSub">שני הרעיונות והציונים חינם. גרסת העומק תעלה 250 ש״ח, אבל כרגע היא בחינם ולא נגבה שום סכום. כדי לפתוח אותה מפרסמים את השירות, לא את הנתונים שלך, בפוסט בפרופיל האינסטגרם שלך.</p>
+          <div id="share-locked">
+            <label for="share-caption" data-i18n="captionLabel" style="font-weight:700;display:block;margin-bottom:7px">הכיתוב המוכן לאינסטגרם</label>
+            <textarea class="share-caption" id="share-caption" readonly></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn secondary" id="copy-caption-btn" data-i18n="copyCaption">העתקת הכיתוב</button>
+              <a class="btn secondary" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i18n="openIg">פתיחת אינסטגרם</a>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="confirm-share-btn" data-i18n="confirmShare">פרסמתי בפרופיל. פתחו לי את גרסת העומק</button>
+            </div>
+            <p class="hint" style="color:var(--ink-faint);font-size:0.88rem" data-i18n="shareHonest">לא מבקשים סיסמה ולא נכנסים לחשבון האינסטגרם שלך. האישור הוא על המילה שלך. מה שמתפרסם הוא רק השירות, אף פעם לא הנתונים האישיים שלך.</p>
+          </div>
+          <div id="share-open" hidden>
+            <div class="unlocked-banner" data-i18n="unlockedBanner">תודה שפרסמת בפרופיל. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.</div>
+          </div>
+        </div>
+
+        <!-- Stage two -->
+        <div class="panel" id="stage2-panel" hidden>
+          <span class="step-tag" data-i18n="stage2Tag">שלב שני</span>
+          <h2 data-i18n="stage2Title">בונים את הכיוון ובודקים היתכנות</h2>
+          <p class="sub" id="stage2-sub"></p>
+          <div id="stage2-body"></div>
+        </div>
+
+        <!-- Not satisfied -->
+        <div class="panel" id="refine-panel">
+          <h2 data-i18n="refineTitle">לא התאים? לא מתחילים מחדש</h2>
+          <p class="sub" data-i18n="refineSub">סמנו מה לא התאים, וקבלו שני כיוונים חלופיים, מקצוע ועסק, על בסיס אותו פרופיל.</p>
+          <div class="opt-group">
+            <span class="flabel" data-i18n="refineQ">מה לא התאים בתוצאה?</span>
+            <div class="chips" id="q-refine" data-max="3"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="refine-btn" data-i18n="refineBtn">תנו לי שני כיוונים אחרים</button>
+          </div>
+          <p class="hint" id="refine-note" style="color:var(--ink-faint);font-size:0.9rem;margin-top:10px"></p>
+        </div>
+
+        <!-- Feedback -->
+        <div class="panel" id="feedback-panel">
+          <h2 data-i18n="fbTitle">רגע של פידבק קצר</h2>
+          <p class="sub" data-i18n="fbSub">עבד לך? אהבת? משהו לשפר? שלוש הקשות, וזה עוזר מאוד לשפר את האלגוריתם.</p>
+          <div class="opt-group">
+            <span class="flabel" data-i18n="fbWorkedQ">עבד לך?</span>
+            <div class="chips" id="fb-worked" data-max="1">
+              <button type="button" class="chip-btn" data-val="yes" aria-pressed="false" data-i18n="fbWorked">עבד לי</button>
+              <button type="button" class="chip-btn" data-val="no" aria-pressed="false" data-i18n="fbNotWorked">לא עבד לי</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="flabel" data-i18n="fbLikedQ">אהבת את התוצאה?</span>
+            <div class="chips" id="fb-liked" data-max="1">
+              <button type="button" class="chip-btn" data-val="yes" aria-pressed="false" data-i18n="fbLiked">אהבתי</button>
+              <button type="button" class="chip-btn" data-val="no" aria-pressed="false" data-i18n="fbNotLiked">לא אהבתי</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fb-improve" data-i18n="fbImproveLabel">מה לשפר? (לא חובה)</label>
+            <input type="text" id="fb-improve" data-i18n-ph="fbImprovePh" placeholder="במשפט אחד: מה היה חסר, מה לדייק" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="fb-copy-btn" data-i18n="fbCopy">העתקת הפידבק</button>
+            <button type="button" class="btn" id="fb-facebook-btn" data-i18n="fbFacebook">לשלוח הודעה בפייסבוק לנדב</button>
+          </div>
+          <p class="hint" id="fb-note" style="color:var(--ink-faint);font-size:0.9rem;margin-top:10px"></p>
+        </div>
+
+        <!-- Publish (opt-in only) -->
+        <div class="panel" id="publish-panel">
+          <h2 data-i18n="publishTitle">פרסום. נפרד לגמרי מהשיתוף</h2>
+          <p class="sub" id="publish-text"></p>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="publish-btn"></button>
+            <button type="button" class="btn secondary" id="restart-btn" data-i18n="newAnalysis">ניתוח חדש</button>
+          </div>
+          <div id="published-slot" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="panel" aria-labelledby="h-how">
+        <h2 id="h-how" data-i18n="howTitle">איך זה עובד</h2>
+        <p class="sub" data-i18n="howSub">ההסבר המלא, מתחת לטופס, כמו שצריך.</p>
+        <div class="how-grid">
+          <div class="how-card"><span class="num">1</span><b data-i18n="how1H">שם ופרופיל</b><p data-i18n="how1P">בלי סיסמה ובלי להיכנס לחשבון. הפרופיל סגור? שישאר סגור. צילום מסך, ביו, או רק שאלות הקשה. אפשר גם לדלג על הכול ולקבל תוצאה מיד.</p></div>
+          <div class="how-card"><span class="num">2</span><b data-i18n="how2H">שני כיוונים שהם שדרוג</b><p data-i18n="how2P">מקצוע אחד ועסק פרטי אחד. לא אותו תפקיד בענף אחר ולא מיפוי תחביב פשוט: אוהב ים זה לא מוכר דגים. חסר רישיון, כמו יאכטה או טייס? זה צעד ראשון בדרך, לא חסם.</p></div>
+          <div class="how-card"><span class="num">3</span><b data-i18n="how3H">רוצים עומק? כרגע בחינם</b><p data-i18n="how3P">גרסת העומק מסבירה למה כל כיוון מתאים לך, נותנת צעדים ראשונים, ובשלב שני בודקת היתכנות מול משרות קיימות ובונה תוכנית שבועית. היא תעלה 250 ש״ח. כרגע נפתחת בשיתוף המוצר בפרופיל שלך.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= PRICING ================= -->
+      <section class="panel" aria-labelledby="h-pricing">
+        <h2 id="h-pricing" data-i18n="pricingTitle">הכול חינם עכשיו. העומק יעלה 250 ש״ח</h2>
+        <p class="sub" data-i18n="pricingSub">מתחילים חינם: שם ופרופיל, ומקבלים שני רעיונות. גרסת העומק, שתעלה 250 ש״ח, פתוחה כרגע בחינם למי שמשתף את המוצר בפרופיל.</p>
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="p-title" data-i18n="freeTitle">הגרסה החינמית</div>
+            <div class="p-price" data-i18n="freePrice">חינם</div>
+            <div class="p-tag" data-i18n="freeTag">שני הרעיונות שלך, בדקה</div>
+            <ul id="free-features"></ul>
+          </div>
+          <div class="price-card deep">
+            <span class="price-badge" data-i18n="deepBadge">בחינם בבטא</span>
+            <div class="p-title" data-i18n="deepTitle">גרסת העומק</div>
+            <div class="p-price" data-i18n="deepPrice">חינם עכשיו</div>
+            <div class="p-tag" data-i18n="deepTag">תעלה 250 ש״ח. כרגע נפתחת בשיתוף המוצר בפרופיל שלך</div>
+            <ul id="deep-features"></ul>
+          </div>
+        </div>
+        <p style="margin:16px 0 0;color:var(--ink-soft);font-size:0.95rem" data-i18n="pricingNote">חשוב: בגרסה הזו אין תשלום פעיל ולא נגבה ממך שום סכום. הנתונים האישיים שלך לא מתפרסמים אף פעם. רק השירות משותף.</p>
+      </section>
+
+      <footer data-i18n="footer">קריירה מהפרופיל · אתר עצמאי, רץ כולו בדפדפן שלך · ההמלצות הן נקודת פתיחה לחשיבה, לא תחליף לייעוץ קריירה אישי.</footer>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      /* =====================================================================
+         קריירה מהפרופיל — standalone external site.
+         Everything runs in the visitor's browser: no server calls, no model
+         calls, no Muse credits. Nothing the visitor types leaves the device.
+         ===================================================================== */
+
+      /* ---------------- Language ----------------
+         Israel (Asia/Jerusalem timezone or a Hebrew browser) sees Hebrew,
+         everyone else sees English. The toggle switches manually. */
+      var lang = "he";
+      function detectLang() {
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+          if (tz === "Asia/Jerusalem") return "he";
+          var nav = (navigator.language || "en").toLowerCase();
+          if (nav.indexOf("he") === 0 || nav.indexOf("iw") === 0) return "he";
+          return "en";
+        } catch (e) { return "he"; }
+      }
+
+      var PROMO_HE = [
+        "What's your next career move?",
+        "New year. Start fresh.",
+        "Your profile already knows. Let the algorithm show you.",
+        "",
+        "הפרופיל שלך אומר מה אתה הכי אוהב, איפה ה־passion שלך ומה תחומי העניין שלך.",
+        "בעזרת אלגוריתם חכם שבניתי, הוא יכול להציע לך את המקצוע הבא שלך, או עסק שתפור עליך.",
+        "שני רעיונות חינם. רוצה לדעת למה ואיך בונים את זה? גרסת העומק תעלה 250 ש״ח. כרגע היא בחינם, רק משתפים את המוצר בפרופיל.",
+        "",
+        "נסה את זה, או שתף. אולי זה יכול לעזור למישהו לשנה החדשה.",
+        "הקישור בפרופיל שלי.",
+        "#קריירהמהפרופיל #NextCareerMove #שנהחדשה"
+      ].join("\n");
+      var PROMO_EN = [
+        "What's your next career move?",
+        "New year. Start fresh.",
+        "Your profile already knows. Let the algorithm show you.",
+        "",
+        "Your profile shows what you love most, where your passion is, and what you are into.",
+        "With a smart algorithm I built, it can suggest your next profession, or a business made for you.",
+        "Two ideas, free. Want to know why, and how to build it? The deep version will cost 250 ILS. Right now it is free, just post the product on your profile.",
+        "",
+        "Try it, or share it. It might help someone start the new year.",
+        "Link in my profile.",
+        "#NextCareerMove #NewYear #CareerChange"
+      ].join("\n");
+
+      var I18N = {
+        he: {
+          heroBadge: "לשנה החדשה · עובד גם מאינסטגרם · גם פרופיל סגור",
+          promoHtml: "הפרופיל שלך אומר מה אתה הכי אוהב, איפה ה־<b>passion</b> שלך ומה תחומי העניין שלך. בעזרת אלגוריתם חכם שבניתי, הוא יכול להציע לך את המקצוע הבא שלך, או עסק שתפור עליך. נסה את זה, או שתף. אולי זה יכול לעזור למישהו לשנה החדשה.",
+          heroProf: "המקצוע הבא שלך",
+          heroProfSub: "שדרוג ממה שאתה עושה היום, מבוסס על מה שהפרופיל שלך כבר מראה.",
+          heroBiz: "עסק שתפור עליך",
+          heroBizSub: "עסק פרטי אחד שיושב בדיוק על היכולות ותחומי העניין שלך.",
+          step0Tag: "מתחילים כאן",
+          entryTitle: "שם, אימייל ופרופיל. זה הכול",
+          entrySub: "בלי סיסמה ובלי להיכנס לחשבון שלך. הפרופיל סגור? מעולה, שישאר סגור.",
+          nameLabel: "איך קוראים לך?",
+          namePh: "שם פרטי מספיק",
+          emailLabel: "אימייל",
+          igLabel: "האינסטגרם שלך",
+          optional: "(לא חובה)",
+          optional2: "(לא חובה)",
+          inviteLabel: "קוד הזמנה מחבר",
+          closedNote: "הפרופיל סגור? שישאר סגור. לא מבקשים סיסמה ולא נכנסים לחשבון. בשלב הבא אפשר להעלות צילום מסך מהפרופיל, להדביק ביו, או לענות רק על שאלות הקשה. הכול רץ בדפדפן שלך, והנתונים האישיים לא מתפרסמים אף פעם.",
+          discover: "לגלות את שני הכיוונים שלי",
+          stepOf: "שלב 1 מתוך 2",
+          wizTitle: function (n) { return "שתי הקשות וזהו" + (n ? ", " + n : ""); },
+          wizSub: "לא חופרים. שתי שאלות הקשה מהירות מעולם הקואצ'ינג, או דלג וקבל תוצאה מיד מהפרופיל. אפשר להשלים ולדייק גם אחרי התוצאה.",
+          skipBtn: "דלג על השאלות. תוצאה מיד",
+          skipNote: function (ig) { return "מהשם" + (ig ? " ומהאינסטגרם" : "") + " בלבד. אחרי התוצאה אפשר לחזור לשאלות ולדייק."; },
+          qEnergy: "1 · מה מטעין אותך באנרגיה?",
+          pickTwo: "אפשר לבחור עד שניים",
+          qStyle: "2 · איזה סגנון עבודה מתאים לך?",
+          qInterests: "3 · מה רואים בפרופיל שלך? תחומי העניין שלך",
+          pickMany: "אפשר לבחור כמה שרוצים. זה מה שהאלגוריתם חוצה עם שוק העבודה",
+          closedTitle: "הפרופיל סגור? שישאר סגור.",
+          closedSub: "לדיוק גבוה יותר אפשר להעלות צילום מסך מהפרופיל או להדביק את הביו וכמה כיתובי פוסטים. צילום המסך נשאר במכשיר שלך בלבד, לא נשלח לשום מקום ולא מתפרסם.",
+          uploadLabel: "העלאת צילום מסך מהפרופיל (לא חובה)",
+          imgReady: "צילום המסך מוכן. הוא נשאר אצלך במכשיר.",
+          remove: "הסרה",
+          bioLabel: "או הדבק את הביו וכמה כיתובי פוסטים",
+          bioPh: "הביו שלך מהאינסטגרם, כמו שהוא. אפשר להוסיף גם: מה אתה עושה היום, במה אתה טוב, ומה אתה אוהב לעשות.",
+          bioHint: "ככל שיש יותר חומר אמיתי מהפרופיל, ההתאמה חדה יותר. הטקסט לא יוצא מהדפדפן שלך.",
+          suggestBtn: "הצע לי שני כיוונים",
+          step2Tag: "שלב 2 מתוך 2 · התוצאה",
+          resultsTitle: function (n) { return "שני הכיוונים של " + n; },
+          resultsSubPrivate: "התוצאה פרטית. רק אתה רואה אותה, ושום נתון אישי לא פורסם.",
+          resultsSubAlt: "הכיוונים עודכנו לפי המשוב שלך. אלה החלופות החדשות:",
+          shareTitle: "גרסת העומק: למה, ואיך בונים את זה",
+          shareSub: "שני הרעיונות והציונים חינם. גרסת העומק תעלה 250 ש״ח, אבל כרגע היא בחינם ולא נגבה שום סכום. כדי לפתוח אותה מפרסמים את השירות, לא את הנתונים שלך, בפוסט בפרופיל האינסטגרם שלך.",
+          captionLabel: "הכיתוב המוכן לאינסטגרם",
+          copyCaption: "העתקת הכיתוב",
+          openIg: "פתיחת אינסטגרם",
+          confirmShare: "פרסמתי בפרופיל. פתחו לי את גרסת העומק",
+          shareHonest: "לא מבקשים סיסמה ולא נכנסים לחשבון האינסטגרם שלך. האישור הוא על המילה שלך. מה שמתפרסם הוא רק השירות, אף פעם לא הנתונים האישיים שלך.",
+          unlockedBanner: "תודה שפרסמת בפרופיל. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.",
+          stage2Tag: "שלב שני",
+          stage2Title: "בונים את הכיוון ובודקים היתכנות",
+          stage2Sub: function (name) { return "הכיוון שנבחר: " + name + ". ככה בודקים שהוא אמיתי, וככה בונים אותו שבוע אחרי שבוע."; },
+          refineTitle: "לא התאים? לא מתחילים מחדש",
+          refineSub: "סמנו מה לא התאים, וקבלו שני כיוונים חלופיים, מקצוע ועסק, על בסיס אותו פרופיל.",
+          refineQ: "מה לא התאים בתוצאה?",
+          refineBtn: "תנו לי שני כיוונים אחרים",
+          refineNeed: "סמנו לפחות דבר אחד שלא התאים, כדי שנדע לאן לכוון את החלופות.",
+          refineDone: "הנה שני כיוונים חלופיים, בלי להתחיל מחדש. גללו למעלה לתוצאה.",
+          fbTitle: "רגע של פידבק קצר",
+          fbSub: "עבד לך? אהבת? משהו לשפר? שלוש הקשות, וזה עוזר מאוד לשפר את האלגוריתם.",
+          fbWorkedQ: "עבד לך?",
+          fbWorked: "עבד לי",
+          fbNotWorked: "לא עבד לי",
+          fbLikedQ: "אהבת את התוצאה?",
+          fbLiked: "אהבתי",
+          fbNotLiked: "לא אהבתי",
+          fbImproveLabel: "מה לשפר? (לא חובה)",
+          fbImprovePh: "במשפט אחד: מה היה חסר, מה לדייק",
+          fbCopy: "העתקת הפידבק",
+          fbFacebook: "לשלוח הודעה בפייסבוק לנדב",
+          fbCopied: "הפידבק הועתק. תודה, זה עוזר לשפר את האלגוריתם.",
+          fbFacebookDone: "ההודעה הועתקה. נפתח פייסבוק, הדבק אותה בהודעה לנדב.",
+          fbCompose: function (w, l, imp) { return "היי נדב, ניסיתי את \"קריירה מהפרופיל\". " + w + " " + l + (imp ? " מה לשפר: " + imp : ""); },
+          fbWorkedTxt: "עבד לי.",
+          fbNotWorkedTxt: "לא עבד לי.",
+          fbLikedTxt: "אהבתי את התוצאה.",
+          fbNotLikedTxt: "לא אהבתי את התוצאה.",
+          publishTitle: "פרסום. נפרד לגמרי מהשיתוף",
+          publishOffTxt: "פרסום השירות באינסטגרם לא פרסם שום נתון עליך. פרסום כאן הוא בחירה נפרדת שלך: רק השם ושני הכיוונים יופיעו ברשימה הציבורית בעמוד הזה. בלי אימייל, בלי טקסט פרופיל, בלי צילום מסך ובלי תשובות.",
+          publishOnTxt: "הדוח מפורסם בעמוד הזה: השם שלך ושני הכיוונים מופיעים ברשימה הציבורית. האימייל, טקסט הפרופיל, צילום המסך והתשובות נשארים פרטיים תמיד.",
+          publishBtn: "לפרסם את שני הכיוונים",
+          unpublishBtn: "להסיר מהפרסום",
+          publishedTitle: "פורסמו על ידי בעליהם",
+          newAnalysis: "ניתוח חדש",
+          howTitle: "איך זה עובד",
+          howSub: "ההסבר המלא, מתחת לטופס, כמו שצריך.",
+          how1H: "שם ופרופיל",
+          how1P: "בלי סיסמה ובלי להיכנס לחשבון. הפרופיל סגור? שישאר סגור. צילום מסך, ביו, או רק שאלות הקשה. אפשר גם לדלג על הכול ולקבל תוצאה מיד.",
+          how2H: "שני כיוונים שהם שדרוג",
+          how2P: "מקצוע אחד ועסק פרטי אחד. לא אותו תפקיד בענף אחר ולא מיפוי תחביב פשוט: אוהב ים זה לא מוכר דגים. חסר רישיון, כמו יאכטה או טייס? זה צעד ראשון בדרך, לא חסם.",
+          how3H: "רוצים עומק? כרגע בחינם",
+          how3P: "גרסת העומק מסבירה למה כל כיוון מתאים לך, נותנת צעדים ראשונים, ובשלב שני בודקת היתכנות מול משרות קיימות ובונה תוכנית שבועית. היא תעלה 250 ש״ח. כרגע נפתחת בשיתוף המוצר בפרופיל שלך.",
+          pricingTitle: "הכול חינם עכשיו. העומק יעלה 250 ש״ח",
+          pricingSub: "מתחילים חינם: שם ופרופיל, ומקבלים שני רעיונות. גרסת העומק, שתעלה 250 ש״ח, פתוחה כרגע בחינם למי שמשתף את המוצר בפרופיל.",
+          freeTitle: "הגרסה החינמית",
+          freePrice: "חינם",
+          freeTag: "שני הרעיונות שלך, בדקה",
+          deepTitle: "גרסת העומק",
+          deepPrice: "חינם עכשיו",
+          deepTag: "תעלה 250 ש״ח. כרגע נפתחת בשיתוף המוצר בפרופיל שלך",
+          deepBadge: "בחינם בבטא",
+          pricingNote: "חשוב: בגרסה הזו אין תשלום פעיל ולא נגבה ממך שום סכום. הנתונים האישיים שלך לא מתפרסמים אף פעם. רק השירות משותף.",
+          freeFeatures: ["שם ופרופיל. גם אינסטגרם סגור עובד", "שני רעיונות: מקצוע אחד ועסק פרטי אחד", "ציון התאמה לכל רעיון", "דיוק חוזר אם התוצאה לא התאימה"],
+          deepFeatures: ["ניתוח מעמיק: למה האלגוריתם חושב ככה, עם ראיות מהפרופיל", "האפסייד של כל כיוון מול המקום שלך היום", "יום בחיים האלה, וצעדים ראשונים לבנייה", "איך נכנס כסף, סיכונים, וניסוי אימות לשבועיים", "האיקיגאי שלך: מה אתה אוהב, במה אתה טוב, על מה ישלמו לך", "שלב שני: היתכנות מול משרות קיימות ותוכנית בנייה שבועית"],
+          footer: "קריירה מהפרופיל · אתר עצמאי, רץ כולו בדפדפן שלך · ההמלצות הן נקודת פתיחה לחשיבה, לא תחליף לייעוץ קריירה אישי.",
+          errName: "רק שם פרטי, וזהו, מתחילים.",
+          errEmail: "צריך אימייל תקין כדי להמשיך. האימייל נשאר פרטי ולא מתפרסם.",
+          errMaterial: "כדי שהתוצאה תהיה אישית באמת צריך קצת חומר: בחרו לפחות שני תחומי עניין, או הדביקו כמה שורות מהביו או מהפרופיל. או פשוט לחצו על דילוג לתוצאה מהשם והפרופיל בלבד.",
+          errImg: "לא הצלחנו לקרוא את התמונה הזו. נסו צילום מסך רגיל (PNG או JPG), או הדביקו את הביו במקום.",
+          signalsTitle: "מה הפרופיל והתשובות מספרים",
+          sigInterests: "תחומי עניין",
+          sigEnergy: "מה מטעין אותך",
+          sigStyle: "סגנון עבודה",
+          sigFromText: "זוהה מהטקסט שלך",
+          confidence: function (n) { return "ביטחון הניתוח " + n + "/100. ככל שיש יותר חומר מהפרופיל, הביטחון עולה."; },
+          profKind: "המקצוע שלך",
+          bizKind: "העסק הפרטי שלך",
+          matchLabel: "התאמה לפרופיל",
+          whyFit: "למה זה מתאים לך",
+          whyFitLocked: "למה זה מתאים לך, עם ראיות מהפרופיל. בגרסת העומק (כרגע בחינם)",
+          evidenceFrom: "סימנים מהפרופיל ומהתשובות שלך:",
+          pickedByAnswers: "הכיוון נבחר לפי תחומי העניין והתשובות שלך.",
+          upsideLabel: "האפסייד. למה זה שדרוג:",
+          leverageLabel: "המנוף שלך:",
+          marketLabel: "למה השוק רוצה את זה עכשיו:",
+          dayInLife: "יום בחיים האלה:",
+          licenseLabel: "רישיון בדרך, לא חסם:",
+          firstSteps: "צעדים ראשונים לשבוע הקרוב",
+          skillsToBuild: "כישורים לבנות",
+          incomePath: "איך נכנס כסף",
+          risks: "סיכונים",
+          validation: "ניסוי אימות לשבועיים:",
+          ikigaiTitle: "האיקיגאי שלך",
+          ikLove: "מה אתה אוהב",
+          ikGood: "במה אתה טוב",
+          ikWorld: "מה העולם צריך",
+          ikPaid: "על מה ישלמו לך",
+          choose: "לבחור בכיוון הזה. שלב שני",
+          chooseAgain: "לבנות מחדש את תוכנית שלב שני",
+          feasibilityTitle: "בדיקת היתכנות מול השוק",
+          verdicts: { strong: "היתכנות חזקה", promising: "היתכנות מבטיחה", uncertain: "היתכנות לא ודאית", weak: "היתכנות חלשה כרגע" },
+          demandSignals: "אותות ביקוש",
+          gaps: "פערים לסגירה",
+          entryRoutes: "דרכי כניסה",
+          jobsTitle: "חיפוש משרות קיימות בתחום",
+          jobsNote: "החיפושים האלה נפתחים בלוחות משרות אמיתיים עם המילים של הכיוון שלך. הדבק או לחץ, ובדוק מה פתוח עכשיו.",
+          openSearch: "פתיחת החיפוש",
+          copySearch: "העתקת חיפוש",
+          copiedSearch: "מחרוזת החיפוש הועתקה",
+          buildPlanTitle: "תוכנית הבנייה השבועית",
+          week: function (n) { return "שבוע " + n; },
+          milestones: "אבני דרך",
+          metrics: "איך יודעים שזה עובד",
+          pitfalls: "מלכודות",
+          goal90: "מטרת 90 יום:",
+          captionCopied: "הכיתוב הועתק. הדביקו אותו בפוסט או בסטורי באינסטגרם, ואז אשרו כאן שפרסמתם.",
+          copied: "הועתק"
+        },
+        en: {
+          heroBadge: "For the new year · works from Instagram · a private profile works",
+          promoHtml: "Your profile shows what you love most, where your <b>passion</b> is, and what you are into. With a smart algorithm I built, it can suggest your next profession, or a business made for you. Try it, or share it. It might help someone start the new year.",
+          heroProf: "Your next profession",
+          heroProfSub: "An upgrade from what you do today, based on what your profile already shows.",
+          heroBiz: "A business made for you",
+          heroBizSub: "One private business that sits exactly on your skills and interests.",
+          step0Tag: "Start here",
+          entryTitle: "Name, email and profile. That is all",
+          entrySub: "No password, and we never enter your account. Private profile? Great, keep it private.",
+          nameLabel: "What is your name?",
+          namePh: "First name is enough",
+          emailLabel: "Email",
+          igLabel: "Your Instagram",
+          optional: "(optional)",
+          optional2: "(optional)",
+          inviteLabel: "Invite code from a friend",
+          closedNote: "Private profile? Keep it private. We never ask for a password and never enter your account. In the next step you can upload a screenshot of your profile, paste your bio, or just answer tap questions. Everything runs in your browser, and your personal data is never published.",
+          discover: "Show me my two directions",
+          stepOf: "Step 1 of 2",
+          wizTitle: function (n) { return "Two taps, that is it" + (n ? ", " + n : ""); },
+          wizSub: "No digging. Two quick coaching tap questions, or skip and get a result right away from your profile. You can also complete them after the result to sharpen it.",
+          skipBtn: "Skip the questions. Result now",
+          skipNote: function (ig) { return "From your name" + (ig ? " and Instagram" : "") + " alone. After the result you can come back to the questions and sharpen it."; },
+          qEnergy: "1 · What gives you energy?",
+          pickTwo: "You can pick up to two",
+          qStyle: "2 · Which work style fits you?",
+          qInterests: "3 · What shows on your profile? Your interests",
+          pickMany: "Pick as many as you like. This is what the algorithm crosses with the job market",
+          closedTitle: "Private profile? Keep it private.",
+          closedSub: "For a sharper result you can upload a screenshot of your profile or paste your bio and a few post captions. The screenshot stays on your device only. It is never sent anywhere and never published.",
+          uploadLabel: "Upload a screenshot of your profile (optional)",
+          imgReady: "Your screenshot is ready. It stays on your device.",
+          remove: "Remove",
+          bioLabel: "Or paste your bio and a few post captions",
+          bioPh: "Your Instagram bio, exactly as it is. You can also add: what you do today, what you are good at, and what you love doing.",
+          bioHint: "The more real material from your profile, the sharper the match. The text never leaves your browser.",
+          suggestBtn: "Suggest my two directions",
+          step2Tag: "Step 2 of 2 · your result",
+          resultsTitle: function (n) { return "The two directions for " + n; },
+          resultsSubPrivate: "Your result is private. Only you see it, and no personal data was published.",
+          resultsSubAlt: "Your directions were updated from your feedback. Here are the new alternatives:",
+          shareTitle: "The deep version: the why, and how to build it",
+          shareSub: "The two ideas and the scores are free. The deep version will cost 250 ILS, but right now it is free and nothing is charged. To open it, post the service, never your data, on your Instagram profile.",
+          captionLabel: "The ready-made Instagram caption",
+          copyCaption: "Copy the caption",
+          openIg: "Open Instagram",
+          confirmShare: "I posted it on my profile. Open the deep version",
+          shareHonest: "We never ask for a password and never enter your Instagram account. Confirmation is on your word. What gets posted is only the service, never your personal data.",
+          unlockedBanner: "Thank you for posting on your profile. The deep version is open, and your data stayed private.",
+          stage2Tag: "Stage two",
+          stage2Title: "Build the direction and check feasibility",
+          stage2Sub: function (name) { return "The chosen direction: " + name + ". Here is how you check it is real, and how you build it week by week."; },
+          refineTitle: "Did not fit? No need to start over",
+          refineSub: "Mark what did not fit, and get two alternative directions, a profession and a business, from the same profile.",
+          refineQ: "What did not fit in the result?",
+          refineBtn: "Give me two different directions",
+          refineNeed: "Mark at least one thing that did not fit, so we know where to aim the alternatives.",
+          refineDone: "Here are two alternative directions, without starting over. Scroll up to the result.",
+          fbTitle: "A quick feedback moment",
+          fbSub: "Did it work? Did you like it? What should improve? Three taps, and it really helps improve the algorithm.",
+          fbWorkedQ: "Did it work for you?",
+          fbWorked: "It worked",
+          fbNotWorked: "It did not work",
+          fbLikedQ: "Did you like the result?",
+          fbLiked: "I liked it",
+          fbNotLiked: "I did not like it",
+          fbImproveLabel: "What should improve? (optional)",
+          fbImprovePh: "In one sentence: what was missing, what to sharpen",
+          fbCopy: "Copy the feedback",
+          fbFacebook: "Send a Facebook message to Nadav",
+          fbCopied: "Feedback copied. Thank you, it helps improve the algorithm.",
+          fbFacebookDone: "The message was copied. Facebook is open, paste it into a message to Nadav.",
+          fbCompose: function (w, l, imp) { return "Hi Nadav, I tried \"Career from Profile\". " + w + " " + l + (imp ? " What to improve: " + imp : ""); },
+          fbWorkedTxt: "It worked for me.",
+          fbNotWorkedTxt: "It did not work for me.",
+          fbLikedTxt: "I liked the result.",
+          fbNotLikedTxt: "I did not like the result.",
+          publishTitle: "Publishing. Fully separate from sharing",
+          publishOffTxt: "Posting the service on Instagram published nothing about you. Publishing here is a separate choice: only your name and two directions would appear in the public list on this page. No email, no profile text, no screenshot, no answers.",
+          publishOnTxt: "Your report is published on this page: your name and two directions appear in the public list. Your email, profile text, screenshot, and answers always stay private.",
+          publishBtn: "Publish my two directions",
+          unpublishBtn: "Remove from publishing",
+          publishedTitle: "Published by their owners",
+          newAnalysis: "New analysis",
+          howTitle: "How it works",
+          howSub: "The full explanation, below the form, as it should be.",
+          how1H: "Name and profile",
+          how1P: "No password, and we never enter your account. Private profile? Keep it private. A screenshot, a bio, or just tap questions. You can also skip everything and get a result right away.",
+          how2H: "Two directions, both an upgrade",
+          how2P: "One profession and one private business. Not the same job in another industry, and no plain hobby mapping: loving the sea is not selling fish. Missing a license, like a yacht or a pilot? That is a first step on the way, not a wall.",
+          how3H: "Want depth? Free right now",
+          how3P: "The deep version explains why each direction fits you, gives first steps, and in stage two checks feasibility against real job listings and builds a weekly plan. It will cost 250 ILS. Right now it opens when you post the product on your profile.",
+          pricingTitle: "Everything is free now. The deep version will cost 250 ILS",
+          pricingSub: "Start free: name and profile, and you get two ideas. The deep version, which will cost 250 ILS, is open free right now to anyone who posts the product on their profile.",
+          freeTitle: "The free version",
+          freePrice: "Free",
+          freeTag: "Your two ideas, in a minute",
+          deepTitle: "The deep version",
+          deepPrice: "Free now",
+          deepTag: "Will cost 250 ILS. Right now it opens when you post the product on your profile",
+          deepBadge: "Free in beta",
+          pricingNote: "Important: there is no active payment in this version and nothing will be charged. Your personal data is never published. Only the service is shared.",
+          freeFeatures: ["Name and profile. A private Instagram works too", "Two ideas: one profession and one private business", "A fit score for each idea", "A free redo if the result does not fit"],
+          deepFeatures: ["Deep analysis: why the algorithm thinks so, with evidence from your profile", "The upside of each direction against where you are today", "A day in that life, and first steps to build it", "How money comes in, risks, and a two week validation test", "Your ikigai: what you love, what you are good at, what people pay for", "Stage two: feasibility against real listings, plus a weekly build plan"],
+          footer: "Career from Profile · a standalone site, running entirely in your browser · the recommendations are a starting point for thinking, not a replacement for personal career advice.",
+          errName: "Just a first name, and we start.",
+          errEmail: "A valid email is needed to continue. Your email stays private and is never published.",
+          errMaterial: "For a truly personal result we need a little material: pick at least two interests, or paste a few lines from your bio or profile. Or just tap Skip for a result from your name and profile alone.",
+          errImg: "We could not read that image. Try a regular screenshot (PNG or JPG), or paste your bio instead.",
+          signalsTitle: "What your profile and answers say",
+          sigInterests: "Interests",
+          sigEnergy: "What gives you energy",
+          sigStyle: "Work style",
+          sigFromText: "Detected in your text",
+          confidence: function (n) { return "Analysis confidence " + n + "/100. The more material from your profile, the higher it goes."; },
+          profKind: "Your profession",
+          bizKind: "Your private business",
+          matchLabel: "Profile fit",
+          whyFit: "Why this fits you",
+          whyFitLocked: "Why this fits you, with evidence from your profile. In the deep version (free right now)",
+          evidenceFrom: "Signs from your profile and answers:",
+          pickedByAnswers: "This direction was picked from your interests and answers.",
+          upsideLabel: "The upside. Why this is an upgrade:",
+          leverageLabel: "Your leverage:",
+          marketLabel: "Why the market wants this now:",
+          dayInLife: "A day in this life:",
+          licenseLabel: "A license on the way, not a wall:",
+          firstSteps: "First steps for this week",
+          skillsToBuild: "Skills to build",
+          incomePath: "How money comes in",
+          risks: "Risks",
+          validation: "A two week validation test:",
+          ikigaiTitle: "Your ikigai",
+          ikLove: "What you love",
+          ikGood: "What you are good at",
+          ikWorld: "What the world needs",
+          ikPaid: "What people will pay you for",
+          choose: "Choose this direction. Stage two",
+          chooseAgain: "Rebuild the stage two plan",
+          feasibilityTitle: "Feasibility check against the market",
+          verdicts: { strong: "Strong feasibility", promising: "Promising feasibility", uncertain: "Uncertain feasibility", weak: "Weak feasibility right now" },
+          demandSignals: "Demand signals",
+          gaps: "Gaps to close",
+          entryRoutes: "Entry routes",
+          jobsTitle: "Search real listings in the field",
+          jobsNote: "These searches open on real job boards with the words of your direction. Tap or paste, and check what is open right now.",
+          openSearch: "Open the search",
+          copySearch: "Copy search",
+          copiedSearch: "The search string was copied",
+          buildPlanTitle: "The weekly build plan",
+          week: function (n) { return "Week " + n; },
+          milestones: "Milestones",
+          metrics: "How you know it works",
+          pitfalls: "Pitfalls",
+          goal90: "90 day goal:",
+          captionCopied: "The caption was copied. Paste it into a post or story on Instagram, then confirm here that you posted.",
+          copied: "Copied"
+        }
+      };
+      function T() { return I18N[lang]; }
+
+      /* ---------------- Chip data ---------------- */
+      var ENERGY = [
+        { v: "people", he: "עבודה עם אנשים ולקוחות", en: "Working with people and clients" },
+        { v: "build", he: "לבנות דברים, טכנולוגיה ומוצרים", en: "Building things, tech and products" },
+        { v: "data", he: "נתונים, ניתוח ופתרון בעיות", en: "Data, analysis and problem solving" },
+        { v: "create", he: "יצירה, כתיבה ותוכן", en: "Creating, writing and content" },
+        { v: "organize", he: "סדר, תהליכים וניהול", en: "Order, processes and management" },
+        { v: "business", he: "עסקים, מכירות וכסף", en: "Business, sales and money" },
+        { v: "nature", he: "ים, טבע וחוץ", en: "Sea, nature and outdoors" },
+        { v: "teach", he: "ללמד, להדריך וללוות אנשים", en: "Teaching, guiding and mentoring" }
+      ];
+      var STYLES = [
+        { v: "team", he: "בצוות, בתוך ארגון", en: "In a team, inside an organization" },
+        { v: "solo", he: "עצמאי, בקצב שלי", en: "Independent, at my own pace" },
+        { v: "field", he: "בשטח, לא מול מסך כל היום", en: "Out in the field, not at a screen all day" },
+        { v: "mix", he: "שילוב: חלק מסך, חלק אנשים ושטח", en: "A mix: some screen, some people and field" }
+      ];
+      var INTERESTS = [
+        { v: "sea", he: "ים ושיט", en: "Sea and sailing", kw: ["ים", "שיט", "יאכטה", "צלילה", "גלישה", "sea", "sailing", "yacht", "diving", "surf"] },
+        { v: "photo", he: "צילום ווידאו", en: "Photo and video", kw: ["צילום", "וידאו", "מצלמה", "עריכה", "photo", "video", "camera", "filming"] },
+        { v: "food", he: "בישול ואוכל", en: "Cooking and food", kw: ["בישול", "אוכל", "שף", "מתכונים", "אפייה", "cooking", "food", "chef", "baking", "recipes"] },
+        { v: "tech", he: "טכנולוגיה ומחשבים", en: "Tech and computers", kw: ["טכנולוגיה", "מחשבים", "תכנות", "קוד", "אפליקציות", "tech", "code", "programming", "apps", "software"] },
+        { v: "sport", he: "ספורט וכושר", en: "Sport and fitness", kw: ["ספורט", "כושר", "ריצה", "יוגה", "אימון", "sport", "fitness", "running", "yoga", "training", "gym"] },
+        { v: "music", he: "מוזיקה", en: "Music", kw: ["מוזיקה", "שירה", "נגינה", "גיטרה", "music", "singing", "guitar", "dj"] },
+        { v: "write", he: "כתיבה וסיפורים", en: "Writing and stories", kw: ["כתיבה", "סיפורים", "בלוג", "שירה", "writing", "stories", "blog", "poetry"] },
+        { v: "design", he: "עיצוב ואסתטיקה", en: "Design and aesthetics", kw: ["עיצוב", "אופנה", "אמנות", "אסתטיקה", "design", "fashion", "art", "aesthetics"] },
+        { v: "travel", he: "טיולים וטבע", en: "Travel and nature", kw: ["טיולים", "טבע", "טיול", "מסעות", "travel", "nature", "hiking", "trip"] },
+        { v: "people_i", he: "אנשים וקהילה", en: "People and community", kw: ["קהילה", "אנשים", "התנדבות", "חברים", "community", "people", "volunteering"] },
+        { v: "biz_i", he: "עסקים ויזמות", en: "Business and entrepreneurship", kw: ["עסקים", "יזמות", "סטארטאפ", "מכירות", "שיווק", "business", "startup", "sales", "marketing", "entrepreneur"] },
+        { v: "data_i", he: "מספרים ונתונים", en: "Numbers and data", kw: ["מספרים", "נתונים", "אקסל", "כלכלה", "כספים", "data", "numbers", "excel", "finance", "economics"] },
+        { v: "teach_i", he: "הוראה והדרכה", en: "Teaching and guiding", kw: ["הוראה", "הדרכה", "מורה", "חינוך", "teaching", "education", "mentor", "guide"] },
+        { v: "health", he: "בריאות וגוף נפש", en: "Health and wellbeing", kw: ["בריאות", "מדיטציה", "נשימה", "ריפוי", "health", "meditation", "breathing", "wellness"] },
+        { v: "animals", he: "בעלי חיים", en: "Animals", kw: ["כלבים", "בעלי חיים", "סוסים", "dogs", "animals", "horses", "pets"] },
+        { v: "hands", he: "עבודת ידיים ויצירה פיזית", en: "Hands-on making", kw: ["נגרות", "בנייה", "גינון", "יצירה", "woodwork", "building", "gardening", "craft", "making"] }
+      ];
+      var REFINE_OPTS = [
+        { v: "far", he: "רחוק מדי ממה שאני עושה היום", en: "Too far from what I do today" },
+        { v: "boring", he: "לא מרגש אותי", en: "It does not excite me" },
+        { v: "unreal", he: "לא מרגיש ריאלי בשבילי", en: "It does not feel realistic for me" },
+        { v: "creative", he: "רוצה משהו יצירתי יותר", en: "I want something more creative" },
+        { v: "money", he: "רוצה פוטנציאל הכנסה גבוה יותר", en: "I want higher income potential" },
+        { v: "same", he: "מרגיש כמו אותו דבר בענף אחר", en: "It feels like the same thing in another industry" }
+      ];
+
+      /* =====================================================================
+         Knowledge base. Every direction is an UPGRADE from a typical current
+         state, crossed from interests/skills with professions and businesses
+         that are desired and in demand today. A missing license never blocks
+         a direction: it is written as the first step.
+         Fields per language: n name, tag tagline, up upside, lev leverage,
+         mkt market, day a day in the life, steps[], skills[], inc income,
+         risks[], val validation test, lic license note (optional).
+         Stage two: dem demand signals, gaps[], routes[], search job search
+         string, weeks[4], miles[], mets[], pits[], goal 90-day goal.
+         ===================================================================== */
+      function D(o) { return o; }
+      var PROFESSIONS = [
+        D({
+          id: "skipper", interests: ["sea", "travel"], energizers: ["nature", "people", "teach"],
+          kw: ["ים", "שיט", "יאכטה", "סקיפר", "מפרש", "sea", "sailing", "yacht", "skipper", "boat"],
+          he: { n: "סקיפר ומדריך שיט מוסמך", tag: "להפוך את האהבה לים למקצוע מבוקש, על המים, עם אנשים מכל העולם.",
+            up: "במקום לשבת מול מסך ולחלום על סוף השבוע, הים הופך למשרד שלך. זה שדרוג מאהבה פסיבית למקצוע עם ביקוש עונתי חזק והכנסה לפי יום עבודה.",
+            lev: "הניסיון שלך על המים, ההיכרות עם ים ורוח, והביטחון שאתה משדר ליד ההגה.",
+            mkt: "תיירות ימית וצ׳רטרים גדלים כל שנה, ויש מחסור קבוע בסקיפרים מוסמכים שגם יודעים לארח אנשים.",
+            day: "קפה במרינה בשבע, בדיקת רוח ותחזית, קבוצה עולה על הסיפון בתשע, הפלגת בוקר עם הסברים וצחוק, עגינה לארוחה, וחזרה בשקיעה.",
+            steps: ["להירשם לקורס סקיפר (משיט 30) ולעבור את מבחן התיאוריה", "לצבור שעות ים מתועדות בהפלגות מודרכות", "להציע את עצמך כסקיפר משנה בצ׳רטרים בעונה הקרובה"],
+            skills: ["ניווט וימאות מעשית", "הדרכת קבוצות על המים", "אנגלית לתיירים"],
+            inc: "שכר יומי כסקיפר בצ׳רטר, משרה עונתית בחברות שיט, ובהמשך הפלגות פרטיות בקצב שלך.",
+            risks: ["עונתיות: החורף שקט יותר", "אחריות בטיחותית גבוהה על אנשים"],
+            val: "בתוך שבועיים: דבר עם שני בעלי חברות צ׳רטר ושאל מה חסר להם בסקיפרים. אם שניהם אומרים אותו דבר, יש לך שוק.",
+            lic: "צריך רישיון משיט. זה לא חסם, זו ההתחלה: הקורס והמבחן הם הצעד הראשון, ורשומים בתוכנית למטה.",
+            ik: { love: "הים וההפלגות", good: "שליטה בים וביטחון עם אנשים", world: "חוויות ים בטוחות ומקצועיות לתיירים ולמקומיים", paid: "יום צ׳רטר, הדרכת שיט, הפלגות פרטיות" },
+            s2: { verdict: "promising", dem: ["גידול מתמשך בתיירות ימית ובצ׳רטרים בישראל ובאגן הים התיכון", "מחסור בסקיפרים מוסמכים עם יכולת אירוח והדרכה", "ביקוש עונתי חזק מסוף האביב עד הסתיו"],
+              gaps: ["רישיון משיט בתוקף", "שעות ים מתועדות", "ביטוח ואחריות מקצועית"],
+              routes: ["סקיפר שכיר בחברת צ׳רטר בעונה הראשונה", "הדרכות שיט בבתי ספר לשיט", "הפלגות פרטיות דרך מרינות וקבוצות"],
+              search: "סקיפר משיט צ׳רטר | Skipper charter Israel",
+              weeks: ["הרשמה לקורס משיט ובדיקת דרישות הרישיון", "שיחות עם שני בעלי צ׳רטר על צורכי העונה", "הפלגת התנסות מתועדת ופתיחת יומן שעות ים", "הגשת מועמדות לתפקיד סקיפר משנה בעונה הקרובה"],
+              miles: ["עברת מבחן תיאוריה", "30 שעות ים מתועדות", "הפלגה ראשונה בתשלום"],
+              mets: ["מספר הפלגות בחודש", "הכנסה ליום עבודה", "חוות דעת של לקוחות"],
+              pits: ["להתחייב להוצאות קבועות לפני שיש ביקוש", "להזניח את נושא הביטוח והבטיחות"],
+              goal: "רישיון ביד, יומן שעות פעיל, והפלגות ראשונות בתשלום." }
+          },
+          en: { n: "Certified Skipper and Sailing Instructor", tag: "Turn a love of the sea into an in-demand profession, on the water, with people from all over the world.",
+            up: "Instead of sitting at a screen dreaming of the weekend, the sea becomes your office. An upgrade from a passive love to a profession with strong seasonal demand and per-day income.",
+            lev: "Your time on the water, your feel for sea and wind, and the calm confidence you project at the helm.",
+            mkt: "Marine tourism and charters grow every year, and there is a constant shortage of certified skippers who can also host people well.",
+            day: "Coffee at the marina at seven, a wind and forecast check, a group boards at nine, a morning sail full of stories and laughter, an anchorage for lunch, and back at sunset.",
+            steps: ["Enroll in a skipper course and pass the theory exam", "Log documented sea hours on guided sailings", "Offer yourself as a second skipper on charters this coming season"],
+            skills: ["Practical navigation and seamanship", "Guiding groups on the water", "English for tourists"],
+            inc: "Daily charter pay, seasonal roles with sailing companies, and later private sailings at your own pace.",
+            risks: ["Seasonality: winter is quieter", "High safety responsibility for people"],
+            val: "Within two weeks: talk to two charter owners and ask what they are missing in skippers. If both say the same thing, you have a market.",
+            lic: "A skipper license is required. It is not a wall, it is the start: the course and exam are step one, and they are in the plan below.",
+            ik: { love: "The sea and sailing", good: "Command of the sea and confidence with people", world: "Safe, professional sea experiences for tourists and locals", paid: "Charter days, sailing instruction, private sailings" },
+            s2: { verdict: "promising", dem: ["Steady growth in marine tourism and charters", "A shortage of certified skippers who can also host and guide", "Strong seasonal demand from late spring to autumn"],
+              gaps: ["A valid skipper license", "Documented sea hours", "Professional insurance"],
+              routes: ["Employed charter skipper for the first season", "Sailing instruction at sailing schools", "Private sailings through marinas and groups"],
+              search: "Skipper charter sailing instructor",
+              weeks: ["Enroll in a skipper course and check license requirements", "Talk to two charter owners about seasonal needs", "One documented practice sailing and an opened sea-hours log", "Apply as a second skipper for the coming season"],
+              miles: ["Theory exam passed", "30 documented sea hours", "First paid sailing"],
+              mets: ["Sailings per month", "Income per work day", "Client reviews"],
+              pits: ["Committing to fixed costs before demand exists", "Neglecting insurance and safety"],
+              goal: "License in hand, an active hours log, and first paid sailings." }
+          }
+        }),
+        D({
+          id: "freedive", interests: ["sea", "sport", "health"], energizers: ["nature", "teach", "people"],
+          kw: ["צלילה חופשית", "צלילה", "נשימה", "ים", "freediving", "freedive", "diving", "breath"],
+          he: { n: "מדריך צלילה חופשית", tag: "ללמד אנשים לנשום, לצלול ולהירגע מתחת למים. מקצוע שצומח עם תיירות הבריאות.",
+            up: "מהתחביב הכי אישי שלך למקצוע שמשלב גוף, נפש ואנשים. שדרוג מאימון לבד לליווי תלמידים שחוזרים שוב ושוב.",
+            lev: "השליטה שלך בנשימה ובעומק, והשקט שאתה מביא למים.",
+            mkt: "צלילה חופשית היא מענפי הספורט הימי הצומחים בעולם, וקורסי מתחילים מתמלאים חודשים מראש ביעדי ים.",
+            day: "תרגול נשימה על החוף בשמונה, שני תלמידים במים בתשע, עבודה על שוויון לחצים ורגיעה, צהריים, וסשן צילום תת־ימי אחר הצהריים.",
+            steps: ["להשלים הסמכת מדריך בארגון מוכר (AIDA או Molchanovs)", "ללוות מדריך ותיק כעוזר בעשרה קורסים", "לפתוח קבוצת מתחילים ראשונה בסוף שבוע"],
+            skills: ["בטיחות והצלה בצלילה חופשית", "הדרכת נשימה ורגיעה", "צילום תת־ימי בסיסי"],
+            inc: "קורסי מתחילים ומתקדמים, סשנים פרטיים, וריטריטים ימיים עם שותפים.",
+            risks: ["בטיחות היא מעל הכול, אין קיצורי דרך", "עונתיות בים פתוח"],
+            val: "בתוך שבועיים: פרסם בקבוצת צלילה אחת הצעה לקורס מתחילים פיילוט. עשר פניות רציניות אומרות שיש ביקוש.",
+            lic: "צריך הסמכת מדריך. זה הצעד הראשון בתוכנית, לא תנאי להתחיל לחלום ולבדוק ביקוש.",
+            ik: { love: "הים, השקט והעומק", good: "נשימה, רגיעה ושליטה בגוף", world: "אנשים מחפשים רוגע ושליטה בנשימה בעולם לחוץ", paid: "קורסים, סשנים פרטיים וריטריטים" },
+            s2: { verdict: "promising", dem: ["צלילה חופשית צומחת בעולם בקצב דו־ספרתי", "קורסי מתחילים ביעדי ים מתמלאים מראש", "חיבור חזק לתיירות בריאות וריטריטים"],
+              gaps: ["הסמכת מדריך מוכרת", "ניסיון הדרכה מלווה", "ביטוח מקצועי"],
+              routes: ["עוזר מדריך בבית ספר קיים", "קורסי סוף שבוע עצמאיים", "ריטריטים עם שותפי יוגה ונשימה"],
+              search: "מדריך צלילה חופשית | Freediving instructor",
+              weeks: ["בדיקת מסלולי הסמכה והרשמה", "שיחה עם שני מדריכים פעילים על הביקוש", "ליווי קורס אחד כעוזר", "פתיחת הרשמה לקבוצת פיילוט"],
+              miles: ["הסמכה ביד", "10 קורסים כליווי", "קבוצת פיילוט מלאה"],
+              mets: ["תלמידים בחודש", "אחוז חוזרים לקורס המשך", "הכנסה לסוף שבוע"],
+              pits: ["ללמד בלי הסמכה וביטוח", "להתחייב לציוד יקר לפני שיש תלמידים"],
+              goal: "הסמכת מדריך, קבוצת פיילוט ראשונה, ולוח קורסים לעונה." }
+          },
+          en: { n: "Freediving Instructor", tag: "Teach people to breathe, dive and relax under water. A profession growing with wellness tourism.",
+            up: "From your most personal hobby to a profession that blends body, mind and people. An upgrade from training alone to guiding students who keep coming back.",
+            lev: "Your control of breath and depth, and the calm you bring into the water.",
+            mkt: "Freediving is one of the fastest growing water sports in the world, and beginner courses fill up months ahead in sea destinations.",
+            day: "Breathing practice on the beach at eight, two students in the water at nine, equalization and relaxation work, lunch, and an underwater photo session in the afternoon.",
+            steps: ["Complete an instructor certification with a recognized agency (AIDA or Molchanovs)", "Assist a senior instructor on ten courses", "Open a first beginner group on a weekend"],
+            skills: ["Freediving safety and rescue", "Breath and relaxation coaching", "Basic underwater photography"],
+            inc: "Beginner and advanced courses, private sessions, and sea retreats with partners.",
+            risks: ["Safety above all, no shortcuts", "Seasonality in open water"],
+            val: "Within two weeks: post a pilot beginner course offer in one diving group. Ten serious inquiries mean demand.",
+            lic: "An instructor certification is required. It is step one in the plan, not a condition for starting to explore demand.",
+            ik: { love: "The sea, the quiet and the depth", good: "Breath, calm and body control", world: "People searching for calm and breath control in a stressed world", paid: "Courses, private sessions and retreats" },
+            s2: { verdict: "promising", dem: ["Freediving is growing worldwide at a double-digit pace", "Beginner courses in sea destinations fill up in advance", "A strong link to wellness tourism and retreats"],
+              gaps: ["A recognized instructor certification", "Assisted teaching experience", "Professional insurance"],
+              routes: ["Assistant instructor at an existing school", "Independent weekend courses", "Retreats with yoga and breathwork partners"],
+              search: "Freediving instructor jobs",
+              weeks: ["Check certification paths and enroll", "Talk to two active instructors about demand", "Assist on one course", "Open registration for a pilot group"],
+              miles: ["Certification in hand", "10 assisted courses", "A full pilot group"],
+              mets: ["Students per month", "Return rate to advanced courses", "Weekend income"],
+              pits: ["Teaching without certification and insurance", "Committing to expensive gear before students exist"],
+              goal: "Instructor certification, a first pilot group, and a course calendar for the season." }
+          }
+        }),
+        D({
+          id: "uwphoto", interests: ["photo", "sea", "design"], energizers: ["create", "nature"],
+          kw: ["צילום", "מצלמה", "וידאו", "עריכה", "dji", "גופרו", "photo", "camera", "video", "gopro", "drone", "filming"],
+          he: { n: "צלם וידאו ותוכן למותגים", tag: "להפוך עין טובה ומצלמה לתוכן שמותגים משלמים עליו, באוויר, ביבשה ומתחת למים.",
+            up: "מצילום בשביל הכיף למקצוע עם לקוחות חוזרים. שדרוג שמחבר יצירה, טכנולוגיה והכנסה שלא תלויה במקום אחד.",
+            lev: "העין שלך לפריים, ההתמדה בצילום, והחומרים שכבר צברת.",
+            mkt: "כל מותג צריך וידאו קצר כל שבוע, וצלמים שמבינים רשתות חברתיות חסרים בשוק.",
+            day: "בוקר של צילומי מוצר למותג אחד, צהריים עריכה עם קפה, אחר הצהריים צילומי אווירה במקום חדש, ובערב תכנון הסרטון הבא.",
+            steps: ["לארוז תיק עבודות של 12 הסרטונים והתמונות החזקים ביותר", "להציע לשלושה עסקים מקומיים סרטון פיילוט במחיר פתיחה", "לפרסם סרטון אחד בשבוע בנישה אחת ברורה"],
+            skills: ["עריכת וידאו קצר (Premiere או CapCut)", "תאורה וקומפוזיציה", "הבנת פורמטים לרשתות"],
+            inc: "ימי צילום למותגים, חבילות תוכן חודשיות, וצילומי אירועים וחוויות.",
+            risks: ["ציוד מתפתה לגדול מהר מההכנסה", "לקוחות שמבקשים הכול בזול ובמהר"],
+            val: "בתוך שבועיים: שלושה עסקים מקבלים הצעת פיילוט. אם אחד סוגר, יש מוצר. אם שלושה סוגרים, יש עסק.",
+            ik: { love: "צילום וסיפורים ויזואליים", good: "עין לפריים ועריכה מהירה", world: "מותגים צריכים תוכן אמיתי כל שבוע", paid: "ימי צילום וחבילות תוכן חודשיות" },
+            s2: { verdict: "strong", dem: ["ביקוש קבוע של מותגים לווידאו קצר", "מחסור בצלמים שמבינים פורמטים חברתיים", "צמיחה בצילומי חוויות ותיירות"],
+              gaps: ["תיק עבודות מרוכז", "תהליך עריכה מהיר ומסודר", "תמחור וחוזה פשוט"],
+              routes: ["פיילוטים לעסקים מקומיים", "חבילות תוכן חודשיות למותגים", "צילום חוויות ואירועים"],
+              search: "צלם וידאו תוכן | Videographer content creator jobs",
+              weeks: ["בניית תיק עבודות מרוכז", "הצעות פיילוט לשלושה עסקים", "צילום ועריכת הפיילוט הראשון", "פרסום חבילת תוכן חודשית ראשונה"],
+              miles: ["תיק עבודות חי", "לקוח פיילוט ראשון", "חבילה חודשית ראשונה"],
+              mets: ["לקוחות חוזרים", "הכנסה חודשית מצילום", "זמן עריכה לסרטון"],
+              pits: ["לקנות ציוד לפני שיש לקוחות", "לעבוד בלי חוזה ותנאי תשלום"],
+              goal: "שלושה לקוחות פעילים וחבילת תוכן חודשית אחת לפחות." }
+          },
+          en: { n: "Video and Content Photographer for Brands", tag: "Turn a good eye and a camera into content brands pay for, in the air, on land and under water.",
+            up: "From shooting for fun to a profession with returning clients. An upgrade that connects creativity, technology and location-independent income.",
+            lev: "Your eye for a frame, your consistency in shooting, and the material you have already gathered.",
+            mkt: "Every brand needs short video every week, and photographers who understand social formats are in short supply.",
+            day: "A morning of product shots for one brand, editing with coffee at noon, atmosphere shots at a new spot in the afternoon, and planning the next video in the evening.",
+            steps: ["Pack a portfolio of your 12 strongest videos and photos", "Offer three local businesses a pilot video at an opening price", "Publish one video a week in one clear niche"],
+            skills: ["Short video editing (Premiere or CapCut)", "Lighting and composition", "Social format fluency"],
+            inc: "Brand shoot days, monthly content packages, and event and experience shoots.",
+            risks: ["Gear that grows faster than income", "Clients who want everything cheap and fast"],
+            val: "Within two weeks: three businesses get a pilot offer. If one closes, you have a product. If three close, you have a business.",
+            ik: { love: "Photography and visual stories", good: "An eye for frames and fast editing", world: "Brands need real content every week", paid: "Shoot days and monthly content packages" },
+            s2: { verdict: "strong", dem: ["Constant brand demand for short video", "A shortage of social-format-savvy shooters", "Growth in experience and tourism filming"],
+              gaps: ["A focused portfolio", "A fast, tidy editing process", "Pricing and a simple contract"],
+              routes: ["Pilots for local businesses", "Monthly content packages for brands", "Experience and event filming"],
+              search: "Videographer content creator jobs",
+              weeks: ["Build a focused portfolio", "Pilot offers to three businesses", "Shoot and edit the first pilot", "Publish a first monthly content package"],
+              miles: ["A live portfolio", "First pilot client", "First monthly package"],
+              mets: ["Returning clients", "Monthly filming income", "Editing time per video"],
+              pits: ["Buying gear before clients exist", "Working without a contract and payment terms"],
+              goal: "Three active clients and at least one monthly content package." }
+          }
+        }),
+        D({
+          id: "product", interests: ["tech", "biz_i", "data_i"], energizers: ["data", "business", "build"],
+          kw: ["מוצר", "product", "ניהול", "אסטרטגיה", "משתמשים", "סטארטאפ", "saas", "roadmap"],
+          he: { n: "ניהול מוצר", tag: "להפוך הבנה של אנשים וטכנולוגיה למוצרים שאנשים אוהבים, בתפקיד מהמבוקשים בהייטק.",
+            up: "מתפקיד שמבצע החלטות של אחרים לתפקיד שמקבל אותן. שדרוג בהשפעה, בשכר ובאפשרויות.",
+            lev: "ההיכרות שלך עם משתמשים אמיתיים, והיכולת לחבר בין צורך עסקי לפתרון.",
+            mkt: "ניהול מוצר נשאר מהתפקידים המבוקשים והמתוגמלים בהייטק, וחברות מחפשות אנשים שבאו מהשטח, לא רק מהתיאוריה.",
+            day: "בוקר עם נתוני שימוש, שיחת לקוח בצהריים, החלטת תעדוף אחת קשה, ותיאום עם פיתוח ועיצוב עד הערב.",
+            steps: ["לכתוב ניתוח מוצר אחד מלא למוצר שאתה מכיר מהשטח", "ללמוד כלי אנליטיקס אחד ודשבורד מדדים", "לדבר עם שלושה מנהלי מוצר על המעבר שלהם"],
+            skills: ["מחקר משתמשים", "אנליטיקה ומדדי מוצר", "כתיבת מפרטים ותעדוף"],
+            inc: "משרה בחברת מוצר, עם מסלול קידום ברור ושכר מהגבוהים בשוק.",
+            risks: ["תחרות גבוהה על כל משרה", "המעבר לוקח זמן ודורש תיק עבודות"],
+            val: "בתוך שבועיים: ניתוח מוצר אחד שמתפרסם ומגיע לשני מנהלי מוצר. המשוב שלהם אומר אם הכיוון חי.",
+            ik: { love: "מוצרים, טכנולוגיה ואנשים", good: "חיבור בין צורך לפתרון", world: "מוצרים טובים יותר לאנשים אמיתיים", paid: "משרת ניהול מוצר בחברת טכנולוגיה" },
+            s2: { verdict: "strong", dem: ["ביקוש קבוע למנהלי מוצר בחברות טכנולוגיה", "שכר מהגבוהים בשוק לתפקידי מוצר", "מעברי קריירה מהשטח למוצר נפוצים ומוכחים"],
+              gaps: ["תיק עבודות מוצר", "אנליטיקס מעשי", "היכרות עם מחזור פיתוח"],
+              routes: ["תפקיד APM או Product Owner", "מעבר פנימי בחברה הנוכחית", "פרויקט מוצר צדדי מתועד"],
+              search: "Associate Product Manager Israel | מנהל מוצר",
+              weeks: ["כתיבת ניתוח מוצר מלא", "לימוד כלי אנליטיקס אחד", "שיחות עם שלושה מנהלי מוצר", "הגשות ראשונות לתפקידי APM"],
+              miles: ["ניתוח מוצר פורסם", "דשבורד מדדים חי", "ראיון ראשון"],
+              mets: ["הגשות בשבוע", "שיעור מעבר לראיונות", "משוב על התיק"],
+              pits: ["קורסים בלי תוצר אמיתי", "להגיש בלי להתאים את הסיפור לכל חברה"],
+              goal: "תיק מוצר חי ותהליך ראיונות פעיל אחד לפחות." }
+          },
+          en: { n: "Product Management", tag: "Turn an understanding of people and technology into products people love, in one of tech's most wanted roles.",
+            up: "From a role that executes other people's decisions to the role that makes them. An upgrade in influence, pay and options.",
+            lev: "Your familiarity with real users, and your ability to connect a business need to a solution.",
+            mkt: "Product management stays one of the most wanted and best paid roles in tech, and companies look for people who came from the field, not only from theory.",
+            day: "Usage data in the morning, a customer call at noon, one hard prioritization decision, and coordination with engineering and design until evening.",
+            steps: ["Write one full product analysis of a product you know from the field", "Learn one analytics tool and a metrics dashboard", "Talk to three product managers about their transition"],
+            skills: ["User research", "Product analytics and metrics", "Spec writing and prioritization"],
+            inc: "A role at a product company, with a clear promotion path and top-of-market pay.",
+            risks: ["High competition for every opening", "The transition takes time and needs a portfolio"],
+            val: "Within two weeks: one published product analysis that reaches two product managers. Their feedback tells you if the direction is alive.",
+            ik: { love: "Products, technology and people", good: "Connecting needs to solutions", world: "Better products for real people", paid: "A product management role at a tech company" },
+            s2: { verdict: "strong", dem: ["Constant demand for product managers in tech", "Top-of-market pay for product roles", "Field-to-product transitions are common and proven"],
+              gaps: ["A product portfolio", "Hands-on analytics", "Familiarity with the development cycle"],
+              routes: ["APM or Product Owner roles", "An internal move at your current company", "A documented side product project"],
+              search: "Associate Product Manager jobs",
+              weeks: ["Write a full product analysis", "Learn one analytics tool", "Talk to three product managers", "First applications to APM roles"],
+              miles: ["Product analysis published", "A live metrics dashboard", "First interview"],
+              mets: ["Applications per week", "Interview conversion rate", "Portfolio feedback"],
+              pits: ["Courses with no real output", "Applying without tailoring your story per company"],
+              goal: "A live product portfolio and at least one active interview process." }
+          }
+        }),
+        D({
+          id: "cs", interests: ["people_i", "biz_i", "teach_i"], energizers: ["people", "business"],
+          kw: ["לקוחות", "שירות", "הדרכה", "customer", "success", "onboarding", "account", "תמיכה"],
+          he: { n: "הצלחת לקוחות (Customer Success)", tag: "ללוות לקוחות עסקיים להצלחה, בתפקיד שמחבר אנשים, מוצר והכנסה חוזרת.",
+            up: "משירות או תמיכה נקודתית לתפקיד אסטרטגי שמחזיק את ההכנסה החוזרת של החברה. שדרוג במעמד ובשכר.",
+            lev: "הניסיון שלך מול לקוחות והיכולת להפוך בעיה לאמון.",
+            mkt: "כל חברת SaaS חיה על שימור לקוחות, ומנהלי הצלחת לקוחות עם ניסיון שטח מבוקשים מאוד.",
+            day: "שיחת בריאות לקוח בבוקר, הדרכת צוות לקוח בצהריים, ניתוח שימוש קצר, ותכנון הרבעון הבא עם לקוח מרכזי.",
+            steps: ["לתעד שני סיפורי הצלחה עם לקוחות במספרים", "להכיר כלי CS אחד ברמת מושגים ותהליך", "לחדד לינקדאין סביב תוצאות ללקוחות"],
+            skills: ["ניהול קשרי לקוחות עסקיים", "ניתוח שימוש ובריאות לקוח", "הצגה והדרכה מול לקוחות"],
+            inc: "משרת CSM בחברת SaaS, לרוב עם בונוסים על שימור והרחבה.",
+            risks: ["מדידה קשוחה על שימור", "תלות בתיק לקוחות שמקבלים"],
+            val: "בתוך שבועיים: שני סיפורי לקוח מתועדים ושיחה אחת עם CSM פעיל. אם הסיפורים מחזיקים מספרים, יש בסיס.",
+            ik: { love: "אנשים וקשרים ארוכי טווח", good: "הפיכת בעיות לאמון", world: "לקוחות שמצליחים באמת עם המוצר", paid: "משרת הצלחת לקוחות בחברת SaaS" },
+            s2: { verdict: "strong", dem: ["שימור לקוחות הוא מנוע ההכנסה של SaaS", "ביקוש קבוע ל־CSM עם ניסיון שטח", "מסלול קידום לניהול תיקי לקוחות גדולים"],
+              gaps: ["מושגי Health Score ו־QBR", "אנליטיקת שימוש בסיסית", "אנגלית עסקית"],
+              routes: ["CSM בחברת SaaS בינונית", "Onboarding Specialist ככניסה", "Account Manager עם רקע שירות"],
+              search: "Customer Success Manager Israel | מנהל הצלחת לקוחות",
+              weeks: ["תיעוד שני סיפורי לקוח במספרים", "לימוד מושגי CS וכלי אחד", "חידוד פרופיל לינקדאין", "הגשות ראשונות לחברות SaaS"],
+              miles: ["סיפורי לקוח מוכנים", "פרופיל מעודכן", "ראיון ראשון"],
+              mets: ["הגשות בשבוע", "ראיונות", "משוב ממגייסים"],
+              pits: ["לספר תפקידים בלי מספרים", "להתעלם מדרישת האנגלית"],
+              goal: "תהליך גיוס פעיל וסיפורי לקוח שמחזיקים ראיון." }
+          },
+          en: { n: "Customer Success", tag: "Guide business customers to success, in a role that connects people, product and recurring revenue.",
+            up: "From one-off service or support to a strategic role that holds the company's recurring revenue. An upgrade in status and pay.",
+            lev: "Your experience facing customers, and your ability to turn a problem into trust.",
+            mkt: "Every SaaS company lives on retention, and customer success managers with field experience are in high demand.",
+            day: "A customer health call in the morning, a client team training at noon, a short usage analysis, and planning next quarter with a key account.",
+            steps: ["Document two customer success stories with numbers", "Learn one CS tool at the concept and process level", "Sharpen your LinkedIn around customer outcomes"],
+            skills: ["Business customer relationships", "Usage and health analysis", "Presenting and training customers"],
+            inc: "A CSM role at a SaaS company, often with retention and expansion bonuses.",
+            risks: ["Hard measurement on retention", "Depends on the book of accounts you get"],
+            val: "Within two weeks: two documented customer stories and one talk with an active CSM. If the stories hold numbers, you have a base.",
+            ik: { love: "People and long-term relationships", good: "Turning problems into trust", world: "Customers who truly succeed with the product", paid: "A customer success role at a SaaS company" },
+            s2: { verdict: "strong", dem: ["Retention is the revenue engine of SaaS", "Constant demand for CSMs with field experience", "A promotion path to strategic accounts"],
+              gaps: ["Health Score and QBR concepts", "Basic usage analytics", "Business English"],
+              routes: ["CSM at a mid-size SaaS company", "Onboarding Specialist as an entry", "Account Manager with a service background"],
+              search: "Customer Success Manager jobs",
+              weeks: ["Document two customer stories with numbers", "Learn CS concepts and one tool", "Sharpen your LinkedIn profile", "First applications to SaaS companies"],
+              miles: ["Customer stories ready", "Updated profile", "First interview"],
+              mets: ["Applications per week", "Interviews", "Recruiter feedback"],
+              pits: ["Listing roles without numbers", "Ignoring the English requirement"],
+              goal: "An active hiring process and customer stories that hold an interview." }
+          }
+        }),
+        D({
+          id: "data", interests: ["data_i", "tech"], energizers: ["data", "build"],
+          kw: ["נתונים", "אקסל", "דוחות", "מספרים", "data", "excel", "sql", "analytics", "דאשבורד"],
+          he: { n: "ניתוח נתונים ו־BI", tag: "להפוך נתונים להחלטות, בכישור שכל ארגון מחפש היום.",
+            up: "מדוחות שמישהו אחר מבקש לתפקיד שמגדיר מה מודדים ולמה. שדרוג מקצועי עם ביקוש בכל ענף.",
+            lev: "ההיכרות שלך עם המספרים של התחום שלך, יתרון שאנליסט מבחוץ צריך חודשים לבנות.",
+            mkt: "אנליסטים שמבינים גם עסק וגם נתונים הם מהמבוקשים בשוק, והביקוש רק גדל עם כלי AI.",
+            day: "שאלה עסקית אחת בבוקר, שליפת נתונים ובניית דשבורד, הצגת תובנה אחת שמשנה החלטה בצהריים.",
+            steps: ["לבנות דשבורד אחד פומבי מנתונים פתוחים", "לתרגל SQL כל יום במשך שבועיים", "לכתוב ניתוח אחד שמסתיים בהמלצה"],
+            skills: ["SQL", "כלי BI ודשבורדים", "הצגת תובנות"],
+            inc: "משרת אנליסט בחברה בכל גודל, עם מסלול לצמיחה ל־Data ומוצר.",
+            risks: ["מבחנים טכניים בראיונות", "צריך תיק עבודות, לא רק קורות חיים"],
+            val: "בתוך שבועיים: דשבורד פומבי אחד וניתוח כתוב אחד. אם נהנית מהתהליך עצמו, הכיוון נכון.",
+            ik: { love: "מספרים, דפוסים ותשובות", good: "סדר וחשיבה אנליטית", world: "החלטות מבוססות נתונים", paid: "משרות אנליסט ו־BI בכל ענף" },
+            s2: { verdict: "strong", dem: ["ביקוש לאנליסטים בכל ענף", "כלי AI מעלים את ערך האנליסט העסקי", "מסלולי כניסה מגוונים גם בלי תואר במדעי המחשב"],
+              gaps: ["SQL מעשי", "כלי BI אחד ברמה טובה", "תיק עבודות פומבי"],
+              routes: ["Data Analyst בחברת מוצר", "BI Analyst בארגון גדול", "Business Analyst דרך התחום שלך"],
+              search: "Data Analyst Israel | אנליסט נתונים BI",
+              weeks: ["בניית דשבורד פומבי ראשון", "תרגול SQL יומי", "כתיבת ניתוח עם המלצה", "הגשות עם קישור לתיק העבודות"],
+              miles: ["דשבורד חי", "ניתוח פורסם", "מבחן בית ראשון"],
+              mets: ["הגשות בשבוע", "מעבר למבחני בית", "צפיות בתיק העבודות"],
+              pits: ["ללמוד כלים בלי לבנות", "קורות חיים בלי תיק חי"],
+              goal: "תיק עבודות עם שני ניתוחים ותהליך ראיונות פעיל." }
+          },
+          en: { n: "Data Analysis and BI", tag: "Turn data into decisions, with a skill every organization is hiring for today.",
+            up: "From reports someone else requests to the role that defines what gets measured and why. A professional upgrade with demand in every industry.",
+            lev: "Your familiarity with your field's numbers, an advantage an outside analyst needs months to build.",
+            mkt: "Analysts who understand both business and data are among the most wanted in the market, and AI tools only raise their value.",
+            day: "One business question in the morning, pulling data and building a dashboard, and presenting one insight that changes a decision at noon.",
+            steps: ["Build one public dashboard from open data", "Practice SQL daily for two weeks", "Write one analysis that ends with a recommendation"],
+            skills: ["SQL", "BI tools and dashboards", "Presenting insights"],
+            inc: "An analyst role at a company of any size, with a growth path into data and product.",
+            risks: ["Technical tests in interviews", "You need a portfolio, not just a CV"],
+            val: "Within two weeks: one public dashboard and one written analysis. If you enjoyed the process itself, the direction is right.",
+            ik: { love: "Numbers, patterns and answers", good: "Order and analytical thinking", world: "Data-based decisions", paid: "Analyst and BI roles in every industry" },
+            s2: { verdict: "strong", dem: ["Demand for analysts in every industry", "AI tools raise the value of the business analyst", "Varied entry paths, also without a CS degree"],
+              gaps: ["Practical SQL", "One BI tool at a good level", "A public portfolio"],
+              routes: ["Data Analyst at a product company", "BI Analyst at a large organization", "Business Analyst through your own field"],
+              search: "Data Analyst jobs",
+              weeks: ["Build a first public dashboard", "Daily SQL practice", "Write an analysis with a recommendation", "Apply with a portfolio link"],
+              miles: ["A live dashboard", "A published analysis", "First home assignment"],
+              mets: ["Applications per week", "Home assignment conversion", "Portfolio views"],
+              pits: ["Learning tools without building", "A CV with no live portfolio"],
+              goal: "A portfolio with two analyses and an active interview process." }
+          }
+        }),
+        D({
+          id: "content", interests: ["write", "photo", "music", "design"], energizers: ["create", "people"],
+          kw: ["כתיבה", "תוכן", "סושיאל", "אינסטגרם", "טיקטוק", "writing", "content", "social", "instagram", "tiktok", "blog"],
+          he: { n: "ניהול תוכן ומדיה חברתית", tag: "להפוך קול וסגנון אישי למקצוע שמותגים משלמים עליו כל חודש.",
+            up: "מפוסטים בשביל הכיף לתפקיד שמנהל את הקול של מותג. שדרוג מיצירה מזדמנת להכנסה קבועה מיצירה.",
+            lev: "הקול שכבר יש לך, הקהל שכבר עוקב, וההבנה האינטואיטיבית של מה עובד.",
+            mkt: "מותגים מעבירים תקציבים ליצירת תוכן שוטף, ומנהלי תוכן שגם יוצרים בעצמם נדירים.",
+            day: "רעיונות בבוקר עם קפה, צילום וכתיבה עד הצהריים, עריכה ופרסום, ומעקב אחרי מה שהקהל אהב.",
+            steps: ["לבחור נישה אחת ולפרסם שלוש פעמים בשבוע", "לארוז 8 עבודות לתיק אחד", "להציע למותג אחד ניתוח תוכן חינמי קצר"],
+            skills: ["כתיבה ועריכה", "וידאו קצר", "אסטרטגיית תוכן ומדידה"],
+            inc: "משרת תוכן במותג או סוכנות, או ריטיינר חודשי מכמה לקוחות.",
+            risks: ["אלגוריתמים משתנים מהר", "שחיקה מיצירה יומיומית"],
+            val: "בתוך שבועיים: שישה פוסטים בנישה אחת. הצמיחה והתגובות אומרות אם יש כאן מקצוע.",
+            ik: { love: "כתיבה, תוכן וקהל", good: "קול אישי וזיהוי טרנדים", world: "מותגים צריכים תוכן אמיתי, לא פרסומות", paid: "משרות תוכן וריטיינרים חודשיים" },
+            s2: { verdict: "promising", dem: ["תקציבי תוכן גדלים על חשבון פרסום קלאסי", "ביקוש ליוצרים שגם מנהלים", "פורמטי וידאו קצר שולטים בכל הפלטפורמות"],
+              gaps: ["תיק עבודות מרוכז", "מדידת ביצועים", "עקביות פרסום"],
+              routes: ["מנהל תוכן במותג", "סוכנות סושיאל", "ריטיינרים עצמאיים"],
+              search: "מנהל תוכן מדיה חברתית | Social Media Manager Israel",
+              weeks: ["בחירת נישה ולוח פרסום", "שישה פוסטים ראשונים", "אריזת תיק עבודות", "פנייה לשלושה מותגים"],
+              miles: ["תיק עבודות חי", "חודש פרסום עקבי", "לקוח או ראיון ראשון"],
+              mets: ["צמיחת עוקבים", "מעורבות ממוצעת", "פניות מלקוחות"],
+              pits: ["לפרסם בלי נישה", "להשוות את עצמך לחשבונות ענק"],
+              goal: "תיק עבודות חי ולקוח משלם ראשון או תהליך גיוס פעיל." }
+          },
+          en: { n: "Content and Social Media Management", tag: "Turn a personal voice and style into a profession brands pay for every month.",
+            up: "From posting for fun to the role that manages a brand's voice. An upgrade from occasional creating to steady income from creating.",
+            lev: "The voice you already have, the audience already following, and your intuitive feel for what works.",
+            mkt: "Brands are moving budgets into ongoing content creation, and content managers who also create themselves are rare.",
+            day: "Ideas with morning coffee, shooting and writing until noon, editing and publishing, and tracking what the audience loved.",
+            steps: ["Pick one niche and publish three times a week", "Pack 8 pieces into one portfolio", "Offer one brand a short free content audit"],
+            skills: ["Writing and editing", "Short video", "Content strategy and measurement"],
+            inc: "A content role at a brand or agency, or monthly retainers from several clients.",
+            risks: ["Algorithms change fast", "Burnout from daily creating"],
+            val: "Within two weeks: six posts in one niche. The growth and reactions tell you if there is a profession here.",
+            ik: { love: "Writing, content and audience", good: "A personal voice and trend sense", world: "Brands need real content, not ads", paid: "Content roles and monthly retainers" },
+            s2: { verdict: "promising", dem: ["Content budgets grow at the expense of classic advertising", "Demand for creators who also manage", "Short video formats dominate every platform"],
+              gaps: ["A focused portfolio", "Performance measurement", "Publishing consistency"],
+              routes: ["Content manager at a brand", "A social agency", "Independent retainers"],
+              search: "Social Media Manager jobs",
+              weeks: ["Pick a niche and a posting schedule", "First six posts", "Pack a portfolio", "Reach out to three brands"],
+              miles: ["A live portfolio", "A month of consistent posting", "First client or interview"],
+              mets: ["Follower growth", "Average engagement", "Client inquiries"],
+              pits: ["Posting with no niche", "Comparing yourself to huge accounts"],
+              goal: "A live portfolio and a first paying client or an active hiring process." }
+          }
+        }),
+        D({
+          id: "coach", interests: ["teach_i", "people_i", "health", "sport"], energizers: ["teach", "people"],
+          kw: ["אימון", "הדרכה", "מנטור", "ליווי", "קואצ'ינג", "coaching", "mentor", "training", "teaching"],
+          he: { n: "אימון אישי והדרכה מקצועית", tag: "להפוך ניסיון חיים ויכולת הקשבה למקצוע של ליווי אנשים לשינוי.",
+            up: "מעזרה לחברים מדי פעם למקצוע מובנה עם לקוחות, תהליכים ותוצאות. שדרוג שהופך את מי שאתה להכנסה.",
+            lev: "האמון שאנשים כבר נותנים בך, והניסיון שכבר צברת על בשרך.",
+            mkt: "שוק האימון והליווי האישי צומח, וארגונים קונים הדרכות וליווי לעובדים ולמנהלים.",
+            day: "שתי פגישות ליווי בבוקר, תיעוד ותכנון בצהריים, סדנה קצרה אחר הצהריים, וזמן שקט לחשיבה בערב.",
+            steps: ["להגדיר למי אתה עוזר ובאיזה שינוי בדיוק", "לעשות שלוש פגישות פיילוט מתועדות", "לבחור מסלול הכשרה מוכר אחד"],
+            skills: ["הקשבה ושאילת שאלות", "בניית תהליך ליווי", "שיווק אישי אמין"],
+            inc: "פגישות פרטיות, סדנאות לארגונים, ותוכניות ליווי קבוצתיות.",
+            risks: ["שוק רווי במאמנים בלי בידול", "הכנסה לא יציבה בהתחלה"],
+            val: "בתוך שבועיים: שלוש פגישות פיילוט עם אנשים אמיתיים. אם הם מבקשים להמשיך, יש כאן מקצוע.",
+            ik: { love: "אנשים, שיחות עומק ושינוי", good: "הקשבה, שאלות ואמון", world: "אנשים תקועים שצריכים ליווי אמיתי", paid: "פגישות ליווי וסדנאות לארגונים" },
+            s2: { verdict: "promising", dem: ["צמיחה בשוק האימון האישי והארגוני", "ארגונים קונים ליווי למנהלים", "ביקוש לליווי בתחומי קריירה ובריאות"],
+              gaps: ["הכשרה מוכרת", "בידול ונישה ברורה", "תהליך מכירה פשוט"],
+              routes: ["לקוחות פרטיים מפה לאוזן", "סדנאות לארגונים", "ליווי קבוצתי מקוון"],
+              search: "מאמן אישי קואצ'ינג | Coaching jobs Israel",
+              weeks: ["הגדרת נישה וקהל", "שלוש פגישות פיילוט", "בדיקת מסלולי הכשרה", "עמוד שירות פשוט ופתיחת הרשמה"],
+              miles: ["נישה מוגדרת", "פיילוטים הושלמו", "לקוח משלם ראשון"],
+              mets: ["פגישות בחודש", "אחוז ממשיכים", "הכנסה מליווי"],
+              pits: ["להבטיח תוצאות במקום תהליך", "ללמוד עוד קורס במקום לפגוש לקוחות"],
+              goal: "נישה, שלושה לקוחות פעילים, ומסלול הכשרה בעיצומו." }
+          },
+          en: { n: "Personal Coaching and Professional Training", tag: "Turn life experience and listening into a profession of guiding people through change.",
+            up: "From helping friends now and then to a structured profession with clients, processes and outcomes. An upgrade that turns who you are into income.",
+            lev: "The trust people already place in you, and the experience you earned firsthand.",
+            mkt: "The coaching and mentoring market is growing, and organizations buy training and coaching for employees and managers.",
+            day: "Two coaching sessions in the morning, documentation and planning at noon, a short workshop in the afternoon, and quiet thinking time in the evening.",
+            steps: ["Define exactly who you help and with what change", "Run three documented pilot sessions", "Choose one recognized training path"],
+            skills: ["Listening and questioning", "Building a coaching process", "Trustworthy personal marketing"],
+            inc: "Private sessions, organizational workshops, and group coaching programs.",
+            risks: ["A market full of undifferentiated coaches", "Unsteady income at the start"],
+            val: "Within two weeks: three pilot sessions with real people. If they ask to continue, there is a profession here.",
+            ik: { love: "People, deep talks and change", good: "Listening, questions and trust", world: "Stuck people who need real guidance", paid: "Coaching sessions and organizational workshops" },
+            s2: { verdict: "promising", dem: ["Growth in personal and organizational coaching", "Organizations buy manager coaching", "Demand for career and health coaching"],
+              gaps: ["Recognized training", "A clear niche and differentiation", "A simple sales process"],
+              routes: ["Private clients by word of mouth", "Organizational workshops", "Online group coaching"],
+              search: "Coaching jobs",
+              weeks: ["Define niche and audience", "Three pilot sessions", "Check training paths", "A simple service page and open registration"],
+              miles: ["Niche defined", "Pilots completed", "First paying client"],
+              mets: ["Sessions per month", "Continuation rate", "Coaching income"],
+              pits: ["Promising outcomes instead of a process", "Taking another course instead of meeting clients"],
+              goal: "A niche, three active clients, and a training path underway." }
+          }
+        }),
+        D({
+          id: "ux", interests: ["design", "tech", "photo"], energizers: ["create", "build", "data"],
+          kw: ["עיצוב", "figma", "פיגמה", "ux", "ui", "אפיון", "design", "ממשק"],
+          he: { n: "עיצוב חוויית משתמש (UX/UI)", tag: "לעצב מוצרים דיגיטליים שאנשים מבינים מיד, בתפקיד יצירתי עם ביקוש קבוע.",
+            up: "מעיצוב מזדמן או תחביב לתפקיד מוצר מלא. שדרוג שמחבר יצירה עם שכר הייטק.",
+            lev: "הטעם הוויזואלי שלך והרגישות לחוויה של אנשים מול מסך.",
+            mkt: "כל מוצר דיגיטלי צריך מעצב, ותיקי עבודות טובים מנצחים תארים בשוק הזה.",
+            day: "מחקר משתמשים בבוקר, סקיצות ופיגמה עד הצהריים, בדיקת שימושיות, ושיפור אחד מדויק אחר הצהריים.",
+            steps: ["לבנות מחדש שני מסכים של אפליקציה מוכרת בפיגמה", "לעשות מחקר קטן עם חמישה משתמשים", "לארוז שלושה פרויקטים כמקרי בוחן"],
+            skills: ["Figma ברמה מקצועית", "מחקר ואפיון משתמשים", "עקרונות עיצוב ויזואלי"],
+            inc: "משרת Product Designer בחברת מוצר או סטודיו.",
+            risks: ["התיק קובע, לא הקורות חיים", "תחרות ממעצבים רבים בתחילת הדרך"],
+            val: "בתוך שבועיים: מקרה בוחן אחד מלא, מבעיה ועד מסכים. המשוב עליו אומר הכול.",
+            ik: { love: "עיצוב, אסתטיקה ומוצרים", good: "טעם ויזואלי ורגישות לאנשים", world: "מוצרים שאנשים באמת מצליחים להשתמש בהם", paid: "משרות עיצוב מוצר בהייטק" },
+            s2: { verdict: "promising", dem: ["ביקוש קבוע למעצבי מוצר", "תיק עבודות גובר על תארים", "צמיחה במוצרי AI שצריכים חוויית משתמש חזקה"],
+              gaps: ["Figma ברמה מקצועית", "שלושה מקרי בוחן", "מחקר משתמשים מעשי"],
+              routes: ["Product Designer בחברת מוצר", "סטודיו לעיצוב", "פרילנס כגשר למשרה"],
+              search: "UX UI Designer Israel | מעצב חוויית משתמש",
+              weeks: ["בניית מחדש של מסכי אפליקציה בפיגמה", "מחקר עם חמישה משתמשים", "אריזת מקרה בוחן ראשון", "פרסום התיק והגשות ראשונות"],
+              miles: ["מקרה בוחן חי", "תיק עם שלושה פרויקטים", "ראיון ראשון"],
+              mets: ["הגשות בשבוע", "ראיונות", "משוב על התיק"],
+              pits: ["מסכים יפים בלי סיפור בעיה ופתרון", "להיתקע על כלי אחד"],
+              goal: "תיק עבודות חי ותהליך ראיונות פעיל." }
+          },
+          en: { n: "UX/UI Design", tag: "Design digital products people understand instantly, in a creative role with constant demand.",
+            up: "From occasional design or a hobby to a full product role. An upgrade that connects creativity with tech pay.",
+            lev: "Your visual taste and your sensitivity to how people feel in front of a screen.",
+            mkt: "Every digital product needs a designer, and in this market a strong portfolio beats degrees.",
+            day: "User research in the morning, sketches and Figma until noon, a usability test, and one precise improvement in the afternoon.",
+            steps: ["Rebuild two screens of a known app in Figma", "Run a small research with five users", "Pack three projects as case studies"],
+            skills: ["Professional Figma", "User research and UX writing", "Visual design principles"],
+            inc: "A Product Designer role at a product company or studio.",
+            risks: ["The portfolio decides, not the CV", "Competition from many junior designers"],
+            val: "Within two weeks: one full case study, from problem to screens. The feedback on it says everything.",
+            ik: { love: "Design, aesthetics and products", good: "Visual taste and people sensitivity", world: "Products people can actually use", paid: "Product design roles in tech" },
+            s2: { verdict: "promising", dem: ["Constant demand for product designers", "Portfolios beat degrees", "Growth in AI products needing strong UX"],
+              gaps: ["Professional Figma", "Three case studies", "Practical user research"],
+              routes: ["Product Designer at a product company", "A design studio", "Freelance as a bridge to a role"],
+              search: "UX UI Designer jobs",
+              weeks: ["Rebuild app screens in Figma", "Research with five users", "Pack a first case study", "Publish the portfolio and apply"],
+              miles: ["A live case study", "A three-project portfolio", "First interview"],
+              mets: ["Applications per week", "Interviews", "Portfolio feedback"],
+              pits: ["Pretty screens with no problem-solution story", "Getting stuck on one tool"],
+              goal: "A live portfolio and an active interview process." }
+          }
+        }),
+        D({
+          id: "pilot", interests: ["travel", "tech", "sea"], energizers: ["build", "nature"],
+          kw: ["טייס", "טיסה", "תעופה", "רחפן", "מטוס", "pilot", "aviation", "flying", "drone"],
+          he: { n: "טייס מסחרי", tag: "החלום הכי גדול בשמיים, עם מסלול רישוי ברור וביקוש עולמי לטייסים.",
+            up: "מתחביב של מבט לשמיים למקצוע עם מסלול הכשרה מוגדר ושכר שעולה עם השעות. זה לא שינמוך, זו קפיצה.",
+            lev: "המשיכה שלך לתעופה, המשמעת והיכולת ללמוד מערכות מורכבות.",
+            mkt: "חברות תעופה בעולם מדווחות על מחסור ארוך טווח בטייסים, ומסלולי ההכשרה מתרחבים.",
+            day: "תדריך בוקר, טיסת אימון עם מדריך, לימודי קרקע, וסימולטור. בהמשך: קוקפיט אמיתי וקווים קבועים.",
+            steps: ["לעבור בדיקת כשירות רפואית לתעופה", "להירשם לקורס טייס פרטי (PPL) כצעד ראשון", "לבנות תוכנית שעות ומסלול לרישיון מסחרי"],
+            skills: ["לימודי תעופה וניווט", "אנגלית תעופתית", "משמעת ובטיחות"],
+            inc: "מתחיל בהדרכת טיסה וצובר שעות, ומשם לקווי תעופה מסחריים עם שכר שעולה עם הוותק.",
+            risks: ["הכשרה יקרה וארוכה", "תלות במצב ענף התעופה"],
+            val: "בתוך שבועיים: טיסת היכרות אחת ובדיקת כשירות רפואית. שני אלה אומרים אם ממשיכים.",
+            lic: "צריך רישיון טיס. הוא לא פוסל את הכיוון, הוא המסלול עצמו: PPL קודם, ואז מסחרי. הצעד הראשון רשום בתוכנית.",
+            ik: { love: "שמיים, טיסה ומסעות", good: "משמעת ולמידת מערכות", world: "מחסור עולמי בטייסים", paid: "הדרכת טיסה ובהמשך קווי תעופה" },
+            s2: { verdict: "promising", dem: ["מחסור עולמי ארוך טווח בטייסים", "התרחבות מסלולי הכשרה", "ביקוש גם להדרכת טיסה ולרחפנים מסחריים"],
+              gaps: ["כשירות רפואית", "רישיון פרטי ואז מסחרי", "מימון להכשרה"],
+              routes: ["בית ספר לטיסה מקומי", "מסלול משולב בחו״ל", "הדרכת טיסה לצבירת שעות"],
+              search: "קורס טייס PPL | Flight school pilot training",
+              weeks: ["טיסת היכרות", "בדיקת כשירות רפואית", "השוואת שני בתי ספר לטיסה", "הרשמה ל־PPL ותוכנית מימון"],
+              miles: ["כשירות רפואית ביד", "הרשמה לקורס", "טיסת סולו ראשונה"],
+              mets: ["שעות טיסה מצטברות", "ציוני מבחנים", "עלות לשעת טיסה"],
+              pits: ["להתחייב להלוואה גדולה לפני טיסת היכרות", "לבחור בית ספר בלי לדבר עם בוגרים"],
+              goal: "PPL בעיצומו, תוכנית שעות ברורה, ומסלול מסחרי מתוכנן." }
+          },
+          en: { n: "Commercial Pilot", tag: "The biggest dream in the sky, with a clear licensing path and worldwide demand for pilots.",
+            up: "From looking up at the sky as a hobby to a profession with a defined training path and pay that grows with your hours. Not a step down, a leap.",
+            lev: "Your pull toward aviation, your discipline, and your ability to learn complex systems.",
+            mkt: "Airlines worldwide report a long-term pilot shortage, and training paths are expanding.",
+            day: "A morning briefing, a training flight with an instructor, ground studies, and a simulator. Later: a real cockpit and regular routes.",
+            steps: ["Pass an aviation medical fitness check", "Enroll in a private pilot course (PPL) as step one", "Build an hours plan and a path to a commercial license"],
+            skills: ["Aviation studies and navigation", "Aviation English", "Discipline and safety"],
+            inc: "Starts with flight instruction while building hours, then commercial routes with pay that grows with seniority.",
+            risks: ["Expensive, long training", "Depends on the state of the aviation industry"],
+            val: "Within two weeks: one intro flight and a medical fitness check. Those two tell you whether to continue.",
+            lic: "A pilot license is required. It does not disqualify the direction, it is the path itself: PPL first, then commercial. Step one is in the plan.",
+            ik: { love: "Sky, flight and journeys", good: "Discipline and systems learning", world: "A worldwide pilot shortage", paid: "Flight instruction, then airline routes" },
+            s2: { verdict: "promising", dem: ["A long-term worldwide pilot shortage", "Expanding training paths", "Demand also for instruction and commercial drones"],
+              gaps: ["Medical fitness", "Private then commercial license", "Training financing"],
+              routes: ["A local flight school", "An integrated path abroad", "Flight instruction to build hours"],
+              search: "Flight school PPL pilot training",
+              weeks: ["An intro flight", "A medical fitness check", "Compare two flight schools", "Enroll in a PPL and a financing plan"],
+              miles: ["Medical fitness in hand", "Course enrollment", "First solo flight"],
+              mets: ["Accumulated flight hours", "Exam scores", "Cost per flight hour"],
+              pits: ["Committing to a big loan before an intro flight", "Choosing a school without talking to graduates"],
+              goal: "PPL underway, a clear hours plan, and a planned commercial path." }
+          }
+        })
+      ];
+
+      var BUSINESSES = [
+        D({
+          id: "charter", interests: ["sea", "travel", "people_i"], energizers: ["nature", "business", "people"],
+          kw: ["ים", "שיט", "יאכטה", "אירועים", "תיירות", "sea", "yacht", "charter", "events", "tourism"],
+          he: { n: "חוויית שיט פרטית וצ׳רטר בוטיק", tag: "הפלגות פרטיות קטנות עם חוויה אישית: שקיעות, ימי הולדת וקבוצות שרוצות ים אחר.",
+            up: "במקום לעבוד בשביל מרינה של מישהו אחר, אתה בונה מותג חוויות משלך עם שוליים גבוהים ולקוחות שחוזרים עם חברים.",
+            lev: "ההיכרות שלך עם הים, עם נקודות העגינה ועם אנשים.",
+            mkt: "חוויות פרטיות הן המגמה החמה בתיירות, וקבוצות קטנות משלמות פרמיה על יחס אישי.",
+            day: "בוקר הכנות וסידור הסירה, הפלגת חוויה בצהריים עם מוזיקה ואוכל טוב, תמונות ללקוחות, וערב של תיאומי השבוע הבא.",
+            steps: ["להגדיר חוויית דגל אחת, למשל הפלגת שקיעה זוגית", "להסכים עם בעל סירה על שיתוף פעולה לעונה", "לצלם שתי הפלגות פיילוט ולבנות עמוד הזמנות"],
+            skills: ["אריזת חוויות ותמחור", "צילום ושיווק ברשתות", "אירוח ושירות אישי"],
+            inc: "תשלום להפלגה פרטית, חבילות אירועים, ושיתופי פעולה עם מלונות ומפיקים.",
+            risks: ["עונתיות ומזג אוויר", "תלות בסירה ובשותף בתחילת הדרך"],
+            val: "בתוך שבועיים: עמוד הזמנות פשוט ופיילוט אחד בתשלום מופחת. אם הלקוחות מביאים חברים, זה עובד.",
+            lic: "להפעלה עצמאית צריך רישיון משיט. עד אז עובדים עם סקיפר מוסמך כשותף, והרישיון הוא הצעד הראשון שלך בתוכנית.",
+            ik: { love: "הים, אנשים וחוויות", good: "אירוח, שיט וסיפורים", world: "אנשים מחפשים חוויות אישיות, לא אטרקציות המוניות", paid: "הפלגות פרטיות וחבילות אירועים" },
+            s2: { verdict: "promising", dem: ["צמיחה בחוויות פרטיות ובוטיק", "קבוצות קטנות משלמות פרמיה על יחס אישי", "מלונות ומפיקים מחפשים שותפי חוויות"],
+              gaps: ["הסכם שיתוף פעולה עם בעל סירה", "ביטוח פעילות ימית", "עמוד הזמנות ותשלום"],
+              routes: ["שיתוף פעולה עם בעל סירה קיים", "מכירה דרך מפיקי אירועים", "חבילות עם מלונות בוטיק"],
+              search: "צ׳רטר יאכטה פרטי ישראל | Private yacht charter",
+              weeks: ["הגדרת חוויית הדגל והמחיר", "פגישה עם שני בעלי סירות", "הפלגת פיילוט מצולמת", "עמוד הזמנות חי ופרסום ראשון"],
+              miles: ["חווית דגל מוגדרת", "פיילוט בתשלום", "עשר הזמנות ראשונות"],
+              mets: ["הזמנות בחודש", "מחיר ממוצע להפלגה", "אחוז לקוחות חוזרים וממליצים"],
+              pits: ["לקנות סירה לפני שיש הזמנות", "לתמחר כמו המתחרים הגדולים"],
+              goal: "עשר הפלגות בתשלום וביקורות ראשונות שמביאות לקוחות." }
+          },
+          en: { n: "Private Sailing Experience and Boutique Charter", tag: "Small private sailings with a personal touch: sunsets, birthdays and groups that want a different kind of sea.",
+            up: "Instead of working for someone else's marina, you build your own experience brand with high margins and clients who return with friends.",
+            lev: "Your knowledge of the sea, the anchorages, and people.",
+            mkt: "Private experiences are the hot trend in tourism, and small groups pay a premium for personal attention.",
+            day: "Morning prep and boat setup, an experience sailing at noon with music and good food, photos for the clients, and an evening of next week's bookings.",
+            steps: ["Define one flagship experience, like a couples' sunset sail", "Agree with a boat owner on a season partnership", "Film two pilot sailings and build a booking page"],
+            skills: ["Experience packaging and pricing", "Photo and social marketing", "Hosting and personal service"],
+            inc: "Per-sailing fees, event packages, and partnerships with hotels and producers.",
+            risks: ["Seasonality and weather", "Dependence on a boat and a partner at the start"],
+            val: "Within two weeks: a simple booking page and one discounted paid pilot. If the clients bring friends, it works.",
+            lic: "Independent operation needs a skipper license. Until then, work with a certified skipper partner, and the license is your step one in the plan.",
+            ik: { love: "The sea, people and experiences", good: "Hosting, sailing and stories", world: "People want personal experiences, not mass attractions", paid: "Private sailings and event packages" },
+            s2: { verdict: "promising", dem: ["Growth in private boutique experiences", "Small groups pay a premium for personal attention", "Hotels and producers look for experience partners"],
+              gaps: ["A partnership agreement with a boat owner", "Marine activity insurance", "A booking and payment page"],
+              routes: ["Partner with an existing boat owner", "Sell through event producers", "Packages with boutique hotels"],
+              search: "Private yacht charter business",
+              weeks: ["Define the flagship experience and price", "Meet two boat owners", "A filmed pilot sailing", "A live booking page and first post"],
+              miles: ["Flagship experience defined", "A paid pilot", "First ten bookings"],
+              mets: ["Bookings per month", "Average price per sailing", "Returning and referring clients"],
+              pits: ["Buying a boat before bookings exist", "Pricing like the big competitors"],
+              goal: "Ten paid sailings and first reviews that bring clients." }
+          }
+        }),
+        D({
+          id: "chef", interests: ["food", "people_i"], energizers: ["create", "people", "business"],
+          kw: ["בישול", "אוכל", "שף", "אירועים", "מתכונים", "cooking", "chef", "food", "events", "recipes"],
+          he: { n: "שף פרטי וסדנאות בישול ביתיות", tag: "ארוחות פרטיות וסדנאות קטנות אצל אנשים בבית, חוויה שהיא גם אוכל וגם ערב בלתי נשכח.",
+            up: "מבישול לחברים בחינם לעסק עם תמחור, תפריטים ולקוחות חוזרים. שדרוג שהופך את המטבח שלך להכנסה.",
+            lev: "היד שלך בטעמים, והיכולת להפוך בישול לערב שאנשים מדברים עליו.",
+            mkt: "הביקוש לשפים פרטיים ולסדנאות ביתיות גדל, כי אנשים מחפשים חוויות ביתיות במקום עוד מסעדה.",
+            day: "בוקר בשוק עם רשימת קניות, צהריים הכנות, ערב של בישול והגשה אצל לקוח, וחיוך גדול כשהם מבקשים תאריך נוסף.",
+            steps: ["לבנות שלושה תפריטי דגל במחירים ברורים", "לבשל שני ערבי פיילוט בתשלום מופחת ולצלם הכול", "לפתוח עמוד הזמנות עם המלצות ראשונות"],
+            skills: ["תמחור ותכנון תפריטים", "צילום אוכל פשוט וטוב", "ניהול ערב ואירוח"],
+            inc: "תשלום לערב פרטי, סדנאות לקבוצות קטנות, וערבי חברה.",
+            risks: ["עבודה פיזית בערבים ובסופי שבוע", "עלויות חומרי גלם שמשתנות"],
+            val: "בתוך שבועיים: שני ערבי פיילוט. אם שני הלקוחות קובעים תאריך נוסף או ממליצים, יש עסק.",
+            ik: { love: "בישול, אנשים וערבים טובים", good: "טעמים, ארגון ואירוח", world: "אנשים רוצים חוויות ביתיות מיוחדות", paid: "ערבים פרטיים וסדנאות" },
+            s2: { verdict: "promising", dem: ["ביקוש גדל לשפים פרטיים", "סדנאות ביתיות כמתנה וכאירוע חברה", "רשתות חברתיות מניעות הזמנות ישירות"],
+              gaps: ["תפריטים מתומחרים", "רישוי עסק ועבודה עם מזון לפי החוק", "עמוד הזמנות והמלצות"],
+              routes: ["המלצות מפיילוטים", "שיתופי פעולה עם מפיקי אירועים", "סדנאות כמתנות חוויה"],
+              search: "שף פרטי לאירועים | Private chef Israel",
+              weeks: ["בניית שלושה תפריטי דגל", "ערב פיילוט ראשון מצולם", "ערב פיילוט שני והמלצות", "עמוד הזמנות חי ופרסום"],
+              miles: ["תפריטים מתומחרים", "שתי המלצות כתובות", "הזמנה שלישית במחיר מלא"],
+              mets: ["ערבים בחודש", "מחיר ממוצע לערב", "אחוז המלצות שמביאות לקוח"],
+              pits: ["לתמחר בלי לחשב שעות וחומרים", "להתחייב לערבים בלי מקדמה"],
+              goal: "ארבעה ערבים בחודש במחיר מלא ולוח הזמנות מסודר." }
+          },
+          en: { n: "Private Chef and Home Cooking Workshops", tag: "Private dinners and small workshops in people's homes, an experience that is both food and an unforgettable evening.",
+            up: "From cooking for friends for free to a business with pricing, menus and returning clients. An upgrade that turns your kitchen into income.",
+            lev: "Your hand with flavors, and your ability to turn cooking into an evening people talk about.",
+            mkt: "Demand for private chefs and home workshops is growing, as people look for home experiences instead of another restaurant.",
+            day: "A morning at the market with a shopping list, prep at noon, an evening of cooking and serving at a client's home, and a big smile when they ask for another date.",
+            steps: ["Build three flagship menus with clear prices", "Cook two discounted pilot evenings and photograph everything", "Open a booking page with first reviews"],
+            skills: ["Pricing and menu planning", "Simple, good food photography", "Evening management and hosting"],
+            inc: "Per-evening fees, small group workshops, and company evenings.",
+            risks: ["Physical work on evenings and weekends", "Changing ingredient costs"],
+            val: "Within two weeks: two pilot evenings. If both clients book another date or refer friends, you have a business.",
+            ik: { love: "Cooking, people and good evenings", good: "Flavors, organization and hosting", world: "People want special home experiences", paid: "Private evenings and workshops" },
+            s2: { verdict: "promising", dem: ["Growing demand for private chefs", "Home workshops as gifts and company events", "Social media drives direct bookings"],
+              gaps: ["Priced menus", "Business and food licensing per the law", "A booking page and reviews"],
+              routes: ["Referrals from pilots", "Partnerships with event producers", "Workshops as experience gifts"],
+              search: "Private chef business",
+              weeks: ["Build three flagship menus", "First filmed pilot evening", "Second pilot and reviews", "A live booking page and a first post"],
+              miles: ["Priced menus", "Two written reviews", "A third booking at full price"],
+              mets: ["Evenings per month", "Average price per evening", "Referral rate"],
+              pits: ["Pricing without counting hours and ingredients", "Committing to evenings with no deposit"],
+              goal: "Four full-price evenings a month and a tidy booking calendar." }
+          }
+        }),
+        D({
+          id: "contentbiz", interests: ["photo", "write", "design", "biz_i"], energizers: ["create", "business"],
+          kw: ["תוכן", "סושיאל", "שיווק", "אינסטגרם", "עסקים", "content", "social", "marketing", "instagram", "branding"],
+          he: { n: "סטודיו תוכן לעסקים קטנים", tag: "חבילות תוכן חודשיות לעסקים שאין להם זמן: צילום, כתיבה ופרסום, הכול במקום אחד.",
+            up: "מניהול העמוד של עצמך לעסק שמנהל עמודים לאחרים, עם הכנסה חודשית חוזרת ולקוחות על ריטיינר.",
+            lev: "ההבנה שלך ברשתות, העין לתוכן, והמהירות שבה אתה מייצר.",
+            mkt: "כל עסק קטן צריך נוכחות שבועית ברשתות, ולרובם אין מי שיעשה את זה טוב.",
+            day: "בוקר צילומים בעסק אחד, צהריים עריכה וכתיבת כיתובים, אחר הצהריים תכנון החודש ללקוח נוסף.",
+            steps: ["להגדיר חבילה אחת ברורה: כמה פוסטים, כמה סרטונים, מחיר", "לסגור שני לקוחות פיילוט במחיר פתיחה", "לבנות תהליך עבודה חודשי קבוע לכל לקוח"],
+            skills: ["צילום ועריכה מהירה", "כתיבת כיתובים", "ניהול לקוחות וציפיות"],
+            inc: "ריטיינר חודשי מכל לקוח, בתוספת ימי צילום מיוחדים והשקות.",
+            risks: ["לקוחות שמצפים לזמינות תמידית", "שחיקה כשיש יותר מדי לקוחות קטנים"],
+            val: "בתוך שבועיים: הצעה כתובה אחת לחמישה עסקים. שני פיילוטים סגורים אומרים שיש שוק.",
+            ik: { love: "תוכן, רשתות ומותגים קטנים", good: "מהירות, עין וכתיבה", world: "עסקים קטנים צריכים נוכחות אמיתית", paid: "ריטיינרים חודשיים" },
+            s2: { verdict: "strong", dem: ["כל עסק צריך תוכן שבועי", "מחסור ביוצרים שגם מנהלים לקוחות", "מודל ריטיינר נותן הכנסה צפויה"],
+              gaps: ["חבילה ותמחור ברורים", "חוזה פשוט עם גבולות", "תהליך אישורים מסודר"],
+              routes: ["עסקים מקומיים מהסביבה שלך", "המלצות מלקוחות פיילוט", "שותפות עם מעצבים ובוני אתרים"],
+              search: "ניהול סושיאל לעסקים | Social media services small business",
+              weeks: ["הגדרת החבילה והמחיר", "פנייה לחמישה עסקים", "סגירת שני פיילוטים", "חודש תוכן ראשון ללקוח ראשון"],
+              miles: ["חבילה מוגדרת", "שני לקוחות פיילוט", "ריטיינר ראשון במחיר מלא"],
+              mets: ["לקוחות פעילים", "הכנסה חודשית חוזרת", "שעות עבודה ללקוח"],
+              pits: ["להתחיל בלי חוזה וגבולות זמינות", "מחיר נמוך מדי שקשה להעלות"],
+              goal: "ארבעה לקוחות על ריטיינר והכנסה חודשית צפויה." }
+          },
+          en: { n: "Content Studio for Small Businesses", tag: "Monthly content packages for businesses with no time: photography, writing and publishing, all in one place.",
+            up: "From running your own page to a business that runs pages for others, with recurring monthly income and clients on retainer.",
+            lev: "Your understanding of social, your eye for content, and your production speed.",
+            mkt: "Every small business needs a weekly social presence, and most have no one who does it well.",
+            day: "A morning shoot at one business, editing and captions at noon, and planning the month for another client in the afternoon.",
+            steps: ["Define one clear package: how many posts, how many videos, what price", "Close two pilot clients at an opening price", "Build a fixed monthly workflow per client"],
+            skills: ["Fast shooting and editing", "Caption writing", "Client and expectation management"],
+            inc: "A monthly retainer per client, plus special shoot days and launches.",
+            risks: ["Clients expecting constant availability", "Burnout from too many small clients"],
+            val: "Within two weeks: one written offer to five businesses. Two closed pilots mean a market.",
+            ik: { love: "Content, social and small brands", good: "Speed, eye and writing", world: "Small businesses need a real presence", paid: "Monthly retainers" },
+            s2: { verdict: "strong", dem: ["Every business needs weekly content", "A shortage of creators who also manage clients", "The retainer model gives predictable income"],
+              gaps: ["A clear package and pricing", "A simple contract with boundaries", "A tidy approval process"],
+              routes: ["Local businesses around you", "Referrals from pilot clients", "Partnerships with designers and web builders"],
+              search: "Social media services for small business",
+              weeks: ["Define the package and price", "Reach out to five businesses", "Close two pilots", "First content month for the first client"],
+              miles: ["Package defined", "Two pilot clients", "First full-price retainer"],
+              mets: ["Active clients", "Monthly recurring income", "Work hours per client"],
+              pits: ["Starting with no contract and no availability boundaries", "Pricing too low to raise later"],
+              goal: "Four retainer clients and predictable monthly income." }
+          }
+        }),
+        D({
+          id: "retreats", interests: ["sea", "health", "sport", "travel"], energizers: ["nature", "teach", "people"],
+          kw: ["ים", "נשימה", "יוגה", "ריטריט", "בריאות", "sea", "breath", "yoga", "retreat", "wellness"],
+          he: { n: "ריטריטים של ים, נשימה ותנועה", tag: "סופי שבוע קטנים שמחברים ים, נשימה ותנועה, לאנשים שצריכים לעצור ולחזור לעצמם.",
+            up: "מלהשתתף בריטריטים של אחרים ללהפיק את שלך. שדרוג מחוויה אישית לעסק חוויות עם מחיר פרימיום.",
+            lev: "השילוב הייחודי שלך: ים, נשימה, תנועה ואירוח.",
+            mkt: "תיירות הבריאות היא מהענפים הצומחים בעולם, וריטריטים קטנים ואיכותיים מתמלאים דרך המלצות.",
+            day: "זריחה עם נשימה על החוף, סשן ים בבוקר, ארוחה טובה, תנועה ורגיעה אחר הצהריים, ומעגל סיום בשקיעה.",
+            steps: ["לבנות תוכנית סוף שבוע אחת מלאה, שעה אחרי שעה", "למצוא מקום אחד שותף על הים", "לפתוח קבוצת פיילוט של שמונה אנשים"],
+            skills: ["הפקת אירועים קטנים", "הנחיית קבוצות", "שיווק דרך תוכן והמלצות"],
+            inc: "תשלום למשתתף בסוף שבוע, ריטריטים פרטיים לקבוצות, ושיתופי פעולה עם מלונות.",
+            risks: ["לוגיסטיקה וביטולים", "אחריות על בריאות המשתתפים"],
+            val: "בתוך שבועיים: דף הרשמה אחד ורשימת המתנה. חמישה עשר נרשמים אומרים שיש ביקוש אמיתי.",
+            ik: { love: "ים, נשימה ורוגע", good: "הנחיה, אירוח ובניית חוויה", world: "אנשים שחוקים שמחפשים עצירה אמיתית", paid: "ריטריטים וסופי שבוע חווייתיים" },
+            s2: { verdict: "promising", dem: ["תיירות בריאות צומחת בעולם", "ריטריטים קטנים מתמלאים מהמלצות", "חברות קונות ימי רוגע לצוותים"],
+              gaps: ["מקום שותף", "ביטוח ותנאי ביטול", "שותפי הנחיה משלימים"],
+              routes: ["קבוצות פתוחות מהרשתות", "ימי צוות לחברות", "שיתוף פעולה עם מלונות בוטיק"],
+              search: "ריטריט ים נשימה | Wellness retreat business",
+              weeks: ["בניית תוכנית סוף השבוע", "פגישה עם שני מקומות על הים", "דף הרשמה ורשימת המתנה", "פרסום ופתיחת קבוצת פיילוט"],
+              miles: ["תוכנית מלאה", "מקום שותף סגור", "קבוצת פיילוט מלאה"],
+              mets: ["משתתפים בריטריט", "מחיר למשתתף", "אחוז נרשמים חוזרים"],
+              pits: ["להפקיד כסף למקום לפני שיש נרשמים", "להעמיס תוכנית בלי זמן חופשי"],
+              goal: "שני ריטריטים מלאים וביקורות שממלאות את השלישי." }
+          },
+          en: { n: "Sea, Breath and Movement Retreats", tag: "Small weekends that connect sea, breath and movement, for people who need to stop and come back to themselves.",
+            up: "From attending other people's retreats to producing your own. An upgrade from a personal experience to a premium experience business.",
+            lev: "Your unique mix: sea, breath, movement and hosting.",
+            mkt: "Wellness tourism is one of the world's fastest growing industries, and small quality retreats fill up through referrals.",
+            day: "Sunrise breathing on the beach, a sea session in the morning, a good meal, movement and relaxation in the afternoon, and a closing circle at sunset.",
+            steps: ["Build one full weekend program, hour by hour", "Find one partner venue by the sea", "Open a pilot group of eight people"],
+            skills: ["Small event production", "Group facilitation", "Marketing through content and referrals"],
+            inc: "Per-participant weekend fees, private group retreats, and hotel partnerships.",
+            risks: ["Logistics and cancellations", "Responsibility for participants' health"],
+            val: "Within two weeks: one registration page and a waiting list. Fifteen signups mean real demand.",
+            ik: { love: "Sea, breath and calm", good: "Facilitation, hosting and experience building", world: "Burned-out people looking for a real pause", paid: "Retreats and experience weekends" },
+            s2: { verdict: "promising", dem: ["Wellness tourism is growing worldwide", "Small retreats fill through referrals", "Companies buy team calm days"],
+              gaps: ["A partner venue", "Insurance and cancellation terms", "Complementary facilitator partners"],
+              routes: ["Open groups from social", "Company team days", "Boutique hotel partnerships"],
+              search: "Wellness retreat business",
+              weeks: ["Build the weekend program", "Meet two seaside venues", "A registration page and waiting list", "Publish and open a pilot group"],
+              miles: ["A full program", "A partner venue closed", "A full pilot group"],
+              mets: ["Participants per retreat", "Price per participant", "Returning signup rate"],
+              pits: ["Depositing venue money before signups exist", "Overloading the program with no free time"],
+              goal: "Two full retreats and reviews that fill the third." }
+          }
+        }),
+        D({
+          id: "onlineshop", interests: ["design", "biz_i", "hands"], energizers: ["business", "create"],
+          kw: ["מכירות", "חנות", "מוצרים", "אונליין", "אטסי", "shop", "store", "products", "online", "etsy", "ecommerce"],
+          he: { n: "מותג מוצרים בנישה שאתה אוהב", tag: "ליין מוצרים קטן ומדויק סביב תחום שאתה חי אותו, נמכר אונליין לקהל שמרגיש כמוך.",
+            up: "מלקנות ציוד ומוצרים של אחרים ללמכור את שלך. שדרוג מצרכן ליוצר מותג עם נכס שגדל.",
+            lev: "ההיכרות העמוקה שלך עם הנישה ועם מה שחסר בה באמת.",
+            mkt: "קניות אונליין בנישות תחביב צומחות, ומותגים קטנים עם סיפור אמיתי מנצחים גנריות.",
+            day: "בוקר של פיתוח מוצר ובדיקות, צהריים צילום ואריזה, אחר הצהריים שירות לקוחות ותוכן שמספר את הסיפור.",
+            steps: ["לבחור מוצר אחד ראשון ולבדוק אותו על עשרה אנשים מהנישה", "לייצר סדרה קטנה או להדפיס לפי דרישה", "לפתוח חנות פשוטה ולפרסם תוכן שבועי"],
+            skills: ["בחירת מוצר ובקרת איכות", "צילום מוצר", "יסודות פרסום ממומן"],
+            inc: "מכירות אונליין ישירות, שיתופי פעולה עם חנויות נישה, ומהדורות מוגבלות.",
+            risks: ["מלאי שנתקע", "להתאהב במוצר שהקהל לא רוצה"],
+            val: "בתוך שבועיים: עמוד מכירה אחד ועשר הזמנות מוקדמות. פחות מזה? מחליפים מוצר, לא חלום.",
+            ik: { love: "הנישה והמוצרים שלה", good: "טעם ובחירת מוצר", world: "קהל נישה שמחפש מוצרים טובים יותר", paid: "מכירות אונליין ושיתופי פעולה" },
+            s2: { verdict: "uncertain", dem: ["צמיחה במסחר אונליין בנישות", "קהלי תחביב נאמנים ומוכנים לשלם", "כלים זולים לחנות ולשילוח"],
+              gaps: ["ספק אמין", "בדיקת מוצר אמיתית", "יסודות שיווק ממומן"],
+              routes: ["חנות עצמאית אונליין", "מרקטפלייסים", "מכירה דרך חנויות נישה פיזיות"],
+              search: "חנות אונליין נישה | Niche ecommerce brand",
+              weeks: ["בחירת מוצר ובדיקה על עשרה אנשים", "סדרת ייצור קטנה או הדפסה לפי דרישה", "פתיחת חנות פשוטה", "פרסום שבועי וקמפיין בדיקה קטן"],
+              miles: ["מוצר נבחר ונבדק", "חנות חיה", "חמישים מכירות ראשונות"],
+              mets: ["מכירות בשבוע", "שולי רווח למוצר", "אחוז לקוחות חוזרים"],
+              pits: ["מלאי גדול לפני בדיקה", "יותר מדי מוצרים בהתחלה"],
+              goal: "מוצר אחד שמוכר באופן קבוע וערוץ מכירה אחד שעובד." }
+          },
+          en: { n: "A Niche Product Brand You Live", tag: "A small, precise product line around a field you live and breathe, sold online to an audience that feels like you.",
+            up: "From buying other people's gear and products to selling your own. An upgrade from consumer to brand creator with a growing asset.",
+            lev: "Your deep knowledge of the niche and of what is truly missing in it.",
+            mkt: "Online shopping in hobby niches is growing, and small brands with a real story beat generic ones.",
+            day: "A morning of product development and testing, product photography and packing at noon, and customer care plus story content in the afternoon.",
+            steps: ["Pick one first product and test it on ten people from the niche", "Produce a small batch or print on demand", "Open a simple store and publish weekly content"],
+            skills: ["Product selection and quality control", "Product photography", "Paid advertising basics"],
+            inc: "Direct online sales, niche store partnerships, and limited editions.",
+            risks: ["Stuck inventory", "Falling in love with a product the audience does not want"],
+            val: "Within two weeks: one sales page and ten pre-orders. Less than that? Swap the product, not the dream.",
+            ik: { love: "The niche and its products", good: "Taste and product selection", world: "A niche audience looking for better products", paid: "Online sales and partnerships" },
+            s2: { verdict: "uncertain", dem: ["Growth in niche ecommerce", "Loyal hobby audiences willing to pay", "Cheap store and shipping tools"],
+              gaps: ["A reliable supplier", "Real product testing", "Paid marketing basics"],
+              routes: ["An independent online store", "Marketplaces", "Sales through physical niche stores"],
+              search: "Niche ecommerce brand",
+              weeks: ["Pick a product and test it on ten people", "A small batch or print on demand", "Open a simple store", "Weekly content and a small test campaign"],
+              miles: ["Product chosen and tested", "A live store", "First fifty sales"],
+              mets: ["Sales per week", "Margin per product", "Returning customer rate"],
+              pits: ["Big inventory before testing", "Too many products at the start"],
+              goal: "One product selling steadily and one working sales channel." }
+          }
+        }),
+        D({
+          id: "consult", interests: ["biz_i", "data_i", "tech"], energizers: ["business", "data", "organize"],
+          kw: ["ייעוץ", "ניסיון", "ניהול", "אסטרטגיה", "consulting", "management", "strategy", "experience"],
+          he: { n: "ייעוץ עצמאי בתחום המומחיות שלך", tag: "לארוז שנים של ניסיון לשירות ייעוץ שחברות קונות בלי לגייס משרה מלאה.",
+            up: "משכיר שמחליף שעות בכסף ליועץ שמחליף תוצאות בכסף. שדרוג בתמחור, בעצמאות ובלוח הזמנים.",
+            lev: "הניסיון הספציפי שלך והטעויות שכבר שילמת עליהן, שחוסכות ללקוח שנה.",
+            mkt: "חברות מעדיפות לקנות מומחיות נקודתית במקום לגייס, ושוק היועצים העצמאיים גדל.",
+            day: "פגישת לקוח אחת עמוקה בבוקר, עבודת ניתוח ומסמך בצהריים, שיחת היכרות עם לקוח הבא, וסוף יום מוקדם.",
+            steps: ["להגדיר הצעה אחת: בעיה, תהליך, תוצר, מחיר", "לסגור לקוח פיילוט אחד מהרשת הקיימת שלך", "לארוז את הפיילוט כמקרה בוחן"],
+            skills: ["אריזת הצעה ותמחור", "כתיבת מסמכים חדים", "מכירת שיחות, לא שעות"],
+            inc: "פרויקטי ייעוץ, ריטיינר חודשי, וימי ייעוץ מרוכזים.",
+            risks: ["צינור לקוחות לא יציב", "תלות גדולה בלקוח אחד"],
+            val: "בתוך שבועיים: עשר שיחות עם אנשים מהרשת שלך. אם שלושה שואלים כמה זה עולה, יש הצעה.",
+            ik: { love: "פתרון בעיות ועבודה עם אנשים חכמים", good: "ניסיון עמוק בתחום אחד", world: "חברות שצריכות מומחיות בלי לגייס", paid: "פרויקטי ייעוץ וריטיינרים" },
+            s2: { verdict: "strong", dem: ["חברות קונות מומחיות נקודתית", "צמיחה בעבודה עצמאית מקצועית", "רשתות קשרים מניעות את רוב העסקאות"],
+              gaps: ["הצעה אחת חדה", "מקרה בוחן ראשון", "תשתית עסקית פשוטה"],
+              routes: ["לקוחות מהרשת הקיימת", "שותפויות עם סוכנויות", "הרצאות שמייצרות פניות"],
+              search: "יועץ עצמאי | Independent consultant business",
+              weeks: ["הגדרת ההצעה והמחיר", "עשר שיחות ברשת הקשרים", "סגירת לקוח פיילוט", "אריזת מקרה בוחן ועמוד שירות"],
+              miles: ["הצעה כתובה", "לקוח פיילוט", "מקרה בוחן חי"],
+              mets: ["שיחות היכרות בחודש", "אחוז סגירה", "הכנסה ללקוח"],
+              pits: ["למכור שעות במקום תוצאות", "להסתמך על לקוח אחד"],
+              goal: "שלושה לקוחות פעילים וצינור פניות קבוע." }
+          },
+          en: { n: "Independent Consulting in Your Expertise", tag: "Package years of experience into a consulting service companies buy without hiring a full-time role.",
+            up: "From an employee trading hours for money to a consultant trading outcomes for money. An upgrade in pricing, independence and schedule.",
+            lev: "Your specific experience and the mistakes you already paid for, which save a client a year.",
+            mkt: "Companies prefer buying focused expertise over hiring, and the independent consulting market is growing.",
+            day: "One deep client meeting in the morning, analysis and a document at noon, an intro call with the next client, and an early end to the day.",
+            steps: ["Define one offer: problem, process, deliverable, price", "Close one pilot client from your existing network", "Pack the pilot as a case study"],
+            skills: ["Offer packaging and pricing", "Sharp document writing", "Selling conversations, not hours"],
+            inc: "Consulting projects, a monthly retainer, and focused consulting days.",
+            risks: ["An unsteady client pipeline", "Over-dependence on one client"],
+            val: "Within two weeks: ten calls with people from your network. If three ask what it costs, you have an offer.",
+            ik: { love: "Problem solving and smart people", good: "Deep experience in one field", world: "Companies needing expertise without hiring", paid: "Consulting projects and retainers" },
+            s2: { verdict: "strong", dem: ["Companies buy focused expertise", "Growth in professional independent work", "Networks drive most deals"],
+              gaps: ["One sharp offer", "A first case study", "Simple business infrastructure"],
+              routes: ["Clients from your existing network", "Agency partnerships", "Talks that generate inquiries"],
+              search: "Independent consulting business",
+              weeks: ["Define the offer and price", "Ten calls in your network", "Close a pilot client", "Pack a case study and a service page"],
+              miles: ["A written offer", "A pilot client", "A live case study"],
+              mets: ["Intro calls per month", "Close rate", "Revenue per client"],
+              pits: ["Selling hours instead of outcomes", "Relying on one client"],
+              goal: "Three active clients and a steady inquiry pipeline." }
+          }
+        }),
+        D({
+          id: "trips", interests: ["travel", "sea", "people_i", "photo"], energizers: ["people", "nature", "create"],
+          kw: ["טיולים", "תיירות", "הדרכה", "טבע", "travel", "tours", "tourism", "guide", "trips"],
+          he: { n: "טיולי בוטיק והדרכת קבוצות קטנות", tag: "מסלולים אישיים במקומות שאתה מכיר באמת, לקבוצות קטנות שמחפשות עומק ולא אוטובוס.",
+            up: "מלטייל לבד או עם חברים לעסק חוויות עם קבוצות שמשלמות על הידע והטעם שלך.",
+            lev: "המקומות הסודיים שלך, הסיפורים, והיכולת לחבר קבוצה של זרים ליום אחד.",
+            mkt: "מטיילים מחפשים חוויות מקומיות אותנטיות, ופלטפורמות החוויות צומחות כל שנה.",
+            day: "בוקר מוקדם בנקודת פתיחה יפה, סיפורים והסברים לאורך המסלול, ארוחה מקומית, ותמונות קבוצתיות בשקיעה.",
+            steps: ["לבנות מסלול דגל אחד של יום מלא", "להריץ שני טיולי פיילוט ולבקש ביקורות", "לפרסם בשתי פלטפורמות חוויות וברשתות"],
+            skills: ["בניית מסלול וסיפור", "הדרכה וניהול קבוצה", "צילום קבוצתי ותוכן"],
+            inc: "תשלום למשתתף, טיולים פרטיים למשפחות וחברות, וימי גיבוש.",
+            risks: ["מזג אוויר וביטולים", "אחריות וביטוח על קבוצה"],
+            val: "בתוך שבועיים: טיול פיילוט אחד עם שמונה משתתפים משלמים. הביקורות שלהם הן השיווק הבא.",
+            lic: "להדרכה רשמית באתרים מסוימים צריך רישיון מורה דרך. מתחילים במסלולים שלא דורשים אותו, והרישיון הוא צעד המשך, לא חסם.",
+            ik: { love: "טיולים, מקומות ואנשים", good: "סיפורים והיכרות עם השטח", world: "מטיילים שרוצים עומק מקומי אמיתי", paid: "טיולים מודרכים וימי גיבוש" },
+            s2: { verdict: "promising", dem: ["ביקוש לחוויות מקומיות אותנטיות", "צמיחה בפלטפורמות חוויות", "חברות קונות ימי גיבוש בטבע"],
+              gaps: ["ביטוח מתאים", "מסלול דגל מתומחר", "נוכחות בפלטפורמות חוויות"],
+              routes: ["פלטפורמות חוויות בינלאומיות", "קבוצות פרטיות מהרשתות", "ימי גיבוש לחברות"],
+              search: "סיורים מודרכים פרטיים | Boutique tours guide business",
+              weeks: ["בניית מסלול הדגל", "טיול פיילוט ראשון", "ביקורות ופרסום בפלטפורמות", "טיול שני ולוח חודשי"],
+              miles: ["מסלול דגל מוכן", "ביקורות ראשונות", "לוח טיולים חודשי"],
+              mets: ["משתתפים בחודש", "מחיר למשתתף", "דירוג ממוצע"],
+              pits: ["מסלול ארוך מדי ועמוס", "בלי ביטוח ותנאי ביטול ברורים"],
+              goal: "ארבעה טיולים בחודש ודירוג שמביא הזמנות לבד." }
+          },
+          en: { n: "Boutique Trips and Small Group Guiding", tag: "Personal routes in places you truly know, for small groups looking for depth, not a tour bus.",
+            up: "From traveling alone or with friends to an experience business with groups paying for your knowledge and taste.",
+            lev: "Your secret spots, your stories, and your ability to bond a group of strangers for a day.",
+            mkt: "Travelers look for authentic local experiences, and experience platforms grow every year.",
+            day: "An early morning at a beautiful starting point, stories and explanations along the route, a local meal, and group photos at sunset.",
+            steps: ["Build one full-day flagship route", "Run two pilot trips and ask for reviews", "Publish on two experience platforms and on social"],
+            skills: ["Route and story building", "Guiding and group management", "Group photography and content"],
+            inc: "Per-participant fees, private trips for families and companies, and team days.",
+            risks: ["Weather and cancellations", "Responsibility and insurance for a group"],
+            val: "Within two weeks: one pilot trip with eight paying participants. Their reviews are your next marketing.",
+            lic: "Official guiding at certain sites needs a tour guide license. Start with routes that do not require it; the license is a later step, not a wall.",
+            ik: { love: "Trips, places and people", good: "Stories and field knowledge", world: "Travelers who want real local depth", paid: "Guided trips and team days" },
+            s2: { verdict: "promising", dem: ["Demand for authentic local experiences", "Growth in experience platforms", "Companies buy nature team days"],
+              gaps: ["Proper insurance", "A priced flagship route", "Presence on experience platforms"],
+              routes: ["International experience platforms", "Private groups from social", "Company team days"],
+              search: "Boutique tours guide business",
+              weeks: ["Build the flagship route", "First pilot trip", "Reviews and platform publishing", "A second trip and a monthly calendar"],
+              miles: ["Flagship route ready", "First reviews", "A monthly trip calendar"],
+              mets: ["Participants per month", "Price per participant", "Average rating"],
+              pits: ["A route that is too long and packed", "No insurance and unclear cancellation terms"],
+              goal: "Four trips a month and a rating that brings bookings on its own." }
+          }
+        }),
+        D({
+          id: "trainingbiz", interests: ["sport", "health", "teach_i"], energizers: ["teach", "people", "nature"],
+          kw: ["אימון", "כושר", "ריצה", "יוגה", "ספורט", "fitness", "training", "running", "yoga", "sport"],
+          he: { n: "אימון אישי וקבוצות קטנות בחוץ", tag: "אימונים אישיים וקבוצות בוקר קטנות בפארק ובים, בלי סטודיו ובלי הוצאות קבועות.",
+            up: "מלהתאמן לבד או לעזור לחברים למאמן עם לקוחות קבועים והכנסה שבועית יציבה.",
+            lev: "המשמעת שלך, התוצאות על עצמך, והאנרגיה שמדביקה אחרים.",
+            mkt: "אימוני חוץ וקבוצות קטנות צמחו מאוד, ואנשים מעדיפים מאמן אישי על מנוי גדול שלא מנוצל.",
+            day: "קבוצת בוקר בשש וחצי, שני אימונים אישיים, צהריים של תכנון תוכניות, ואימון אחרון בשקיעה.",
+            steps: ["להשלים הסמכת מאמן כושר מוכרת", "לפתוח קבוצת בוקר פיילוט של שישה אנשים", "לבנות תוכניות אישיות לשלושה לקוחות ראשונים"],
+            skills: ["בניית תוכניות אימון", "עבודה עם מתחילים", "שיווק מקומי והמלצות"],
+            inc: "מנוי חודשי לקבוצה, אימונים אישיים, ותוכניות ליווי אונליין.",
+            risks: ["שעות מוקדמות ופיזיות", "פציעות לקוחות דורשות ביטוח וזהירות"],
+            val: "בתוך שבועיים: קבוצת פיילוט של שישה משתתפים. אם ארבעה ממשיכים לחודש שני, יש עסק.",
+            lic: "צריך הסמכת מאמן מוכרת וביטוח. ההסמכה היא הצעד הראשון בתוכנית, לא תנאי לבדיקת הביקוש.",
+            ik: { love: "תנועה, בוקר ואוויר פתוח", good: "משמעת ואנרגיה מדבקת", world: "אנשים שצריכים מסגרת קטנה ואישית", paid: "קבוצות ואימונים אישיים" },
+            s2: { verdict: "promising", dem: ["צמיחה באימוני חוץ וקבוצות קטנות", "מעבר ממנויי ענק לליווי אישי", "ביקוש לאימוני בוקר לפני העבודה"],
+              gaps: ["הסמכת מאמן", "ביטוח מקצועי", "מיקום קבוע ומותר"],
+              routes: ["קבוצות שכונתיות", "אימונים אישיים מפה לאוזן", "ליווי אונליין משלים"],
+              search: "מאמן כושר אישי קבוצות | Outdoor personal training business",
+              weeks: ["בדיקת הסמכה והרשמה", "פתיחת קבוצת פיילוט", "שלוש תוכניות אישיות ראשונות", "פרסום מקומי והמלצות"],
+              miles: ["הסמכה בעיצומה", "קבוצת פיילוט פעילה", "עשרה לקוחות קבועים"],
+              mets: ["לקוחות קבועים", "הכנסה שבועית", "אחוז התמדה חודשי"],
+              pits: ["להתחיל בלי ביטוח", "מחיר נמוך שגורם לשחיקה"],
+              goal: "עשרה לקוחות קבועים והכנסה שבועית יציבה." }
+          },
+          en: { n: "Personal Training and Small Outdoor Groups", tag: "Personal sessions and small morning groups in the park and by the sea, with no studio and no fixed costs.",
+            up: "From training alone or helping friends to a coach with steady clients and stable weekly income.",
+            lev: "Your discipline, your own results, and energy that rubs off on others.",
+            mkt: "Outdoor training and small groups have grown a lot, and people prefer a personal coach over a big unused membership.",
+            day: "A morning group at six thirty, two personal sessions, program planning at noon, and a last session at sunset.",
+            steps: ["Complete a recognized fitness coaching certification", "Open a pilot morning group of six people", "Build personal programs for three first clients"],
+            skills: ["Training program building", "Working with beginners", "Local marketing and referrals"],
+            inc: "Monthly group memberships, personal sessions, and online coaching programs.",
+            risks: ["Early, physical hours", "Client injuries require insurance and care"],
+            val: "Within two weeks: a pilot group of six participants. If four continue to a second month, you have a business.",
+            lic: "A recognized coaching certification and insurance are required. The certification is step one in the plan, not a condition for testing demand.",
+            ik: { love: "Movement, mornings and open air", good: "Discipline and contagious energy", world: "People who need a small, personal framework", paid: "Groups and personal sessions" },
+            s2: { verdict: "promising", dem: ["Growth in outdoor and small group training", "A shift from big memberships to personal coaching", "Demand for pre-work morning training"],
+              gaps: ["Coaching certification", "Professional insurance", "A fixed, permitted location"],
+              routes: ["Neighborhood groups", "Personal sessions by referral", "Complementary online coaching"],
+              search: "Outdoor personal training business",
+              weeks: ["Check certification and enroll", "Open a pilot group", "First three personal programs", "Local publishing and reviews"],
+              miles: ["Certification underway", "An active pilot group", "Ten steady clients"],
+              mets: ["Steady clients", "Weekly income", "Monthly retention rate"],
+              pits: ["Starting without insurance", "Pricing so low it burns you out"],
+              goal: "Ten steady clients and stable weekly income." }
+          }
+        })
+      ];
+
+      /* ================= State ================= */
+      var state = {
+        name: "", email: "", ig: "", invite: "",
+        hasShot: false,
+        result: null,        // { prof: scoredEntry, biz: scoredEntry, confidence }
+        shownProf: [],       // ids already shown, for alternatives
+        shownBiz: [],
+        deepOpen: false,
+        published: false,
+        stage2For: null
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+      function copyText(text, okMsg) {
+        function done() { toast(okMsg || T().copied); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { toast(text.slice(0, 60) + "…"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      }
+
+      /* ================= Chips ================= */
+      function buildChips(containerId, items, labelFn) {
+        var box = $(containerId); box.innerHTML = "";
+        items.forEach(function (it) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip-btn";
+          b.setAttribute("data-val", it.v); b.setAttribute("aria-pressed", "false");
+          b.textContent = labelFn(it);
+          box.appendChild(b);
+        });
+      }
+      function wireChipGroup(id) {
+        var group = $(id);
+        group.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip-btn"); if (!btn) return;
+          var max = parseInt(group.getAttribute("data-max") || "1", 10);
+          var pressed = btn.getAttribute("aria-pressed") === "true";
+          if (max === 1) {
+            group.querySelectorAll(".chip-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+            btn.setAttribute("aria-pressed", pressed ? "false" : "true");
+          } else {
+            if (!pressed) {
+              var count = group.querySelectorAll('[aria-pressed="true"]').length;
+              if (count >= max) { toast(lang === "he" ? "אפשר לבחור עד " + max + " כאן" : "You can pick up to " + max + " here"); return; }
+            }
+            btn.setAttribute("aria-pressed", pressed ? "false" : "true");
+          }
+        });
+      }
+      function groupValues(id) {
+        var vals = [];
+        $(id).querySelectorAll('[aria-pressed="true"]').forEach(function (b) { vals.push(b.getAttribute("data-val")); });
+        return vals;
+      }
+      function refreshChipLabels() {
+        buildChips("q-energy", ENERGY, function (it) { return it[lang]; });
+        buildChips("q-style", STYLES, function (it) { return it[lang]; });
+        buildChips("q-interests", INTERESTS, function (it) { return it[lang]; });
+        buildChips("q-refine", REFINE_OPTS, function (it) { return it[lang]; });
+      }
+
+      /* ================= i18n apply ================= */
+      function applyLang() {
+        var t = T();
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+        $("lang-he").setAttribute("aria-pressed", lang === "he" ? "true" : "false");
+        $("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (typeof t[key] === "string") el.textContent = t[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (typeof t[key] === "string") el.innerHTML = t[key];
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-ph");
+          if (typeof t[key] === "string") el.setAttribute("placeholder", t[key]);
+        });
+        $("free-features").innerHTML = t.freeFeatures.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+        $("deep-features").innerHTML = t.deepFeatures.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+        $("share-caption").value = lang === "he" ? PROMO_HE : PROMO_EN;
+        refreshChipLabels();
+        updateSkipNote();
+        if (state.result) renderResults(true);
+      }
+      function setLang(l) { lang = l; applyLang(); }
+      $("lang-he").addEventListener("click", function () { setLang("he"); });
+      $("lang-en").addEventListener("click", function () { setLang("en"); });
+
+      /* ================= Entry ================= */
+      function showError(id, msg) {
+        var e = $(id);
+        if (!msg) { e.classList.remove("show"); e.textContent = ""; return; }
+        e.textContent = msg; e.classList.add("show");
+        e.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function updateSkipNote() {
+        var ig = $("f-ig").value.trim();
+        $("skip-note").textContent = T().skipNote(!!ig);
+        var wiz = $("h-wizard");
+        if (wiz) wiz.textContent = T().wizTitle($("f-name").value.trim());
+      }
+      $("f-ig").addEventListener("input", updateSkipNote);
+      $("f-name").addEventListener("input", updateSkipNote);
+
+      $("start-btn").addEventListener("click", function () {
+        var t = T();
+        var name = $("f-name").value.trim();
+        var email = $("f-email").value.trim();
+        if (name.length < 2) { showError("entry-error", t.errName); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("entry-error", t.errEmail); return; }
+        showError("entry-error", "");
+        state.name = name; state.email = email;
+        state.ig = $("f-ig").value.trim(); state.invite = $("f-invite").value.trim();
+        $("h-wizard").textContent = t.wizTitle(name);
+        updateSkipNote();
+        $("wizard-panel").hidden = false;
+        $("wizard-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* Screenshot: stays on the device. We only preview it; the analysis
+         signals come from the visitor's taps and pasted text. */
+      $("f-shot").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        showError("shot-error", "");
+        if (!f) return;
+        if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { showError("shot-error", T().errImg); this.value = ""; return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          $("shot-img").src = reader.result;
+          $("shot-img").alt = lang === "he" ? "צילום המסך מפרופיל האינסטגרם שלך" : "Your Instagram profile screenshot";
+          $("shot-preview").classList.add("show");
+          state.hasShot = true;
+        };
+        reader.onerror = function () { showError("shot-error", T().errImg); };
+        reader.readAsDataURL(f);
+      });
+      $("shot-remove").addEventListener("click", function () {
+        $("f-shot").value = ""; $("shot-img").src = "";
+        $("shot-preview").classList.remove("show");
+        state.hasShot = false;
+      });
+
+      /* ================= Engine ================= */
+      function collectSignals(requireMaterial) {
+        var energy = groupValues("q-energy");
+        var style = groupValues("q-style")[0] || "";
+        var interests = groupValues("q-interests").slice();
+        var bio = $("f-bio").value.trim();
+        var hay = (state.ig + " " + bio).toLowerCase();
+        var textHits = [];
+        INTERESTS.forEach(function (it) {
+          var hit = it.kw.some(function (kw) { return hay.indexOf(kw.toLowerCase()) !== -1; });
+          if (hit) {
+            textHits.push(it);
+            if (interests.indexOf(it.v) === -1) interests.push(it.v);
+          }
+        });
+        if (requireMaterial && interests.length < 2 && bio.length < 20 && !state.hasShot) return null;
+        return { energy: energy, style: style, interests: interests, bio: bio, textHits: textHits, hay: hay };
+      }
+      function scorePool(pool, sig, excludeIds) {
+        var scored = pool.map(function (item) {
+          var c = item[lang];
+          var score = 0, ev = [];
+          item.interests.forEach(function (iv) {
+            if (sig.interests.indexOf(iv) !== -1) {
+              score += 5;
+              var io = INTERESTS.filter(function (x) { return x.v === iv; })[0];
+              if (io) ev.push(io[lang]);
+            }
+          });
+          item.energizers.forEach(function (e) { if (sig.energy.indexOf(e) !== -1) score += 3; });
+          item.kw.forEach(function (kw) {
+            if (sig.hay.indexOf(kw.toLowerCase()) !== -1) { score += 2; if (ev.length < 8 && ev.indexOf(kw) === -1) ev.push(kw); }
+          });
+          if (sig.style === "solo" && item.energizers.indexOf("business") !== -1) score += 2;
+          if (sig.style === "field" && item.energizers.indexOf("nature") !== -1) score += 2;
+          return { item: item, c: c, score: score, ev: ev };
+        });
+        scored = scored.filter(function (s) { return excludeIds.indexOf(s.item.id) === -1; });
+        scored.sort(function (a, b) { return b.score - a.score; });
+        return scored;
+      }
+      function runAnalysis(sig, isAlt) {
+        var profPool = scorePool(PROFESSIONS, sig, isAlt ? state.shownProf : []);
+        var bizPool = scorePool(BUSINESSES, sig, isAlt ? state.shownBiz : []);
+        var prof = profPool[0], biz = bizPool[0];
+        var topScore = Math.max(prof.score, biz.score, 1);
+        function pct(s) { return Math.max(55, Math.min(97, Math.round(52 + (s.score / topScore) * 45))); }
+        prof.pct = pct(prof); biz.pct = pct(biz);
+        state.shownProf.push(prof.item.id);
+        state.shownBiz.push(biz.item.id);
+        var material = sig.interests.length * 2 + (sig.bio.length > 60 ? 3 : sig.bio.length > 20 ? 2 : 0) + (state.hasShot ? 1 : 0) + sig.energy.length + (sig.style ? 1 : 0);
+        var confidence = Math.max(45, Math.min(96, 38 + material * 4));
+        state.result = { prof: prof, biz: biz, sig: sig, confidence: confidence };
+        state.stage2For = null;
+        $("stage2-panel").hidden = true;
+        renderResults(false);
+      }
+      function doAnalyze(requireMaterial) {
+        var sig = collectSignals(requireMaterial);
+        if (!sig) { showError("wiz-error", T().errMaterial); return; }
+        showError("wiz-error", "");
+        state.shownProf = []; state.shownBiz = [];
+        runAnalysis(sig, false);
+      }
+      $("suggest-btn").addEventListener("click", function () { doAnalyze(true); });
+      $("skip-btn").addEventListener("click", function () { doAnalyze(false); });
+
+      /* ================= Rendering ================= */
+      function ikigaiOf(entry) { return entry.c.ik; }
+      function renderSignals(r) {
+        var t = T(), sig = r.sig;
+        var html = '<div class="signals-box"><h3>' + esc(t.signalsTitle) + "</h3>";
+        if (sig.interests.length) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigInterests) + '</span><div class="tags">' +
+            sig.interests.map(function (v) {
+              var io = INTERESTS.filter(function (x) { return x.v === v; })[0];
+              return io ? '<span class="tag">' + esc(io[lang]) + "</span>" : "";
+            }).join("") + "</div></div>";
+        }
+        if (sig.textHits.length) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigFromText) + '</span><div class="tags">' +
+            sig.textHits.map(function (io) { return '<span class="tag good">' + esc(io[lang]) + "</span>"; }).join("") + "</div></div>";
+        }
+        if (sig.energy.length) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigEnergy) + '</span><div class="tags">' +
+            sig.energy.map(function (v) {
+              var eo = ENERGY.filter(function (x) { return x.v === v; })[0];
+              return eo ? '<span class="tag">' + esc(eo[lang]) + "</span>" : "";
+            }).join("") + "</div></div>";
+        }
+        var styleObj = STYLES.filter(function (x) { return x.v === sig.style; })[0];
+        if (styleObj) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigStyle) + '</span><div class="tags"><span class="tag">' + esc(styleObj[lang]) + "</span></div></div>";
+        }
+        html += '<p style="margin:8px 0 0;color:var(--ink-faint);font-size:0.9rem">' + esc(t.confidence(r.confidence)) + "</p>";
+        html += "</div>";
+        return html;
+      }
+      function dirCard(entry, kindLabel, kindKey) {
+        var t = T(), c = entry.c;
+        var html = '<article class="dir-card">';
+        html += '<div class="dir-head"><div><div class="dir-kicker">' + esc(kindLabel) + "</div>";
+        html += "<h3>" + esc(c.n) + "</h3>";
+        html += '<p class="tagline">' + esc(c.tag) + "</p></div>";
+        html += '<div class="match"><div class="pct">' + entry.pct + '%</div><div class="mlabel">' + esc(t.matchLabel) + "</div></div></div>";
+        html += '<div class="matchbar"><i style="width:' + entry.pct + '%"></i></div>';
+
+        if (state.deepOpen) {
+          html += "<h4>" + esc(t.whyFit) + "</h4>";
+          if (entry.ev.length) {
+            html += "<p>" + esc(t.evidenceFrom) + "</p>";
+            html += '<div class="evidence">' + entry.ev.slice(0, 8).map(function (h) { return '<span class="ev">' + esc(h) + "</span>"; }).join("") + "</div>";
+          } else {
+            html += "<p>" + esc(t.pickedByAnswers) + "</p>";
+          }
+          html += "<p><b>" + esc(t.upsideLabel) + "</b> " + esc(c.up) + "</p>";
+          html += "<p><b>" + esc(t.leverageLabel) + "</b> " + esc(c.lev) + "</p>";
+          html += "<p><b>" + esc(t.marketLabel) + "</b> " + esc(c.mkt) + "</p>";
+          html += "<p><b>" + esc(t.dayInLife) + "</b> " + esc(c.day) + "</p>";
+          if (c.lic) html += '<div class="license-note"><b>' + esc(t.licenseLabel) + "</b> " + esc(c.lic) + "</div>";
+          html += "<h4>" + esc(t.firstSteps) + "</h4><ol>" + c.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
+          html += "<h4>" + esc(t.skillsToBuild) + '</h4><div class="tags">' + c.skills.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</div>";
+          html += "<h4>" + esc(t.incomePath) + "</h4><p>" + esc(c.inc) + "</p>";
+          html += "<h4>" + esc(t.risks) + "</h4><ul>" + c.risks.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+          html += "<p><b>" + esc(t.validation) + "</b> " + esc(c.val) + "</p>";
+          html += '<div class="btn-row"><button type="button" class="btn primary" data-choose="' + kindKey + '">' + esc(state.stage2For === kindKey ? t.chooseAgain : t.choose) + "</button></div>";
+        } else {
+          html += '<div class="locked-box"><h4>' + esc(t.whyFitLocked) + "</h4><ul>" +
+            t.deepFeatures.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>";
+        }
+        html += "</article>";
+        return html;
+      }
+      function renderIkigai(r) {
+        var t = T();
+        var p = ikigaiOf(r.prof), b = ikigaiOf(r.biz);
+        function row(label, a, bb) {
+          return '<div class="ik"><b>' + esc(label) + "</b><p>" + esc(a) + " · " + esc(bb) + "</p></div>";
+        }
+        return '<div class="dir-card"><h3 style="font-size:1.35rem">' + esc(t.ikigaiTitle) + '</h3><div class="ikigai">' +
+          row(t.ikLove, p.love, b.love) + row(t.ikGood, p.good, b.good) +
+          row(t.ikWorld, p.world, b.world) + row(t.ikPaid, p.paid, b.paid) +
+          "</div></div>";
+      }
+      function renderResults(keepScroll) {
+        var t = T(), r = state.result;
+        if (!r) return;
+        $("results").hidden = false;
+        $("h-results").textContent = t.resultsTitle(state.name);
+        $("results-sub").textContent = state.resultAlt ? t.resultsSubAlt : t.resultsSubPrivate;
+        $("unlocked-slot").innerHTML = state.deepOpen ? "" : "";
+        $("signals-slot").innerHTML = renderSignals(r);
+        $("directions-slot").innerHTML =
+          dirCard(r.prof, t.profKind, "prof") + dirCard(r.biz, t.bizKind, "biz");
+        $("ikigai-slot").innerHTML = state.deepOpen ? renderIkigai(r) : "";
+        $("share-locked").hidden = state.deepOpen;
+        $("share-open").hidden = !state.deepOpen;
+        updatePublishPanel();
+        document.querySelectorAll("[data-choose]").forEach(function (btn) {
+          btn.addEventListener("click", function () { renderStage2(btn.getAttribute("data-choose")); });
+        });
+        if (state.stage2For) renderStage2(state.stage2For, true);
+        if (!keepScroll) $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ================= Stage two ================= */
+      function renderStage2(kind, keepScroll) {
+        var t = T(), r = state.result; if (!r) return;
+        var entry = kind === "prof" ? r.prof : r.biz;
+        var s2 = entry.c.s2;
+        state.stage2For = kind;
+        $("stage2-panel").hidden = false;
+        $("stage2-sub").textContent = t.stage2Sub(entry.c.n);
+        var search = s2.search;
+        var liUrl = "https://www.linkedin.com/jobs/search/?keywords=" + encodeURIComponent(search.replace(/\|/g, " "));
+        var html = "";
+        html += "<h4 style='margin:0 0 8px;font-size:1.05rem;font-weight:800'>" + esc(t.feasibilityTitle) + "</h4>";
+        html += '<span class="verdict">' + esc(t.verdicts[s2.verdict] || s2.verdict) + "</span>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.demandSignals) + "</h4><ul>" +
+          s2.dem.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.gaps) + "</h4><ul>" +
+          s2.gaps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.entryRoutes) + "</h4><ul>" +
+          s2.routes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.jobsTitle) + "</h4>";
+        html += '<div class="searchline"><code>' + esc(search) + '</code><button type="button" data-copysearch="' + esc(search) + '">' + esc(t.copySearch) + '</button><a href="' + liUrl + '" target="_blank" rel="noopener">' + esc(t.openSearch) + "</a></div>";
+        html += '<p style="color:var(--ink-faint);font-size:0.88rem;margin-top:6px">' + esc(t.jobsNote) + "</p>";
+        html += "<h4 style='margin:20px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.buildPlanTitle) + "</h4>";
+        html += '<ul class="week-list">' + s2.weeks.map(function (w, i) {
+          return '<li><span class="wk">' + esc(t.week(i + 1)) + "</span><span>" + esc(w) + "</span></li>";
+        }).join("") + "</ul>";
+        html += "<p><b>" + esc(t.goal90) + "</b> " + esc(s2.goal) + "</p>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.milestones) + '</h4><div class="tags">' +
+          s2.miles.map(function (x) { return '<span class="tag good">' + esc(x) + "</span>"; }).join("") + "</div>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.metrics) + "</h4><ul>" +
+          s2.mets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.pitfalls) + "</h4><ul>" +
+          s2.pits.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+        $("stage2-body").innerHTML = html;
+        $("stage2-body").querySelectorAll("[data-copysearch]").forEach(function (b) {
+          b.addEventListener("click", function () { copyText(b.getAttribute("data-copysearch"), t.copiedSearch); });
+        });
+        /* refresh choose buttons label */
+        document.querySelectorAll("[data-choose]").forEach(function (btn) {
+          btn.textContent = btn.getAttribute("data-choose") === kind ? t.chooseAgain : t.choose;
+        });
+        if (!keepScroll) $("stage2-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ================= Share gate ================= */
+      $("copy-caption-btn").addEventListener("click", function () {
+        copyText($("share-caption").value, T().captionCopied);
+      });
+      $("confirm-share-btn").addEventListener("click", function () {
+        state.deepOpen = true;
+        renderResults(true);
+        toast(T().unlockedBanner);
+        $("directions-slot").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      /* ================= Not satisfied -> alternatives ================= */
+      $("refine-btn").addEventListener("click", function () {
+        var t = T();
+        var picks = groupValues("q-refine");
+        if (!picks.length) { $("refine-note").textContent = t.refineNeed; return; }
+        if (!state.result) return;
+        var sig = state.result.sig;
+        /* Adjust: "more creative" boosts create energizers, "more money"
+           boosts business-flavored candidates, "too far" prefers candidates
+           sharing keywords with the visitor's own text. */
+        if (picks.indexOf("creative") !== -1 && sig.energy.indexOf("create") === -1) sig.energy.push("create");
+        if (picks.indexOf("money") !== -1 && sig.energy.indexOf("business") === -1) sig.energy.push("business");
+        state.resultAlt = true;
+        runAnalysis(sig, true);
+        $("refine-note").textContent = t.refineDone;
+      });
+
+      /* ================= Feedback ================= */
+      function feedbackText() {
+        var t = T();
+        var w = groupValues("fb-worked")[0];
+        var l = groupValues("fb-liked")[0];
+        var wTxt = w === "no" ? t.fbNotWorkedTxt : t.fbWorkedTxt;
+        var lTxt = l === "no" ? t.fbNotLikedTxt : t.fbLikedTxt;
+        return t.fbCompose(wTxt, lTxt, $("fb-improve").value.trim());
+      }
+      $("fb-copy-btn").addEventListener("click", function () {
+        copyText(feedbackText(), T().fbCopied);
+        $("fb-note").textContent = T().fbCopied;
+      });
+      $("fb-facebook-btn").addEventListener("click", function () {
+        var msg = feedbackText();
+        function open() {
+          window.open("https://www.facebook.com/", "_blank", "noopener");
+          $("fb-note").textContent = T().fbFacebookDone;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(open, open);
+        } else { open(); }
+      });
+
+      /* ================= Publish (opt-in, on-page list) ================= */
+      function updatePublishPanel() {
+        var t = T();
+        $("publish-text").textContent = state.published ? t.publishOnTxt : t.publishOffTxt;
+        $("publish-btn").textContent = state.published ? t.unpublishBtn : t.publishBtn;
+        var slot = $("published-slot");
+        if (state.published && state.result) {
+          slot.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.05rem">' + esc(t.publishedTitle) + '</h3><ul class="published-list"><li><span class="pname">' +
+            esc(state.name) + '</span><div class="pdirs">' + esc(state.result.prof.c.n) + " · " + esc(state.result.biz.c.n) + "</div></li></ul>";
+        } else { slot.innerHTML = ""; }
+      }
+      $("publish-btn").addEventListener("click", function () {
+        state.published = !state.published;
+        updatePublishPanel();
+      });
+      $("restart-btn").addEventListener("click", function () {
+        state.result = null; state.resultAlt = false;
+        state.deepOpen = false; state.published = false; state.stage2For = null;
+        state.shownProf = []; state.shownBiz = [];
+        $("results").hidden = true;
+        $("stage2-panel").hidden = true;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* ================= Init ================= */
+      ["q-energy", "q-style", "q-interests", "q-refine", "fb-worked", "fb-liked"].forEach(wireChipGroup);
+      lang = detectLang();
+      applyLang();
+    </script>
+  </body>
+</html>
