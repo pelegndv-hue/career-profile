@@ -7,6 +7,20 @@
     <link rel="icon" href="data:," />
     <title>קריירה מהפרופיל · What's your next career move?</title>
     <meta name="description" content="הפרופיל שלך כבר יודע מה הצעד הבא שלך. מקצוע אחד ועסק אחד, תפורים עליך. Your profile already knows your next career move." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="קריירה מהפרופיל · Career from Profile" />
+    <meta property="og:title" content="קריירה מהפרופיל · What's your next career move?" />
+    <meta property="og:description" content="הפרופיל שלך אומר מה אתה הכי אוהב, איפה ה passion שלך ומה מעניין אותך. האלגוריתם מציע מקצוע אחד ועסק אחד שתפורים עליך, בחינם. Your profile already knows your next career move." />
+    <meta property="og:url" content="https://pelegndv-hue.github.io/career-profile/" />
+    <meta property="og:image" content="https://pelegndv-hue.github.io/career-profile/share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="קריירה מהפרופיל · What's your next career move?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="קריירה מהפרופיל · What's your next career move?" />
+    <meta name="twitter:description" content="הפרופיל שלך כבר יודע מה הצעד הבא שלך. מקצוע אחד ועסק אחד, תפורים עליך, בחינם." />
+    <meta name="twitter:image" content="https://pelegndv-hue.github.io/career-profile/share-card.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -258,11 +272,15 @@
         flex: 0 0 auto; background: var(--primary); color: var(--primary-ink);
         font-weight: 800; font-size: 0.82rem; border-radius: 8px; padding: 2px 9px; margin-top: 2px;
       }
-      .share-caption {
-        width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink);
-        background: var(--surface-2); border: 1.5px solid var(--line); border-radius: 12px;
-        padding: 12px 14px; min-height: 170px; direction: rtl; text-align: start;
+      .btn.share-main {
+        width: 100%; font-size: clamp(1.2rem, 3.6vw, 1.45rem); line-height: 1.3;
+        padding: 20px 24px; border-radius: 16px;
       }
+      .share-fallback {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 16px 18px; margin-top: 16px; background: var(--surface-2);
+      }
+      .share-fallback p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
       .btn-row .btn { flex: 1 1 180px; }
       .unlocked-banner {
@@ -286,6 +304,38 @@
       }
       .how-card b { display: block; font-size: 1.02rem; margin-bottom: 3px; }
       .how-card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+      /* ---------- How it works: featured, central section ---------- */
+      .panel.how-featured { border-width: 3px; padding: 34px 28px; margin-top: 36px; }
+      .panel.how-featured h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); text-align: center; }
+      .panel.how-featured .sub { text-align: center; }
+      .how-lead { font-size: clamp(1.18rem, 3vw, 1.38rem); font-weight: 700; line-height: 1.55; margin: 6px auto 14px; max-width: 720px; text-align: center; }
+      .how-lead b { color: var(--primary); }
+      .how-predict {
+        max-width: 720px; margin: 0 auto 24px; text-align: center;
+        background: var(--primary-soft); border-radius: var(--radius);
+        padding: 16px 20px; font-size: 1.02rem;
+      }
+      .how-predict b { color: var(--primary); }
+      .how-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 auto 18px; max-width: 760px; }
+      @media (max-width: 640px) { .how-flow { grid-template-columns: 1fr; } .panel.how-featured { padding: 26px 18px; } }
+      .flow-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 20px; background: var(--surface); box-shadow: var(--shadow-sm); }
+      .flow-card .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--primary); color: var(--primary-ink); font-weight: 900; font-size: 1rem; margin-bottom: 9px;
+      }
+      .flow-card b { display: block; font-size: 1.08rem; margin-bottom: 4px; }
+      .flow-card p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+      .flow-card.free { background: var(--yellow); color: var(--yellow-ink); }
+      .flow-card.free p { color: var(--yellow-ink); opacity: 0.88; }
+      .flow-card.free .num { background: var(--yellow-ink); color: var(--yellow); }
+      .how-next {
+        max-width: 760px; margin: 0 auto 26px; border: 2px solid var(--ink); border-radius: var(--radius);
+        padding: 20px 22px; background: var(--surface-2); text-align: center;
+      }
+      .how-next b { display: block; font-size: 1.15rem; margin-bottom: 5px; }
+      .how-next p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .how-existing-label { text-align: center; font-weight: 800; color: var(--ink-faint); font-size: 0.92rem; margin: 0 0 12px; }
       .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
       @media (max-width: 640px) { .price-grid { grid-template-columns: 1fr; } }
       .price-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; background: var(--surface); }
@@ -300,6 +350,95 @@
         display: inline-block; background: var(--ink); color: var(--bg);
         font-weight: 800; font-size: 0.8rem; border-radius: 999px; padding: 2px 11px; margin-bottom: 8px;
       }
+      /* ---------- Transparency trace (always visible) ---------- */
+      .trace-box {
+        border: 1.5px solid var(--primary); background: var(--primary-soft);
+        border-radius: var(--radius); padding: 16px 18px; margin-top: 16px;
+      }
+      .trace-box h4 { margin: 0 0 10px; font-size: 1rem; }
+      .trace-row { margin-bottom: 10px; }
+      .trace-row .tr-label { display: block; font-weight: 800; font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 4px; }
+      .trace-row p { margin: 0; font-size: 0.95rem; }
+      .trace-row .tags .tag { background: var(--surface); border: 1px solid var(--line); }
+      .trace-row .tags .tag.prof { background: var(--good-soft); border-color: var(--good); }
+      /* ---------- Differentiation / competitor research ---------- */
+      .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+      @media (max-width: 640px) { .diff-grid { grid-template-columns: 1fr; } }
+      .diff-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; background: var(--surface-2); }
+      .diff-card b { display: block; font-size: 1rem; margin-bottom: 3px; }
+      .diff-card p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+      .diff-card .vs { display: inline-block; font-size: 0.78rem; font-weight: 800; background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; margin-bottom: 7px; }
+      .compare-wrap { margin-top: 20px; }
+      .compare-wrap h3 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 800; }
+      .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+      .cmp-table th, .cmp-table td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .cmp-table th { font-weight: 800; background: var(--surface-2); }
+      .cmp-table td.us { font-weight: 700; }
+      @media (max-width: 640px) {
+        .cmp-table thead { display: none; }
+        .cmp-table tr { display: block; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; padding: 6px 4px; background: var(--surface-2); }
+        .cmp-table td { display: block; border-bottom: none; padding: 5px 12px; }
+        .cmp-table td.feat { font-weight: 800; }
+      }
+      /* ---------- Engine transparency ---------- */
+      .engine-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+      @media (max-width: 640px) { .engine-steps { grid-template-columns: 1fr; } }
+      .engine-step { border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; background: var(--surface-2); }
+      .engine-step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 900; font-size: 0.95rem; margin-bottom: 8px; }
+      .engine-step b { display: block; margin-bottom: 3px; }
+      .engine-step p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+      .engine-note { margin-top: 14px; background: var(--warn-soft); border-radius: 12px; padding: 12px 16px; font-size: 0.93rem; }
+      /* ---------- Muse path ---------- */
+      .muse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+      @media (max-width: 640px) { .muse-grid { grid-template-columns: 1fr; } }
+      .muse-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 20px; background: var(--surface); }
+      .muse-card.home { background: var(--yellow); color: var(--yellow-ink); box-shadow: var(--shadow-sm); }
+      .muse-card .m-tag { display: inline-block; font-size: 0.78rem; font-weight: 800; border-radius: 999px; padding: 2px 11px; margin-bottom: 8px; background: var(--ink); color: var(--bg); }
+      .muse-card.home .m-tag { background: var(--yellow-ink); color: var(--yellow); }
+      .muse-card b { display: block; font-size: 1.08rem; margin-bottom: 4px; }
+      .muse-card p { margin: 0; font-size: 0.94rem; color: var(--ink-soft); }
+      .muse-card.home p { color: var(--yellow-ink); opacity: 0.88; }
+      /* ---------- Facebook login + personal share card ---------- */
+      .fb-login-zone { margin-bottom: 20px; }
+      .btn.fb-btn {
+        background: #1877f2; color: #ffffff; display: inline-flex; align-items: center; gap: 10px;
+      }
+      .btn.fb-btn svg { flex: 0 0 auto; }
+      .fb-profile-row { display: none; align-items: center; gap: 12px; margin-top: 12px; }
+      .fb-profile-row.show { display: flex; }
+      .fb-profile-row img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; }
+      .fb-profile-row span { font-weight: 700; font-size: 0.95rem; }
+      .card-optin {
+        border: 2px dashed var(--line); border-radius: var(--radius);
+        padding: 16px 18px; margin: 0 0 18px; background: var(--surface-2);
+      }
+      .switch-row { display: flex; gap: 12px; align-items: flex-start; }
+      .switch {
+        flex: 0 0 auto; width: 56px; height: 32px; border-radius: 999px; min-height: 32px;
+        border: 2px solid var(--ink); background: var(--surface); cursor: pointer; position: relative; padding: 0;
+      }
+      .switch::after {
+        content: ""; position: absolute; top: 3px; inset-inline-start: 4px;
+        width: 22px; height: 22px; border-radius: 50%; background: var(--ink-faint);
+        transition: transform 0.18s, background 0.18s;
+      }
+      .switch[aria-checked="true"] { background: var(--yellow); }
+      .switch[aria-checked="true"]::after { transform: translateX(-22px); background: var(--yellow-ink); }
+      html[dir="ltr"] .switch[aria-checked="true"]::after { transform: translateX(22px); }
+      .switch-row .sw-text b { display: block; font-size: 1rem; }
+      .switch-row .sw-text p { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+      .card-preview { margin-top: 14px; }
+      .card-preview img {
+        width: 100%; max-width: 560px; border-radius: 14px; border: 2px solid var(--ink); display: block;
+      }
+      .card-preview .cp-label { font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; display: block; }
+      .share-stats {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 17px; margin-top: 6px;
+      }
+      .share-stats h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+      .share-stats p { margin: 0 0 4px; font-size: 0.94rem; color: var(--ink-soft); }
+      .share-stats p b { color: var(--ink); }
       .toast {
         position: fixed; inset-inline: 0; bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 18px);
         margin: 0 auto; width: fit-content; max-width: 90vw;
@@ -350,6 +489,17 @@
         <span class="step-tag" data-i18n="step0Tag">מתחילים כאן</span>
         <h2 id="h-entry" data-i18n="entryTitle">שם, אימייל ופרופיל. זה הכול</h2>
         <p class="sub" data-i18n="entrySub">בלי סיסמה ובלי להיכנס לחשבון שלך. הפרופיל סגור? מעולה, שישאר סגור.</p>
+        <div class="fb-login-zone" id="fb-login-zone" hidden>
+          <button type="button" class="btn fb-btn" id="fb-login-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+            <span data-i18n="fbLoginBtn">התחברות עם פייסבוק</span>
+          </button>
+          <p class="hint" style="color:var(--ink-faint);font-size:0.9rem;margin:8px 0 0" data-i18n="fbLoginNote">ההתחברות רק ממלאת כאן את השם ואת תמונת הפרופיל שלך. לא קוראים פוסטים, לא קוראים תמונות ולא מפרסמים כלום בשמך.</p>
+          <div class="fb-profile-row" id="fb-profile-row">
+            <img id="fb-avatar" alt="" />
+            <span id="fb-profile-name"></span>
+          </div>
+        </div>
         <div class="grid2">
           <div class="field">
             <label for="f-name" data-i18n="nameLabel">איך קוראים לך?</label>
@@ -389,6 +539,23 @@
         <div class="skip-zone">
           <button type="button" class="btn primary" id="skip-btn" data-i18n="skipBtn">דלג על השאלות. תוצאה מיד</button>
           <p id="skip-note"></p>
+        </div>
+
+        <div class="opt-group">
+          <span class="flabel" data-i18n="qNow">0 · איפה זה תופס אותך היום?</span>
+          <div class="chips" id="q-nowstatus" data-max="1"></div>
+        </div>
+
+        <div class="opt-group">
+          <span class="flabel" data-i18n="qField">0ב · באיזה תחום היית עד עכשיו?</span>
+          <div class="fsub" data-i18n="pickTwo2">אפשר לבחור עד שניים. המנוע דוחה כיוון שהוא אותו תפקיד יומיומי בענף אחר</div>
+          <div class="chips" id="q-field" data-max="2"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-nowrole"><span data-i18n="nowRoleLabel">מה התפקיד שלך היום?</span> <span class="opt" data-i18n="optional3">(לא חובה)</span></label>
+          <input type="text" id="f-nowrole" data-i18n-ph="nowRolePh" placeholder="למשל: איש מכירות, מורה, מנהלת חשבונות" autocomplete="off" />
+          <div class="hint" data-i18n="nowRoleHint">משמש רק לבדיקה שהמקצוע המוצע הוא לא אותו תפקיד בענף אחר. לא נשמר ולא יוצא מהדפדפן.</div>
         </div>
 
         <div class="opt-group">
@@ -447,24 +614,40 @@
           <div id="ikigai-slot"></div>
         </div>
 
-        <!-- Share gate / deep unlock -->
+        <!-- One share button: system share, deep version opens at once -->
         <div class="panel" id="share-panel">
           <h2 data-i18n="shareTitle">גרסת העומק: למה, ואיך בונים את זה</h2>
-          <p class="sub" data-i18n="shareSub">שני הרעיונות והציונים חינם. גרסת העומק תעלה 250 ש״ח, אבל כרגע היא בחינם ולא נגבה שום סכום. כדי לפתוח אותה מפרסמים את השירות, לא את הנתונים שלך, בפוסט בפרופיל האינסטגרם שלך.</p>
+          <p class="sub" data-i18n="shareSub">שני הכיוונים למעלה הם הטיזר החינמי. גרסת העומק המלאה, שתעלה 250 ש״ח, פתוחה עכשיו בחינם בכפתור אחד: משתפים את השירות בפרופיל, והעומק נפתח מיד כאן. רק השירות משותף, בלי שום נתון אישי שלך.</p>
+          <div class="card-optin" id="card-optin">
+            <div class="switch-row">
+              <button type="button" class="switch" id="card-switch" role="switch" aria-checked="false" aria-label="Personal card"></button>
+              <div class="sw-text">
+                <b data-i18n="cardOptInTitle">כרטיס אישי עם שני הכיוונים שלי</b>
+                <p data-i18n="cardOptInSub">כבוי בברירת מחדל. רק אם מדליקים, נוצר כרטיס תוצאה מעוצב עם שני הכיוונים שלך. רואים אותו בתצוגה מקדימה ומאשרים בעצמכם לפני כל שיתוף. בלי המתג, משתפים את השירות בלבד.</p>
+              </div>
+            </div>
+            <div class="card-preview" id="card-preview" hidden>
+              <span class="cp-label" data-i18n="cardPreviewLabel">ככה הכרטיס האישי ייראה:</span>
+              <img id="card-preview-img" alt="" />
+              <div class="btn-row">
+                <button type="button" class="btn primary" id="card-confirm-btn" data-i18n="cardConfirmBtn">ראיתי את הכרטיס, מאשר לשתף אותו</button>
+              </div>
+              <p class="hint" id="card-confirmed-note" style="color:var(--ink-faint);font-size:0.9rem;margin-top:8px" hidden></p>
+            </div>
+          </div>
           <div id="share-locked">
-            <label for="share-caption" data-i18n="captionLabel" style="font-weight:700;display:block;margin-bottom:7px">הכיתוב המוכן לאינסטגרם</label>
-            <textarea class="share-caption" id="share-caption" readonly></textarea>
-            <div class="btn-row">
-              <button type="button" class="btn secondary" id="copy-caption-btn" data-i18n="copyCaption">העתקת הכיתוב</button>
-              <a class="btn secondary" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i18n="openIg">פתיחת אינסטגרם</a>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn" id="confirm-share-btn" data-i18n="confirmShare">פרסמתי בפרופיל. פתחו לי את גרסת העומק</button>
-            </div>
-            <p class="hint" style="color:var(--ink-faint);font-size:0.88rem" data-i18n="shareHonest">לא מבקשים סיסמה ולא נכנסים לחשבון האינסטגרם שלך. האישור הוא על המילה שלך. מה שמתפרסם הוא רק השירות, אף פעם לא הנתונים האישיים שלך.</p>
+            <button type="button" class="btn share-main" id="share-unlock-btn" data-i18n="shareUnlockBtn">שתפו בפרופיל ופתחו את גרסת העומק בחינם</button>
           </div>
           <div id="share-open" hidden>
-            <div class="unlocked-banner" data-i18n="unlockedBanner">תודה שפרסמת בפרופיל. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.</div>
+            <div class="unlocked-banner" data-i18n="unlockedBanner">שיתפת, נפתח. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.</div>
+          </div>
+          <div class="share-fallback" id="share-fallback" hidden>
+            <p data-i18n="shareFallbackNote">בדפדפן הזה אין שיתוף מערכת, אז בוחרים ידנית: מעתיקים את הקישור, או משתפים בפייסבוק או באינסטגרם. גרסת העומק כבר פתוחה למעלה.</p>
+            <div class="btn-row">
+              <button type="button" class="btn secondary" id="copy-link-btn" data-i18n="copyLink">העתקת קישור האתר</button>
+              <a class="btn secondary" id="share-fb-link" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener" data-i18n="shareFb">שיתוף בפייסבוק</a>
+              <a class="btn secondary" href="https://www.instagram.com/" target="_blank" rel="noopener" data-i18n="openIg">פתיחת אינסטגרם</a>
+            </div>
           </div>
         </div>
 
@@ -517,6 +700,7 @@
             <button type="button" class="btn" id="fb-facebook-btn" data-i18n="fbFacebook">לשלוח הודעה בפייסבוק לנדב</button>
           </div>
           <p class="hint" id="fb-note" style="color:var(--ink-faint);font-size:0.9rem;margin-top:10px"></p>
+          <div id="share-stats-slot"></div>
         </div>
 
         <!-- Publish (opt-in only) -->
@@ -526,15 +710,30 @@
           <div class="btn-row">
             <button type="button" class="btn secondary" id="publish-btn"></button>
             <button type="button" class="btn secondary" id="restart-btn" data-i18n="newAnalysis">ניתוח חדש</button>
+            <button type="button" class="btn secondary" id="wipe-btn" data-i18n="wipeBtn">מחיקת כל הנתונים שלי מהדף הזה</button>
           </div>
+          <p class="hint" style="color:var(--ink-faint);font-size:0.9rem" data-i18n="wipeNote">במסלול החינמי שום נתון אישי לא נשמר: לא בשרת (אין שרת בדף הזה) ולא באחסון הדפדפן. הדבר היחיד שנשמר מקומית הוא ספירת אירועי שיתוף אנונימית עם חותמות זמן, שמוצגת רק לך במסך הפידבק. צילום מסך נשאר במכשיר בלבד. המחיקה כאן מוחקת את כל מה שהוקלד ונבחר בדף הזה וגם את ספירת השיתופים, מיד. בפריסה החיה, מחיקת חשבון מוחקת את החשבון וכל מה שמחובר אליו.</p>
           <div id="published-slot" style="margin-top:16px"></div>
         </div>
       </section>
 
       <!-- ================= HOW IT WORKS ================= -->
-      <section class="panel" aria-labelledby="h-how">
+      <section class="panel how-featured" aria-labelledby="h-how">
         <h2 id="h-how" data-i18n="howTitle">איך זה עובד</h2>
         <p class="sub" data-i18n="howSub">ההסבר המלא, מתחת לטופס, כמו שצריך.</p>
+        <p class="how-lead" data-i18n-html="howLeadHtml">הפרופיל שלך מלא רמזים וסימנים: מה אתה אוהב, מה ה־<b>passion</b> שלך, במה אתה טוב ומה מעניין אותך.</p>
+        <div class="how-predict" data-i18n-html="howPredictHtml">זה <b>הניבוי החזק ביותר</b> למה שאתה יכול להיות טוב בו ולהצליח בו — כי אתה מכיר אותו, מתעניין בו ואוהב אותו.</div>
+        <div class="how-flow">
+          <div class="flow-card"><span class="num">1</span><b data-i18n="howF1H">הרמזים שבפרופיל</b><p data-i18n="howF1P">מה אתה אוהב, מה ה־passion שלך, במה אתה טוב ומה מעניין אותך — כל זה כבר כתוב בפרופיל שלך, בפוסטים, בביו ובמה שאתה משתף.</p></div>
+          <div class="flow-card"><span class="num">2</span><b data-i18n="howF2H">האלגוריתם מתאים לך את האפשרויות</b><p data-i18n="howF2P">על סמך הפרופיל, האלגוריתם מתאים לך את האפשרויות שלך ובודק איזה אפשרויות נכונות עסקית — גם לך, וגם למצב השוק היום.</p></div>
+          <div class="flow-card"><span class="num">3</span><b data-i18n="howF3H">עושים את ההתאמה</b><p data-i18n="howF3P">לא כל מה שאתה אוהב נכון גם עסקית, ולא כל מה שמבוקש בשוק מתאים לך. ההתאמה היא החיבור בין שניהם: מה שבפרופיל שלך, מול מה שעובד בשוק היום.</p></div>
+          <div class="flow-card free"><span class="num">4</span><b data-i18n="howF4H">מקצוע אחד ועסק אחד — הכל בחינם</b><p data-i18n="howF4P">התוצאה: אפשרות למקצוע ואפשרות לבניית עסק. שני הכיוונים, עם ציון התאמה לכל אחד — הכל בחינם.</p></div>
+        </div>
+        <div class="how-next">
+          <b data-i18n="howNextH">ואז, אם אתה בוחר — בונים את זה ביחד</b>
+          <p data-i18n="howNextP">השירות עוזר לך לבנות את העסק או את שינוי הקריירה בייעוץ ספציפי: מה לעשות, איך לעשות, מה ללמוד — משפטית, עסקית ומעשית.</p>
+        </div>
+        <p class="how-existing-label" data-i18n="howStepsLabel">בפועל, ככה זה רץ:</p>
         <div class="how-grid">
           <div class="how-card"><span class="num">1</span><b data-i18n="how1H">שם ופרופיל</b><p data-i18n="how1P">בלי סיסמה ובלי להיכנס לחשבון. הפרופיל סגור? שישאר סגור. צילום מסך, ביו, או רק שאלות הקשה. אפשר גם לדלג על הכול ולקבל תוצאה מיד.</p></div>
           <div class="how-card"><span class="num">2</span><b data-i18n="how2H">שני כיוונים שהם שדרוג</b><p data-i18n="how2P">מקצוע אחד ועסק פרטי אחד. לא אותו תפקיד בענף אחר ולא מיפוי תחביב פשוט: אוהב ים זה לא מוכר דגים. חסר רישיון, כמו יאכטה או טייס? זה צעד ראשון בדרך, לא חסם.</p></div>
@@ -564,6 +763,72 @@
         <p style="margin:16px 0 0;color:var(--ink-soft);font-size:0.95rem" data-i18n="pricingNote">חשוב: בגרסה הזו אין תשלום פעיל ולא נגבה ממך שום סכום. הנתונים האישיים שלך לא מתפרסמים אף פעם. רק השירות משותף.</p>
       </section>
 
+      <!-- ================= DIFFERENTIATION: competitor research ================= -->
+      <section class="panel" aria-labelledby="h-diff">
+        <h2 id="h-diff" data-i18n="diffTitle">במה זה שונה מכל מבחן קריירה אחר?</h2>
+        <p class="sub" data-i18n="diffSub">בדקנו 7 כלים מובילים בארץ ובעולם — מבחני אישיות, שאלוני נטיות ומחוללי רעיונות. אלה המסקנות, וזה מה שבנינו אחרת. המדור הזה נמצא כאן, מתחת לטופס, כדי שמסך הפתיחה יישאר נקי.</p>
+        <div class="diff-grid">
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel">מול המתחרים</span><b data-i18n="diff1H">בלי מבחן ארוך</b><p data-i18n="diff1P">רוב הכלים מבקשים 60 עד 120 שאלות ו־20 דקות. כאן: שם, פרופיל, ושתי שאלות הקשה עם דילוג ברור. תוצאה בתוך דקה.</p></div>
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel2">מול המתחרים</span><b data-i18n="diff2H">בלי שאלון גנרי</b><p data-i18n="diff2P">שאלון גנרי נותן לכולם אותן תשובות. כאן המנוע מתחיל מהפרופיל האמיתי שלך — ביו, כיתובים ותחומי עניין שנראים אצלך — ורק אז חוצה עם השאלות.</p></div>
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel3">מול המתחרים</span><b data-i18n="diff3H">מקצוע ועסק ביחד, לא רק אחד</b><p data-i18n="diff3P">כלים אחרים נותנים רשימת מקצועות או רעיון עסקי אחד. כאן תמיד שני כיוונים ביחד: מקצוע אחד שהוא שדרוג, ועסק פרטי אחד שתפור עליך.</p></div>
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel4">מול המתחרים</span><b data-i18n="diff4H">מבוסס פרופיל אמיתי, לא רק תשובות</b><p data-i18n="diff4P">תשובות על עצמך משקפות איך היית רוצה להיראות. הפרופיל מראה מה אתה באמת עושה, מצלם, מבשל ומשתף. המנוע משקלל את שניהם, ומראה לך בדיוק מה הוביל לכל כיוון.</p></div>
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel5">מול המתחרים</span><b data-i18n="diff5H">עברית ואנגלית, לא תרגום מכונה</b><p data-i18n="diff5P">רוב הכלים באנגלית בלבד, או בעברית מתורגמת. כאן כל כיוון, הסבר וביקוש שוק כתובים בשתי השפות, עם מתג ידני וזיהוי לפי מיקום.</p></div>
+          <div class="diff-card"><span class="vs" data-i18n="vsLabel6">מול המתחרים</span><b data-i18n="diff6H">חינם בבטא, בלי כרטיס אשראי</b><p data-i18n="diff6P">כלים דומים נועלים את התוצאה מאחורי מנוי או תשלום לפני שרואים משהו. כאן שני הכיוונים חינם, וגם גרסת העומק (250 ש״ח בהמשך) פתוחה כרגע חינם תמורת שיתוף השירות בלבד.</p></div>
+        </div>
+        <div class="compare-wrap">
+          <h3 data-i18n="compareTitle">השוואה מהירה</h3>
+          <div id="compare-slot"></div>
+        </div>
+      </section>
+
+      <!-- ================= ENGINE TRANSPARENCY ================= -->
+      <section class="panel" aria-labelledby="h-engine">
+        <h2 id="h-engine" data-i18n="engTitle">איך המנוע מחליט? מנוע המלצות מבוסס ראיות</h2>
+        <p class="sub" data-i18n="engSub">אין כאן קופסה שחורה. כל כיוון שתקבל מגיע עם פירוט מלא: אילו אותות מהפרופיל ומהשאלות הובילו אליו, ואיך נראה הביקוש אליו בשוק. ככה המנוע עובד:</p>
+        <div class="engine-steps">
+          <div class="engine-step"><span class="num">1</span><b data-i18n="eng1H">אוספים אותות, לא מנחשים</b><p data-i18n="eng1P">תחומי עניין שבחרת, מילים מהביו ומכיתובי הפוסטים, מה מטעין אותך באנרגיה וסגנון העבודה שלך. צילום מסך נשאר במכשיר ומשמש רק אותך.</p></div>
+          <div class="engine-step"><span class="num">2</span><b data-i18n="eng2H">חוצים עם מקצועות ועסקים מבוקשים</b><p data-i18n="eng2P">כל אות מקבל משקל מול מאגר כיוונים: התאמת תחומי עניין שווה הכי הרבה, אחריה אנרגיה, ואז מילות מפתח מהטקסט שלך. כיוון בלי ביקוש שוק לא עולה לראש הרשימה.</p></div>
+          <div class="engine-step"><span class="num">3</span><b data-i18n="eng3H">מסננים: רק שדרוג, אף פעם לא אותו דבר</b><p data-i18n="eng3P">המנוע פוסל מיפוי תחביב שטחי ואותו תפקיד בענף אחר. רישיון חסר — סקיפר, צלילה, טייס — לא פוסל כיוון, הוא הופך לצעד הראשון בתוכנית.</p></div>
+          <div class="engine-step"><span class="num">4</span><b data-i18n="eng4H">מראים את הראיות וביקוש השוק</b><p data-i18n="eng4P">לכל כיוון תראה: אותות מהפרופיל, אותות מהשאלות, ציון התאמה, ביטחון ניתוח, ולמה השוק רוצה את זה עכשיו. לא מרוצה? שני כיוונים חלופיים מאותם אותות, בלי להתחיל מחדש.</p></div>
+        </div>
+        <div class="engine-note" data-i18n="engNote">המנוע נבדק על 24 פרופילי בדיקה מגוונים — פרופילים פתוחים וסגורים, עם ביו ובלי ביו, בעברית ובאנגלית, ועם דילוג מלא על השאלות — כדי לוודא שכל מסלול מחזיר שני כיוונים תקינים, בלי כיוון חסום בגלל רישיון ובלי תוצאה ריקה.</div>
+      </section>
+
+      <!-- ================= DEPLOYMENT STATUS (honest) ================= -->
+      <section class="panel" aria-labelledby="h-deploy">
+        <h2 id="h-deploy" data-i18n="deployTitle">פריסה: מה מוכן בקוד ומה חסר לאתר חי</h2>
+        <p class="sub" data-i18n="deploySub">המוצר המלא תוכנן ונכתב כאתר עם שרת (קוד מלא: web, engine, server, db, eval, tests). הדף הזה הוא צד הלקוח הסטטי שלו: הזרימה והכללים כבר כאן, והוא מתוכנן להתחבר לשרת הזה בפריסה. שרת חי לא רץ בתוך הדף הזה, ושום דבר כאן לא טוען אחרת.</p>
+        <div class="diff-grid">
+          <div class="diff-card">
+            <b data-i18n="readyTitle">מוכן בקוד המלא</b>
+            <ul id="ready-list" style="margin:8px 0 0;padding-inline-start:20px;font-size:0.94rem;color:var(--ink-soft)"></ul>
+          </div>
+          <div class="diff-card">
+            <b data-i18n="missingTitle">חסר לפריסה חיה</b>
+            <ul id="missing-list" style="margin:8px 0 0;padding-inline-start:20px;font-size:0.94rem;color:var(--ink-soft)"></ul>
+          </div>
+        </div>
+        <div class="engine-note" data-i18n="deployNote">סיכון מדיניות Meta, בכנות: מדיניות הספאם של Meta מונה דרישת שיתוף או לייק לפני צפייה בתוכן כהתנהגות בעייתית, ושער שיתוף מחייב עלול להביא לחסימת קישורים או חשבון. לכן בקוד קיים גם SHARE_GATE=optional, שפותח את הדוח ומבקש שיתוף בלי לחייב. וגם: אימות שיתוף אמיתי מוגבל רשמית לפוסטים ציבוריים של חשבונות מקצועיים, לכן השיתוף נרשם כ־declared, על המילה, ולא מוצג כמאומת.</div>
+      </section>
+
+      <!-- ================= MUSE PATH ================= -->
+      <section class="panel" aria-labelledby="h-muse">
+        <h2 id="h-muse" data-i18n="museTitle">הגעת דרך Muse? הגעת הביתה</h2>
+        <p class="sub" data-i18n="museSub">״קריירה מהפרופיל״ נולד כבטא בתוך Muse. המסלול פשוט: Muse נשאר מעבדת הניסויים, והאתר הזה הוא הבית הקבוע של המוצר.</p>
+        <div class="muse-grid">
+          <div class="muse-card">
+            <span class="m-tag" data-i18n="museBetaTag">בטא · Muse</span>
+            <b data-i18n="museBetaH">Muse נשאר מעבדה פרטית</b>
+            <p data-i18n="museBetaP">שם נבדקים רעיונות, קופי וגרסאות חדשות על מעגל קטן, לפני שהם עולים לאוויר. אם קיבלת קישור של Muse מחבר, הוא עדיין עובד — אבל הוא לא הכתובת לשיתוף הלאה.</p>
+          </div>
+          <div class="muse-card home">
+            <span class="m-tag" data-i18n="museHomeTag">הבית הקבוע · האתר הזה</span>
+            <b data-i18n="museHomeH">מעכשיו משתפים רק את האתר הזה</b>
+            <p data-i18n="museHomeP">האתר החיצוני רץ בדפדפן של כל מבקר, בלי מכסות ובלי תלות בחשבון של מישהו אחר. זו הכתובת לשמור, לשתף באינסטגרם ולשלוח לחברים. כל עדכון עתידי של המוצר יקרה כאן.</p>
+          </div>
+        </div>
+      </section>
+
       <footer data-i18n="footer">קריירה מהפרופיל · אתר עצמאי, רץ כולו בדפדפן שלך · ההמלצות הן נקודת פתיחה לחשיבה, לא תחליף לייעוץ קריירה אישי.</footer>
     </div>
     <div class="toast" id="toast" role="status"></div>
@@ -575,6 +840,65 @@
          Everything runs in the visitor's browser: no server calls, no model
          calls, no Muse credits. Nothing the visitor types leaves the device.
          ===================================================================== */
+
+      /* =====================================================================
+         Facebook / Instagram integration, stage 1 (no Meta App Review).
+         FACEBOOK_APP_ID is the single switch: while it is empty, the
+         Facebook JS SDK is never loaded, the Facebook login button stays
+         hidden, and the flow runs on manual entry plus the official
+         sharer.php link and the mobile system share sheet. Set an App ID
+         here and the SDK loads, the login button appears, and sharing
+         upgrades to the official FB.ui Share Dialog. Nothing here reads
+         the visitor's posts or photos, and nothing posts silently.
+         ===================================================================== */
+      var FACEBOOK_APP_ID = "";
+      var SITE_URL = "https://pelegndv-hue.github.io/career-profile/";
+      var SHARE_CARD_URL = SITE_URL + "share-card.png";
+
+      var fbSdkReady = false;
+      function loadFacebookSdk() {
+        if (!FACEBOOK_APP_ID) return;
+        var zone = document.getElementById("fb-login-zone");
+        if (zone) zone.hidden = false;
+        window.fbAsyncInit = function () {
+          try {
+            FB.init({ appId: FACEBOOK_APP_ID, cookie: false, xfbml: false, version: "v21.0" });
+            fbSdkReady = true;
+          } catch (e) { fbSdkReady = false; }
+        };
+        var s = document.createElement("script");
+        s.src = "https://connect.facebook.net/en_US/sdk.js";
+        s.async = true; s.defer = true; s.crossOrigin = "anonymous";
+        s.onerror = function () { fbSdkReady = false; };
+        document.head.appendChild(s);
+      }
+
+      /* ---------------- Share event log (this device only) ----------------
+         Anonymous share events with timestamps, kept in this browser and
+         shown only to the visitor on the feedback screen. No personal
+         data, no server, no central measurement. */
+      var SHARE_LOG_KEY = "cfp_share_events_v1";
+      var shareLogMem = null;
+      function readShareLog() {
+        if (shareLogMem) return shareLogMem;
+        try {
+          var raw = window.localStorage.getItem(SHARE_LOG_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function logShareEvent(type) {
+        var arr = readShareLog().slice();
+        arr.push({ type: type, ts: Date.now() });
+        if (arr.length > 200) arr = arr.slice(arr.length - 200);
+        shareLogMem = arr;
+        try { window.localStorage.setItem(SHARE_LOG_KEY, JSON.stringify(arr)); } catch (e) { /* in-memory only */ }
+        if (typeof renderShareStats === "function") renderShareStats();
+      }
+      function clearShareLog() {
+        shareLogMem = [];
+        try { window.localStorage.removeItem(SHARE_LOG_KEY); } catch (e) { /* nothing to clear */ }
+      }
 
       /* ---------------- Language ----------------
          Israel (Asia/Jerusalem timezone or a Hebrew browser) sees Hebrew,
@@ -661,13 +985,37 @@
           resultsSubPrivate: "התוצאה פרטית. רק אתה רואה אותה, ושום נתון אישי לא פורסם.",
           resultsSubAlt: "הכיוונים עודכנו לפי המשוב שלך. אלה החלופות החדשות:",
           shareTitle: "גרסת העומק: למה, ואיך בונים את זה",
-          shareSub: "שני הרעיונות והציונים חינם. גרסת העומק תעלה 250 ש״ח, אבל כרגע היא בחינם ולא נגבה שום סכום. כדי לפתוח אותה מפרסמים את השירות, לא את הנתונים שלך, בפוסט בפרופיל האינסטגרם שלך.",
-          captionLabel: "הכיתוב המוכן לאינסטגרם",
-          copyCaption: "העתקת הכיתוב",
+          shareSub: "שני הכיוונים למעלה הם הטיזר החינמי. גרסת העומק המלאה, שתעלה 250 ש״ח, פתוחה עכשיו בחינם בכפתור אחד: משתפים את השירות בפרופיל, והעומק נפתח מיד כאן. רק השירות משותף, בלי שום נתון אישי שלך.",
+          shareUnlockBtn: "שתפו בפרופיל ופתחו את גרסת העומק בחינם",
+          shareFallbackNote: "בדפדפן הזה אין שיתוף מערכת, אז בוחרים ידנית: מעתיקים את הקישור, או משתפים בפייסבוק או באינסטגרם. גרסת העומק כבר פתוחה למעלה.",
+          copyLink: "העתקת קישור האתר",
+          linkCopied: "הקישור הועתק. אפשר להדביק אותו בכל מקום.",
+          shareFb: "שיתוף בפייסבוק",
           openIg: "פתיחת אינסטגרם",
-          confirmShare: "פרסמתי בפרופיל. פתחו לי את גרסת העומק",
-          shareHonest: "לא מבקשים סיסמה ולא נכנסים לחשבון האינסטגרם שלך. האישור הוא על המילה שלך. מה שמתפרסם הוא רק השירות, אף פעם לא הנתונים האישיים שלך.",
-          unlockedBanner: "תודה שפרסמת בפרופיל. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.",
+          fbLoginBtn: "התחברות עם פייסבוק",
+          fbLoginNote: "ההתחברות רק ממלאת כאן את השם ואת תמונת הפרופיל שלך. לא קוראים פוסטים, לא קוראים תמונות ולא מפרסמים כלום בשמך.",
+          fbConnected: function (n) { return "מחובר דרך פייסבוק: " + n + ". השם מולא למעלה, ואפשר גם לתקן אותו ידנית."; },
+          fbAvatarAlt: "תמונת הפרופיל שלך מפייסבוק",
+          cardOptInTitle: "כרטיס אישי עם שני הכיוונים שלי",
+          cardOptInSub: "כבוי בברירת מחדל. רק אם מדליקים, נוצר כרטיס תוצאה מעוצב עם שני הכיוונים שלך. רואים אותו בתצוגה מקדימה ומאשרים בעצמכם לפני כל שיתוף. בלי המתג, משתפים את השירות בלבד.",
+          cardPreviewLabel: "ככה הכרטיס האישי ייראה:",
+          cardPreviewAlt: "תצוגה מקדימה של כרטיס התוצאה האישי שלך",
+          cardConfirmBtn: "ראיתי את הכרטיס, מאשר לשתף אותו",
+          cardConfirmedBtn: "הכרטיס אושר לשיתוף",
+          cardConfirmedNote: "אישרת את הכרטיס הזה. כפתור השיתוף ישתף אותו, ובנייד גם כקובץ תמונה כשהדפדפן תומך בזה. כיבוי המתג חוזר לשיתוף השירות בלבד.",
+          cardConfirmFirst: "קודם רואים את הכרטיס האישי ומאשרים אותו, ורק אז משתפים.",
+          cardForWhom: function (n) { return "שני הכיוונים של " + n; },
+          cardMyDirs: "שני הכיוונים שלי",
+          cardProfLabel: "המקצוע שלי",
+          cardBizLabel: "העסק שלי",
+          cardServiceLine: "מקצוע אחד ועסק אחד שתפורים עליך, בחינם",
+          shareStatsTitle: "סיכום השיתופים שלך, במכשיר הזה בלבד",
+          shareStatsNote: "הספירה נשמרת רק בדפדפן הזה, עם חותמת זמן, ורק אתה רואה אותה כאן. אין שרת ואין מדידה מרכזית.",
+          shareStatsEmpty: "עוד לא נרשם שיתוף במכשיר הזה.",
+          shareStatsLine: function (a, o, c, r, last) {
+            return "ניסיונות שיתוף: " + a + " · חלונות שיתוף שנפתחו: " + o + " · אישורי חלון פייסבוק: " + c + " · חזרות משיתוף בנייד: " + r + (last ? " · אחרון: " + last : "");
+          },
+          unlockedBanner: "שיתפת, נפתח. גרסת העומק פתוחה, והנתונים שלך נשארו פרטיים.",
           stage2Tag: "שלב שני",
           stage2Title: "בונים את הכיוון ובודקים היתכנות",
           stage2Sub: function (name) { return "הכיוון שנבחר: " + name + ". ככה בודקים שהוא אמיתי, וככה בונים אותו שבוע אחרי שבוע."; },
@@ -705,6 +1053,19 @@
           newAnalysis: "ניתוח חדש",
           howTitle: "איך זה עובד",
           howSub: "ההסבר המלא, מתחת לטופס, כמו שצריך.",
+          howLeadHtml: "הפרופיל שלך מלא רמזים וסימנים: מה אתה אוהב, מה ה־<b>passion</b> שלך, במה אתה טוב ומה מעניין אותך.",
+          howPredictHtml: "זה <b>הניבוי החזק ביותר</b> למה שאתה יכול להיות טוב בו ולהצליח בו — כי אתה מכיר אותו, מתעניין בו ואוהב אותו.",
+          howF1H: "הרמזים שבפרופיל",
+          howF1P: "מה אתה אוהב, מה ה־passion שלך, במה אתה טוב ומה מעניין אותך — כל זה כבר כתוב בפרופיל שלך, בפוסטים, בביו ובמה שאתה משתף.",
+          howF2H: "האלגוריתם מתאים לך את האפשרויות",
+          howF2P: "על סמך הפרופיל, האלגוריתם מתאים לך את האפשרויות שלך ובודק איזה אפשרויות נכונות עסקית — גם לך, וגם למצב השוק היום.",
+          howF3H: "עושים את ההתאמה",
+          howF3P: "לא כל מה שאתה אוהב נכון גם עסקית, ולא כל מה שמבוקש בשוק מתאים לך. ההתאמה היא החיבור בין שניהם: מה שבפרופיל שלך, מול מה שעובד בשוק היום.",
+          howF4H: "מקצוע אחד ועסק אחד — הכל בחינם",
+          howF4P: "התוצאה: אפשרות למקצוע ואפשרות לבניית עסק. שני הכיוונים, עם ציון התאמה לכל אחד — הכל בחינם.",
+          howNextH: "ואז, אם אתה בוחר — בונים את זה ביחד",
+          howNextP: "השירות עוזר לך לבנות את העסק או את שינוי הקריירה בייעוץ ספציפי: מה לעשות, איך לעשות, מה ללמוד — משפטית, עסקית ומעשית.",
+          howStepsLabel: "בפועל, ככה זה רץ:",
           how1H: "שם ופרופיל",
           how1P: "בלי סיסמה ובלי להיכנס לחשבון. הפרופיל סגור? שישאר סגור. צילום מסך, ביו, או רק שאלות הקשה. אפשר גם לדלג על הכול ולקבל תוצאה מיד.",
           how2H: "שני כיוונים שהם שדרוג",
@@ -724,6 +1085,43 @@
           freeFeatures: ["שם ופרופיל. גם אינסטגרם סגור עובד", "שני רעיונות: מקצוע אחד ועסק פרטי אחד", "ציון התאמה לכל רעיון", "דיוק חוזר אם התוצאה לא התאימה"],
           deepFeatures: ["ניתוח מעמיק: למה האלגוריתם חושב ככה, עם ראיות מהפרופיל", "האפסייד של כל כיוון מול המקום שלך היום", "יום בחיים האלה, וצעדים ראשונים לבנייה", "איך נכנס כסף, סיכונים, וניסוי אימות לשבועיים", "האיקיגאי שלך: מה אתה אוהב, במה אתה טוב, על מה ישלמו לך", "שלב שני: היתכנות מול משרות קיימות ותוכנית בנייה שבועית"],
           footer: "קריירה מהפרופיל · אתר עצמאי, רץ כולו בדפדפן שלך · ההמלצות הן נקודת פתיחה לחשיבה, לא תחליף לייעוץ קריירה אישי.",
+          diffTitle: "במה זה שונה מכל מבחן קריירה אחר?",
+          diffSub: "בדקנו 7 כלים מובילים בארץ ובעולם — מבחני אישיות, שאלוני נטיות ומחוללי רעיונות. אלה המסקנות, וזה מה שבנינו אחרת. המדור הזה נמצא כאן, מתחת לטופס, כדי שמסך הפתיחה יישאר נקי.",
+          vsLabel: "מול המתחרים", vsLabel2: "מול המתחרים", vsLabel3: "מול המתחרים", vsLabel4: "מול המתחרים", vsLabel5: "מול המתחרים", vsLabel6: "מול המתחרים",
+          diff1H: "בלי מבחן ארוך", diff1P: "רוב הכלים מבקשים 60 עד 120 שאלות ו־20 דקות. כאן: שם, פרופיל, ושתי שאלות הקשה עם דילוג ברור. תוצאה בתוך דקה.",
+          diff2H: "בלי שאלון גנרי", diff2P: "שאלון גנרי נותן לכולם אותן תשובות. כאן המנוע מתחיל מהפרופיל האמיתי שלך — ביו, כיתובים ותחומי עניין שנראים אצלך — ורק אז חוצה עם השאלות.",
+          diff3H: "מקצוע ועסק ביחד, לא רק אחד", diff3P: "כלים אחרים נותנים רשימת מקצועות או רעיון עסקי אחד. כאן תמיד שני כיוונים ביחד: מקצוע אחד שהוא שדרוג, ועסק פרטי אחד שתפור עליך.",
+          diff4H: "מבוסס פרופיל אמיתי, לא רק תשובות", diff4P: "תשובות על עצמך משקפות איך היית רוצה להיראות. הפרופיל מראה מה אתה באמת עושה, מצלם, מבשל ומשתף. המנוע משקלל את שניהם, ומראה לך בדיוק מה הוביל לכל כיוון.",
+          diff5H: "עברית ואנגלית, לא תרגום מכונה", diff5P: "רוב הכלים באנגלית בלבד, או בעברית מתורגמת. כאן כל כיוון, הסבר וביקוש שוק כתובים בשתי השפות, עם מתג ידני וזיהוי לפי מיקום.",
+          diff6H: "חינם בבטא, בלי כרטיס אשראי", diff6P: "כלים דומים נועלים את התוצאה מאחורי מנוי או תשלום לפני שרואים משהו. כאן שני הכיוונים חינם, וגם גרסת העומק (250 ש״ח בהמשך) פתוחה כרגע חינם תמורת שיתוף השירות בלבד.",
+          compareTitle: "השוואה מהירה",
+          compareHead: ["", "קריירה מהפרופיל", "מבחני קריירה ושאלוני נטיות"],
+          compareRows: [
+            ["זמן עד תוצאה", "דקה אחת, עם דילוג מלא", "10 עד 25 דקות של שאלות"],
+            ["מקור ההמלצה", "הפרופיל האמיתי שלך + שתי שאלות", "רק תשובות על עצמך"],
+            ["מה מקבלים", "מקצוע אחד + עסק אחד, ביחד", "רשימת מקצועות או טיפוס אישיות"],
+            ["שקיפות", "כל כיוון עם האותות שהובילו אליו וביקוש השוק", "ציון או תווית, בלי הסבר"],
+            ["שפה", "עברית ואנגלית מלאות", "בעיקר אנגלית"],
+            ["מחיר להתחלה", "חינם בבטא, בלי כרטיס", "לרוב מנוי או תשלום לפני תוצאה מלאה"]
+          ],
+          engTitle: "איך המנוע מחליט? מנוע המלצות מבוסס ראיות",
+          engSub: "אין כאן קופסה שחורה. כל כיוון שתקבל מגיע עם פירוט מלא: אילו אותות מהפרופיל ומהשאלות הובילו אליו, ואיך נראה הביקוש אליו בשוק. ככה המנוע עובד:",
+          eng1H: "אוספים אותות, לא מנחשים", eng1P: "תחומי עניין שבחרת, מילים מהביו ומכיתובי הפוסטים, מה מטעין אותך באנרגיה וסגנון העבודה שלך. צילום מסך נשאר במכשיר ומשמש רק אותך.",
+          eng2H: "חוצים עם מקצועות ועסקים מבוקשים", eng2P: "כל אות מקבל משקל מול מאגר כיוונים ספציפי לתחום — כולל מחקר וראיונות וצמצום פחת, לא רק כרטיסים גנריים. ראיה מהביו שווה יותר מבחירת הקשה: נושא חזק מהביו, כמו מחקר או צמצום פחת, מזיז את הכיוון עצמו, לא רק את הציון.",
+          eng3H: "מסננים: רק שדרוג, ושלילה היא שלילה", eng3P: "כללי קוד, לא רק כוונות: אותו תפקיד יומיומי בענף אחר נדחה (לפי התפקיד והתחום שסיפרת עליהם היום), תשובות עייפות נדחות (לייף קואץ׳, יועץ עסקי גנרי, יוצר תוכן, מנהל פרויקטים), מקצוע ועסק הם שני עולמות שונים ולא אותו רעיון פעמיים, ורעיונות שדחית לא חוזרים בסבב השני. שלילה בביו לעולם לא הופכת לראיה חיובית: ״לא כתבתי מדריך״ לא נחשב ניסיון בהדרכה, ו״לא רוצה להדריך״ גובר על כל בחירה חיובית. רישיון חסר — סקיפר, צלילה, טייס — לא פוסל כיוון, הוא הצעד הראשון בתוכנית הבנייה.",
+          eng4H: "מראים את הראיות וביקוש השוק", eng4P: "לכל כיוון תראה: אותות מהפרופיל, אותות מהשאלות, ציון התאמה, ביטחון ניתוח, ולמה השוק רוצה את זה עכשיו. לא מרוצה? שני כיוונים חלופיים מאותם אותות, בלי להתחיל מחדש.",
+          engNote: "המנוע נבדק מחדש אחרי שדרוג QA 1.1 על 24 פרופילי בדיקה — עם ביו מול בלי ביו, בעברית ובאנגלית (48 הרצות), כולל מקרי שלילה ורישוי ייעודיים — כדי לוודא שהביו באמת מזיז כיוון כשהוא מוסיף ראיות, ששלילה לא הופכת לראיה, ושכל מסלול מחזיר שני כיוונים תקינים, בלי כיוון חסום בגלל רישיון ובלי תוצאה ריקה.",
+          museTitle: "הגעת דרך Muse? הגעת הביתה",
+          museSub: "״קריירה מהפרופיל״ נולד כבטא בתוך Muse. המסלול פשוט: Muse נשאר מעבדת הניסויים, והאתר הזה הוא הבית הקבוע של המוצר.",
+          museBetaTag: "בטא · Muse", museBetaH: "Muse נשאר מעבדה פרטית", museBetaP: "שם נבדקים רעיונות, קופי וגרסאות חדשות על מעגל קטן, לפני שהם עולים לאוויר. אם קיבלת קישור של Muse מחבר, הוא עדיין עובד — אבל הוא לא הכתובת לשיתוף הלאה.",
+          museHomeTag: "הבית הקבוע · האתר הזה", museHomeH: "מעכשיו משתפים רק את האתר הזה", museHomeP: "האתר החיצוני רץ בדפדפן של כל מבקר, בלי מכסות ובלי תלות בחשבון של מישהו אחר. זו הכתובת לשמור, לשתף באינסטגרם ולשלוח לחברים. כל עדכון עתידי של המוצר יקרה כאן.",
+          traceTitle: "למה דווקא הכיוון הזה? ההסבר השקוף",
+          traceProfile: "אותות מהפרופיל שלך",
+          traceQuestions: "אותות מהשאלות שלך",
+          traceMarket: "ביקוש בשוק",
+          traceNoneProfile: "לא זוהו מילות מפתח מהביו או מהפרופיל לכיוון הזה. הוסף ביו או כיתובים כדי לחדד.",
+          traceNoneQuestions: "לא נבחרו תחומי עניין או תשובות שתומכים ישירות בכיוון הזה.",
+          traceDemandFirst: "אות ביקוש מוביל:",
           errName: "רק שם פרטי, וזהו, מתחילים.",
           errEmail: "צריך אימייל תקין כדי להמשיך. האימייל נשאר פרטי ולא מתפרסם.",
           errMaterial: "כדי שהתוצאה תהיה אישית באמת צריך קצת חומר: בחרו לפחות שני תחומי עניין, או הדביקו כמה שורות מהביו או מהפרופיל. או פשוט לחצו על דילוג לתוצאה מהשם והפרופיל בלבד.",
@@ -733,6 +1131,34 @@
           sigEnergy: "מה מטעין אותך",
           sigStyle: "סגנון עבודה",
           sigFromText: "זוהה מהטקסט שלך",
+          sigTopics: "נושא חזק מהביו (משפיע על הכיוון)",
+          sigNegated: "הוחרג בגלל שלילה בביו (לא נספר כראיה)",
+          sigNow: "איפה אתה היום",
+          qNow: "0 · איפה זה תופס אותך היום?",
+          qField: "0ב · באיזה תחום היית עד עכשיו?",
+          pickTwo2: "אפשר לבחור עד שניים. המנוע דוחה כיוון שהוא אותו תפקיד יומיומי בענף אחר",
+          nowRoleLabel: "מה התפקיד שלך היום?",
+          optional3: "(לא חובה)",
+          nowRolePh: "למשל: איש מכירות, מורה, מנהלת חשבונות",
+          nowRoleHint: "משמש רק לבדיקה שהמקצוע המוצע הוא לא אותו תפקיד בענף אחר. לא נשמר ולא יוצא מהדפדפן.",
+          shareLiveNote: "איך זה עובד בפריסה החיה, לפי הקוד המלא: קודם מתחברים בקוד חד־פעמי שנשלח למייל (Supabase Auth, בלי סיסמה), ורק אז שער השיתוף (SHARE_GATE=required) פותח את הדוח, כשהשיתוף רשום כ־declared, בלי לטעון לאימות שלא קרה. בדף הסטטי הזה אין שרת, אז אין קוד מייל ואין שמירת חשבון: האימייל שכתבת לא נשלח לשום מקום, והאישור נשאר על המילה שלך.",
+          wipeBtn: "מחיקת כל הנתונים שלי מהדף הזה",
+          wipeNote: "במסלול החינמי שום נתון אישי לא נשמר: לא בשרת (אין שרת בדף הזה) ולא באחסון הדפדפן. הדבר היחיד שנשמר מקומית הוא ספירת אירועי שיתוף אנונימית עם חותמות זמן, שמוצגת רק לך במסך הפידבק. צילום מסך נשאר במכשיר בלבד. המחיקה כאן מוחקת את כל מה שהוקלד ונבחר בדף הזה וגם את ספירת השיתופים, מיד. בפריסה החיה, מחיקת חשבון מוחקת את החשבון וכל מה שמחובר אליו.",
+          wipeDone: "הכול נמחק מהדף הזה. שום דבר לא נשמר בשום מקום.",
+          s2Hours: "כמה שעות בשבוע יש לך לזה?",
+          s2Budget: "כמה כסף אפשר להשקיע בהתחלה?",
+          s2Area: "איפה זה אמור לקרות?",
+          s2AreaText: "או כתבו אזור אחר",
+          s2AskNote: "בפריסה החיה, התשובות האלה נכנסות לבדיקת היתכנות מול חיפוש חי ומשרות Jooble, ורק קישורים שחזרו באמת מהחיפוש מוצגים. בדף הזה אין שרת חיפוש: התשובות נשמרות כהעדפות לתוכנית, והבדיקה למטה מבוססת על נתוני הכיוון בלבד.",
+          s2Run: "בדקו היתכנות ובנו תוכנית",
+          s2PrefsLine: function (s) { return "ההעדפות שלך לשלב הזה: " + s; },
+          deployTitle: "פריסה: מה מוכן בקוד ומה חסר לאתר חי",
+          deploySub: "המוצר המלא תוכנן ונכתב כאתר עם שרת (קוד מלא: web, engine, server, db, eval, tests). הדף הזה הוא צד הלקוח הסטטי שלו: הזרימה והכללים כבר כאן, והוא מתוכנן להתחבר לשרת הזה בפריסה. שרת חי לא רץ בתוך הדף הזה, ושום דבר כאן לא טוען אחרת.",
+          readyTitle: "מוכן בקוד המלא",
+          missingTitle: "חסר לפריסה חיה",
+          readyList: ["שרת AI: קריאות למודל Anthropic רצות רק בשרת, עם תקציב קריאות יומי ומגבלות קצב לפי משתמש", "אימות אימייל בקוד חד־פעמי דרך Supabase Auth, בלי סיסמאות", "שער שיתוף SHARE_GATE: הדוח נפתח אחרי הצהרת שיתוף (declared), ו׳מאומת׳ יופיע רק אחרי בדיקה אמיתית", "מסד Supabase עם Row Level Security כפוי על כל טבלה, ובדיקות שמנסות לשבור את ה־RLS", "בדיקת משרות חיות בשלב שני: חיפוש רשת + Jooble, ורק קישורים שחזרו באמת מהחיפוש מוצגים", "כללי מנוע בקוד: אותו תפקיד בענף אחר נדחה, תשובות עייפות נדחות, מקצוע ועסק הם שני עולמות, רעיונות שנדחו לא חוזרים. אותם כללים רצים עכשיו גם במנוע שבדף הזה", "חבילת הערכה ובדיקות: 9 פרופילים מומצאים, כלי הרצה לפרומפטים האמיתיים, ובדיקות מנוע, שרת ומסד", "פרטיות: במסלול חינמי כלום לא נשמר, צילומי מסך לא נשמרים בשום מסלול, ומחיקת חשבון מוחקת הכול", "אינטגרציית פייסבוק ואינסטגרם, שלב 1: תגיות OG מלאות עם כרטיס שיתוף מעוצב, כרטיס תוצאה אישי שנוצר בדפדפן ב canvas רק בבחירה מפורשת עם תצוגה מקדימה ואישור, שיתוף דרך חלון פייסבוק הרשמי או שיתוף המערכת בנייד (כולל אינסטגרם), וספירת אירועי שיתוף מקומית במכשיר בלבד"],
+          missingList: ["מזהה אפליקציית פייסבוק (FACEBOOK_APP_ID) עדיין ריק בראש הקוד: עד שיוגדר, כפתור ההתחברות עם פייסבוק וחלון השיתוף FB.ui מושבתים בשקט, והשיתוף רץ דרך קישור sharer.php הרשמי של פייסבוק ובנייד דרך שיתוף המערכת. אין צורך ב App Review לשלב הזה, כי לא קוראים פוסטים או תמונות ולא מפרסמים בשם הלקוח", "מפתח ANTHROPIC_API_KEY ובחירת מודל, שמורים רק בשרת המארח", "פרויקט Supabase חי: כתובת ומפתחות, הרצת המיגרציה, ותבנית מייל שמציגה את קוד ההתחברות", "אחסון שרת Node והגדרות סביבה: HASH_SALT, תקציב DAILY_AI_CALLS, PUBLIC_URL", "סליקה לא מחוברת: גרסת העומק מוצגת כ־250 ש״ח וכרגע חינם, ושום חיוב לא רץ בשום גרסה", "מפתח Jooble (אופציונלי, מפתח נפרד לכל מדינה) לחיזוק בדיקת המשרות החיה", "כתובת עמוד פייסבוק (FACEBOOK_URL) ריקה עד שתהיה כתובת, ולכן הפידבק מציע גם העתקה", "בדיקה מול Supabase ומפתח Claude אמיתיים עוד לא רצה: השרת נבדק עם תחליפים, והסכמה על Postgres אמיתי"],
+          deployNote: "סיכון מדיניות Meta, בכנות: מדיניות הספאם של Meta מונה דרישת שיתוף או לייק לפני צפייה בתוכן כהתנהגות בעייתית, ושער שיתוף מחייב עלול להביא לחסימת קישורים או חשבון. לכן בקוד קיים גם SHARE_GATE=optional, שפותח את הדוח ומבקש שיתוף בלי לחייב. וגם: אימות שיתוף אמיתי מוגבל רשמית לפוסטים ציבוריים של חשבונות מקצועיים, לכן השיתוף נרשם כ־declared, על המילה, ולא מוצג כמאומת.",
           confidence: function (n) { return "ביטחון הניתוח " + n + "/100. ככל שיש יותר חומר מהפרופיל, הביטחון עולה."; },
           profKind: "המקצוע שלך",
           bizKind: "העסק הפרטי שלך",
@@ -764,7 +1190,7 @@
           gaps: "פערים לסגירה",
           entryRoutes: "דרכי כניסה",
           jobsTitle: "חיפוש משרות קיימות בתחום",
-          jobsNote: "החיפושים האלה נפתחים בלוחות משרות אמיתיים עם המילים של הכיוון שלך. הדבק או לחץ, ובדוק מה פתוח עכשיו.",
+          jobsNote: "אלה מחרוזות חיפוש מדויקות לפתיחה ידנית בלוחות משרות. בפריסה החיה, שלב שני רץ על שרת עם חיפוש חי ו־Jooble, ומציג רק קישורים שחזרו באמת מהחיפוש, עם הקישור המדויק שלהם. בדף הזה אין שרת חיפוש, ולכן לא מוצגות כאן משרות כאילו נמצאו: רק החיפושים עצמם.",
           openSearch: "פתיחת החיפוש",
           copySearch: "העתקת חיפוש",
           copiedSearch: "מחרוזת החיפוש הועתקה",
@@ -774,7 +1200,7 @@
           metrics: "איך יודעים שזה עובד",
           pitfalls: "מלכודות",
           goal90: "מטרת 90 יום:",
-          captionCopied: "הכיתוב הועתק. הדביקו אותו בפוסט או בסטורי באינסטגרם, ואז אשרו כאן שפרסמתם.",
+          captionCopied: "הכיתוב הועתק. אפשר להדביק אותו בפוסט או בסטורי באינסטגרם.",
           copied: "הועתק"
         },
         en: {
@@ -820,13 +1246,37 @@
           resultsSubPrivate: "Your result is private. Only you see it, and no personal data was published.",
           resultsSubAlt: "Your directions were updated from your feedback. Here are the new alternatives:",
           shareTitle: "The deep version: the why, and how to build it",
-          shareSub: "The two ideas and the scores are free. The deep version will cost 250 ILS, but right now it is free and nothing is charged. To open it, post the service, never your data, on your Instagram profile.",
-          captionLabel: "The ready-made Instagram caption",
-          copyCaption: "Copy the caption",
+          shareSub: "The two directions above are the free teaser. The full deep version, which will cost 250 ILS, is free right now with one button: share the service on your profile, and the deep version opens right here at once. Only the service is shared, with none of your personal data.",
+          shareUnlockBtn: "Share on your profile and unlock the free deep version",
+          shareFallbackNote: "This browser has no system share, so pick manually: copy the link, or share on Facebook or Instagram. The deep version is already open above.",
+          copyLink: "Copy the site link",
+          linkCopied: "The link was copied. You can paste it anywhere.",
+          shareFb: "Share on Facebook",
           openIg: "Open Instagram",
-          confirmShare: "I posted it on my profile. Open the deep version",
-          shareHonest: "We never ask for a password and never enter your Instagram account. Confirmation is on your word. What gets posted is only the service, never your personal data.",
-          unlockedBanner: "Thank you for posting on your profile. The deep version is open, and your data stayed private.",
+          fbLoginBtn: "Continue with Facebook",
+          fbLoginNote: "Signing in only fills in your name and profile picture here. We never read your posts, never read your photos, and never post anything in your name.",
+          fbConnected: function (n) { return "Connected via Facebook: " + n + ". Your name is filled in above, and you can still edit it by hand."; },
+          fbAvatarAlt: "Your Facebook profile picture",
+          cardOptInTitle: "A personal card with my two directions",
+          cardOptInSub: "Off by default. Only if you switch it on, a designed result card is created with your two directions. You see it in a preview and confirm it yourself before any sharing. Without the switch, only the service is shared.",
+          cardPreviewLabel: "This is how your personal card will look:",
+          cardPreviewAlt: "Preview of your personal result card",
+          cardConfirmBtn: "I saw the card, I confirm sharing it",
+          cardConfirmedBtn: "The card is confirmed for sharing",
+          cardConfirmedNote: "You confirmed this card. The share button will share it, and on mobile also as an image file when the browser supports it. Switching the toggle off goes back to sharing the service only.",
+          cardConfirmFirst: "First view the personal card and confirm it, and only then share.",
+          cardForWhom: function (n) { return "The two directions for " + n; },
+          cardMyDirs: "My two directions",
+          cardProfLabel: "My profession",
+          cardBizLabel: "My business",
+          cardServiceLine: "One profession and one business made for you, free",
+          shareStatsTitle: "Your sharing summary, on this device only",
+          shareStatsNote: "The count is saved only in this browser, with timestamps, and only you see it here. There is no server and no central measurement.",
+          shareStatsEmpty: "No share has been recorded on this device yet.",
+          shareStatsLine: function (a, o, c, r, last) {
+            return "Share attempts: " + a + " · Share windows opened: " + o + " · Facebook dialog confirmations: " + c + " · Returns from mobile sharing: " + r + (last ? " · Latest: " + last : "");
+          },
+          unlockedBanner: "Shared, unlocked. The deep version is open, and your data stayed private.",
           stage2Tag: "Stage two",
           stage2Title: "Build the direction and check feasibility",
           stage2Sub: function (name) { return "The chosen direction: " + name + ". Here is how you check it is real, and how you build it week by week."; },
@@ -864,6 +1314,19 @@
           newAnalysis: "New analysis",
           howTitle: "How it works",
           howSub: "The full explanation, below the form, as it should be.",
+          howLeadHtml: "Your profile is full of clues and signs: what you love, what your <b>passion</b> is, what you are good at, and what interests you.",
+          howPredictHtml: "That is the <b>strongest predictor</b> of what you can be good at and succeed in — because you know it, you are interested in it, and you love it.",
+          howF1H: "The clues in your profile",
+          howF1P: "What you love, what your passion is, what you are good at, and what interests you — it is all already there in your profile, in your posts, your bio, and what you share.",
+          howF2H: "The algorithm matches your options",
+          howF2P: "Based on your profile, the algorithm matches your options for you and checks which options make business sense — both for you, and for the state of the market today.",
+          howF3H: "Making the match",
+          howF3P: "Not everything you love also makes business sense, and not everything the market wants fits you. The match is where the two meet: what is in your profile, against what works in the market today.",
+          howF4H: "One profession and one business — all free",
+          howF4P: "The result: one option for a profession and one option for building a business. Both directions, with a fit score for each — all free.",
+          howNextH: "Then, if you choose — we build it together",
+          howNextP: "The service helps you build the business or the career change with specific guidance: what to do, how to do it, what to learn — legally, business-wise, and practically.",
+          howStepsLabel: "In practice, this is how it runs:",
           how1H: "Name and profile",
           how1P: "No password, and we never enter your account. Private profile? Keep it private. A screenshot, a bio, or just tap questions. You can also skip everything and get a result right away.",
           how2H: "Two directions, both an upgrade",
@@ -883,6 +1346,43 @@
           freeFeatures: ["Name and profile. A private Instagram works too", "Two ideas: one profession and one private business", "A fit score for each idea", "A free redo if the result does not fit"],
           deepFeatures: ["Deep analysis: why the algorithm thinks so, with evidence from your profile", "The upside of each direction against where you are today", "A day in that life, and first steps to build it", "How money comes in, risks, and a two week validation test", "Your ikigai: what you love, what you are good at, what people pay for", "Stage two: feasibility against real listings, plus a weekly build plan"],
           footer: "Career from Profile · a standalone site, running entirely in your browser · the recommendations are a starting point for thinking, not a replacement for personal career advice.",
+          diffTitle: "How is this different from every other career test?",
+          diffSub: "We reviewed 7 leading tools in Israel and worldwide — personality tests, aptitude questionnaires and idea generators. These are the findings, and this is what we built differently. This section lives here, below the form, so the opening screen stays clean.",
+          vsLabel: "Vs. competitors", vsLabel2: "Vs. competitors", vsLabel3: "Vs. competitors", vsLabel4: "Vs. competitors", vsLabel5: "Vs. competitors", vsLabel6: "Vs. competitors",
+          diff1H: "No long test", diff1P: "Most tools ask 60 to 120 questions and 20 minutes. Here: name, profile, and two tap questions with a clear skip. A result within a minute.",
+          diff2H: "No generic questionnaire", diff2P: "A generic questionnaire gives everyone the same answers. Here the engine starts from your real profile — bio, captions and the interests visible on it — and only then crosses it with the questions.",
+          diff3H: "A profession and a business together", diff3P: "Other tools give a list of professions or a single business idea. Here you always get two directions together: one profession that is an upgrade, and one private business made for you.",
+          diff4H: "Based on a real profile, not just answers", diff4P: "Answers about yourself reflect how you would like to look. Your profile shows what you actually do, shoot, cook and share. The engine weighs both, and shows you exactly what led to each direction.",
+          diff5H: "Hebrew and English, not machine translation", diff5P: "Most tools are English only, or translated Hebrew. Here every direction, explanation and market demand note is written in both languages, with a manual toggle and location detection.",
+          diff6H: "Free in beta, no credit card", diff6P: "Similar tools lock the result behind a subscription or payment before you see anything. Here both directions are free, and the deep version (250 ILS later) is currently open free for sharing the service only.",
+          compareTitle: "Quick comparison",
+          compareHead: ["", "Career from Profile", "Career tests & aptitude quizzes"],
+          compareRows: [
+            ["Time to result", "One minute, with a full skip", "10 to 25 minutes of questions"],
+            ["Source of the recommendation", "Your real profile + two questions", "Only answers about yourself"],
+            ["What you get", "One profession + one business, together", "A list of professions or a personality type"],
+            ["Transparency", "Every direction with the signals that led to it and market demand", "A score or a label, with no explanation"],
+            ["Language", "Full Hebrew and English", "Mostly English"],
+            ["Price to start", "Free in beta, no card", "Usually a subscription or payment before a full result"]
+          ],
+          engTitle: "How does the engine decide? An evidence-based recommendation engine",
+          engSub: "No black box here. Every direction you get comes with a full breakdown: which signals from your profile and answers led to it, and what demand for it looks like in the market. This is how the engine works:",
+          eng1H: "Collect signals, never guess", eng1P: "Interests you picked, words from your bio and post captions, what gives you energy, and your work style. A screenshot stays on your device and serves only you.",
+          eng2H: "Cross with in-demand professions and businesses", eng2P: "Every signal is weighted against a domain-specific pool of directions — including research and interviews and waste reduction, not just generic cards. Bio evidence outweighs a tap pick: a strong bio topic, like research or waste reduction, moves the direction itself, not only the score.",
+          eng3H: "Filter: upgrades only, and a negation is a negation", eng3P: "Rules in code, not just intentions: the same daily job in another industry is refused (from the role and field you told us about today), tired answers are refused (life coach, generic business consultant, content creator, project manager), the profession and the business are two different worlds and never the same idea twice, and ideas you turned down never come back in the second round. A negation in your bio never becomes positive evidence: \"I didn't write a guide\" does not count as guiding experience, and \"I don't want to teach\" overrides any positive pick. A missing license — skipper, diving, pilot — never blocks a direction; it is step one of the build plan.",
+          eng4H: "Show the evidence and the market demand", eng4P: "For each direction you see: profile signals, question signals, a fit score, analysis confidence, and why the market wants this now. Not satisfied? Two alternative directions from the same signals, without starting over.",
+          engNote: "After the QA 1.1 upgrade the engine was retested on 24 test profiles — with a bio versus without, in Hebrew and English (48 runs), including dedicated negation and licensing cases — to verify the bio really moves the direction when it adds evidence, a negation never becomes evidence, and every path returns two valid directions, with no direction blocked by a license and no empty result.",
+          museTitle: "Arrived via Muse? You are home",
+          museSub: "\"Career from Profile\" was born as a beta inside Muse. The path is simple: Muse stays the experiment lab, and this site is the product's permanent home.",
+          museBetaTag: "Beta · Muse", museBetaH: "Muse stays a private lab", museBetaP: "That is where ideas, copy and new versions are tested on a small circle before they go live. If a friend sent you a Muse link, it still works — but it is not the address to share onward.",
+          museHomeTag: "Permanent home · this site", museHomeH: "From now on, share only this site", museHomeP: "The external site runs in every visitor's own browser, with no quotas and no dependence on anyone else's account. This is the address to save, share on Instagram and send to friends. Every future product update will happen here.",
+          traceTitle: "Why this direction? The transparent explanation",
+          traceProfile: "Signals from your profile",
+          traceQuestions: "Signals from your questions",
+          traceMarket: "Market demand",
+          traceNoneProfile: "No keywords from your bio or profile were detected for this direction. Add a bio or captions to sharpen it.",
+          traceNoneQuestions: "No picked interests or answers directly support this direction.",
+          traceDemandFirst: "Leading demand signal:",
           errName: "Just a first name, and we start.",
           errEmail: "A valid email is needed to continue. Your email stays private and is never published.",
           errMaterial: "For a truly personal result we need a little material: pick at least two interests, or paste a few lines from your bio or profile. Or just tap Skip for a result from your name and profile alone.",
@@ -892,6 +1392,34 @@
           sigEnergy: "What gives you energy",
           sigStyle: "Work style",
           sigFromText: "Detected in your text",
+          sigTopics: "Strong topic from your bio (steers the direction)",
+          sigNegated: "Excluded due to a negation in your bio (not counted as evidence)",
+          sigNow: "Where you are today",
+          qNow: "0 · Where are you today?",
+          qField: "0b · What field have you been in so far?",
+          pickTwo2: "You can pick up to two. The engine refuses a direction that is the same daily job in another industry",
+          nowRoleLabel: "What is your job today?",
+          optional3: "(optional)",
+          nowRolePh: "For example: salesperson, teacher, bookkeeper",
+          nowRoleHint: "Used only to check the suggested profession is not the same job in another industry. Never stored and never leaves your browser.",
+          shareLiveNote: "How it works in the live deployment, per the full code: first you sign in with a one-time code sent to your email (Supabase Auth, no passwords), and only then does the share gate (SHARE_GATE=required) open the report, with the share recorded as declared, never claiming a check that did not happen. This static page has no server, so there is no email code and no account storage: the email you typed is sent nowhere, and confirmation stays on your word.",
+          wipeBtn: "Delete all my data from this page",
+          wipeNote: "On the free track no personal data is stored: not on a server (this page has none) and not in browser storage. The only thing saved locally is an anonymous count of share events with timestamps, shown only to you on the feedback screen. A screenshot stays on your device only. Deleting here erases everything typed or picked on this page, and the share count too, immediately. In the live deployment, deleting your account deletes the account and everything attached to it.",
+          wipeDone: "Everything was deleted from this page. Nothing is stored anywhere.",
+          s2Hours: "How many hours a week do you have for this?",
+          s2Budget: "How much money can go in at the start?",
+          s2Area: "Where should this happen?",
+          s2AreaText: "Or write another area",
+          s2AskNote: "In the live deployment, these answers feed a feasibility check against live search and Jooble openings, and only links that really came back from the search are shown. This page has no search server: the answers are kept as preferences for the plan, and the check below is based on the direction's data alone.",
+          s2Run: "Check feasibility and build the plan",
+          s2PrefsLine: function (s) { return "Your preferences for this stage: " + s; },
+          deployTitle: "Deployment: what is ready in code and what a live site still needs",
+          deploySub: "The full product was designed and written as a server-backed site (full code: web, engine, server, db, eval, tests). This page is its static client side: the flow and the rules are already here, and it is built to connect to that server at deployment. No live server runs inside this page, and nothing here claims otherwise.",
+          readyTitle: "Ready in the full code",
+          missingTitle: "Missing for a live deployment",
+          readyList: ["AI server: Anthropic model calls run only on the server, with a daily call budget and per-user rate limits", "Email sign-in with a one-time code via Supabase Auth, no passwords", "Share gate SHARE_GATE: the report opens after a declared share, and 'verified' appears only after a real check", "A Supabase database with forced Row Level Security on every table, plus tests that try to break the RLS", "Live openings check in stage two: web search + Jooble, and only links that really came back from the search are shown", "Engine rules in code: the same job in another industry is refused, tired answers are refused, profession and business are two different worlds, rejected ideas never return. The same rules now also run in this page's engine", "An evaluation and test pack: 9 invented profiles, a runner for the real prompts, and engine, server and database tests", "Privacy: on the free track nothing is stored, screenshots are never stored on any track, and deleting the account deletes everything", "Facebook and Instagram integration, stage 1: full OG tags with a designed share card, a personal result card generated in the browser with canvas only on explicit opt-in with a preview and a confirmation, sharing via the official Facebook dialog or the mobile system share sheet (including Instagram), and a share event count kept on the device only"],
+          missingList: ["A Facebook App ID (FACEBOOK_APP_ID) is still empty at the top of the code: until one is set, the Continue with Facebook button and the FB.ui share dialog stay quietly off, and sharing runs through the official Facebook sharer.php link and, on mobile, the system share sheet. No App Review is needed for this stage, because nothing reads posts or photos and nothing posts in the visitor's name", "An ANTHROPIC_API_KEY and a model choice, kept only on the hosting server", "A live Supabase project: URL and keys, running the migration, and an email template that shows the sign-in code", "Node server hosting and environment settings: HASH_SALT, a DAILY_AI_CALLS budget, PUBLIC_URL", "Payment is not connected: the deep version is shown as 250 ILS and is free right now, and no charge runs in any version", "A Jooble key (optional, a separate key per country) to strengthen the live openings check", "A Facebook page address (FACEBOOK_URL) is empty until one exists, so feedback also offers copy", "It has not yet run against a real Supabase project or a real Claude key: the server was tested with stand-ins, and the schema on a real Postgres"],
+          deployNote: "Meta policy risk, honestly: Meta's spam policy lists requiring a share or like before viewing content as problematic behavior, and a required share gate can get links or an account blocked. That is why the code also has SHARE_GATE=optional, which opens the report and asks for the share without requiring it. Also: real share verification is officially limited to public posts by professional accounts, so a share is recorded as declared, on your word, and never shown as verified.",
           confidence: function (n) { return "Analysis confidence " + n + "/100. The more material from your profile, the higher it goes."; },
           profKind: "Your profession",
           bizKind: "Your private business",
@@ -923,7 +1451,7 @@
           gaps: "Gaps to close",
           entryRoutes: "Entry routes",
           jobsTitle: "Search real listings in the field",
-          jobsNote: "These searches open on real job boards with the words of your direction. Tap or paste, and check what is open right now.",
+          jobsNote: "These are exact search strings to open by hand on job boards. In the live deployment, stage two runs on a server with live search and Jooble, and shows only links that really came back from the search, with their exact link. This page has no search server, so no openings are presented here as if found: only the searches themselves.",
           openSearch: "Open the search",
           copySearch: "Copy search",
           copiedSearch: "The search string was copied",
@@ -933,7 +1461,7 @@
           metrics: "How you know it works",
           pitfalls: "Pitfalls",
           goal90: "90 day goal:",
-          captionCopied: "The caption was copied. Paste it into a post or story on Instagram, then confirm here that you posted.",
+          captionCopied: "The caption was copied. You can paste it into a post or story on Instagram.",
           copied: "Copied"
         }
       };
@@ -970,9 +1498,52 @@
         { v: "biz_i", he: "עסקים ויזמות", en: "Business and entrepreneurship", kw: ["עסקים", "יזמות", "סטארטאפ", "מכירות", "שיווק", "business", "startup", "sales", "marketing", "entrepreneur"] },
         { v: "data_i", he: "מספרים ונתונים", en: "Numbers and data", kw: ["מספרים", "נתונים", "אקסל", "כלכלה", "כספים", "data", "numbers", "excel", "finance", "economics"] },
         { v: "teach_i", he: "הוראה והדרכה", en: "Teaching and guiding", kw: ["הוראה", "הדרכה", "מורה", "חינוך", "teaching", "education", "mentor", "guide"] },
+        { v: "research", he: "מחקר וראיונות", en: "Research and interviews", kw: ["מחקר", "ראיונות", "ראיון", "מראיין", "מחקר משתמשים", "מחקר שוק", "תובנות", "research", "interview", "interviews", "user research", "market research", "insights", "ethnography"] },
+        { v: "ops", he: "תפעול וצמצום פחת", en: "Operations and waste reduction", kw: ["פחת", "צמצום פחת", "בזבוז", "ייעול", "תפעול", "לוגיסטיקה", "מחסן", "ייצור", "מפעל", "lean", "waste", "waste reduction", "operations", "logistics", "warehouse", "manufacturing", "process improvement", "efficiency", "scrap"] },
         { v: "health", he: "בריאות וגוף נפש", en: "Health and wellbeing", kw: ["בריאות", "מדיטציה", "נשימה", "ריפוי", "health", "meditation", "breathing", "wellness"] },
         { v: "animals", he: "בעלי חיים", en: "Animals", kw: ["כלבים", "בעלי חיים", "סוסים", "dogs", "animals", "horses", "pets"] },
         { v: "hands", he: "עבודת ידיים ויצירה פיזית", en: "Hands-on making", kw: ["נגרות", "בנייה", "גינון", "יצירה", "woodwork", "building", "gardening", "craft", "making"] }
+      ];
+      /* From the full product spec (web/options.js): where you are today,
+         and your field so far. The field feeds the same-job guard rule. */
+      var NOW_OPTS = [
+        { v: "employee", he: "שכיר או שכירה", en: "Employee" },
+        { v: "manager", he: "בתפקיד ניהולי", en: "In a management role" },
+        { v: "own", he: "יש לי עסק", en: "I run my own business" },
+        { v: "between", he: "בין עבודות", en: "Between jobs" },
+        { v: "start", he: "בתחילת הדרך", en: "Just starting out" },
+        { v: "home", he: "בבית עם הילדים", en: "Home with the kids" },
+        { v: "second", he: "אחרי קריירה ארוכה", en: "After a long career" }
+      ];
+      var FIELD_OPTS = [
+        { v: "sales", he: "מכירות ושיווק", en: "Sales and marketing", families: ["sales", "marketing"] },
+        { v: "tech", he: "הייטק ומוצר", en: "Tech and product", families: ["software"] },
+        { v: "edu", he: "חינוך והדרכה", en: "Education and training", families: ["teaching"] },
+        { v: "care", he: "בריאות וטיפול", en: "Health and care", families: ["nursing"] },
+        { v: "money", he: "כספים ומשפטים", en: "Finance and law", families: ["finance", "law"] },
+        { v: "service", he: "שירות ואירוח", en: "Service and hospitality", families: ["service", "waiting"] },
+        { v: "creative", he: "עיצוב ומדיה", en: "Design and media", families: ["design", "marketing"] },
+        { v: "fieldw", he: "שטח, בנייה ותחזוקה", en: "Field work, building and maintenance", families: ["driving"] },
+        { v: "opsf", he: "תפעול ולוגיסטיקה", en: "Operations and logistics", families: [] },
+        { v: "public", he: "מגזר ציבורי או צבא", en: "Public sector or military", families: [] }
+      ];
+      /* Stage two opening questions, from the same spec. */
+      var S2_HOURS = [
+        { v: "low", he: "עד 5 שעות", en: "Up to 5 hours" },
+        { v: "mid", he: "5 עד 15 שעות", en: "5 to 15 hours" },
+        { v: "high", he: "יותר מ־15 שעות", en: "More than 15 hours" }
+      ];
+      var S2_BUDGET = [
+        { v: "zero", he: "כמעט בלי כסף", en: "Almost nothing" },
+        { v: "small", he: "עד 5,000 ₪", en: "Up to 5,000 NIS" },
+        { v: "mid", he: "עד 25,000 ₪", en: "Up to 25,000 NIS" }
+      ];
+      var S2_AREAS = [
+        { v: "center", he: "תל אביב והמרכז", en: "Tel Aviv and central Israel" },
+        { v: "north", he: "חיפה והצפון", en: "Haifa and northern Israel" },
+        { v: "south", he: "הדרום", en: "Southern Israel" },
+        { v: "jerusalem", he: "ירושלים והסביבה", en: "Jerusalem area" },
+        { v: "remote", he: "מרחוק, מכל מקום", en: "Remote, anywhere" }
       ];
       var REFINE_OPTS = [
         { v: "far", he: "רחוק מדי ממה שאני עושה היום", en: "Too far from what I do today" },
@@ -1461,6 +2032,98 @@
               pits: ["Committing to a big loan before an intro flight", "Choosing a school without talking to graduates"],
               goal: "PPL underway, a clear hours plan, and a planned commercial path." }
           }
+        }),
+        D({
+          id: "researcher", interests: ["research", "people_i", "write", "data_i"], energizers: ["data", "people", "create"],
+          kw: ["מחקר", "ראיונות", "ראיון", "מראיין", "מחקר משתמשים", "תובנות", "research", "interview", "interviews", "user research", "insights", "ethnography"],
+          he: { n: "חוקר משתמשים ומראיין עומק", tag: "להפוך סקרנות וראיונות עומק לתובנות שמוצרים ועסקים בונים עליהן.",
+            up: "משאלות מזדמנות לאנשים למקצוע מחקרי מסודר: ראיונות, תצפיות ודוחות תובנות שמקבלי החלטות משלמים עליהם. שדרוג שהופך את מה שאתה כבר עושה בביו לתוצר מחקרי, לא לעוד תפקיד גנרי.",
+            lev: "הניסיון שלך בראיונות ובמחקר, והיכולת לשמוע מה אנשים לא אומרים במפורש.",
+            mkt: "חברות מוצר משקיעות במחקר משתמשים לפני פיתוח, וחוקרים שיודעים לראיין לעומק חסרים בשוק.",
+            day: "בוקר של הכנת מדריך ראיון, שני ראיונות עומק בצהריים, וסינתזה של תובנות למסמך אחד חד אחר הצהריים.",
+            steps: ["לארוז מחקר אחד שעשית כמקרה בוחן: שאלה, ראיונות, תובנות", "לבנות מדריך ראיון לדוגמה לנושא שאתה מכיר", "להציע לשני עסקים דוח תובנות מבוסס ראיונות"],
+            skills: ["ראיונות עומק", "סינתזת תובנות וכתיבת דוחות", "מחקר איכותני"],
+            inc: "משרת חוקר משתמשים בחברת מוצר, או פרויקטי מחקר חוזרים לארגונים.",
+            risks: ["צריך תיק מחקרי מוכח, לא רק עניין", "ביקוש מרוכז בחברות מוצר וטכנולוגיה"],
+            val: "בתוך שבועיים: חמישה ראיונות על נושא אחד ודוח תובנות של עמודיים. אם נהנית מהסינתזה, הכיוון חי.",
+            ik: { love: "מחקר, ראיונות ואנשים", good: "הקשבה, שאלות עומק וסינתזה", world: "החלטות מוצר מבוססות אנשים אמיתיים", paid: "משרות מחקר ודוחות תובנות" },
+            s2: { verdict: "promising", dem: ["השקעה גוברת במחקר משתמשים בחברות מוצר", "מחסור בחוקרים איכותניים עם ניסיון ראיונות", "ביקוש לדוחות תובנות לפני פיתוח והשקה"],
+              gaps: ["מקרה בוחן מחקרי אחד", "מדריך ראיון מסודר", "כתיבת דוח תובנות חד"],
+              routes: ["חוקר משתמשים בחברת מוצר", "פרויקטי מחקר לסטארטאפים", "דוחות ראיונות כמוצר עצמאי"],
+              search: "User Researcher UX Research Israel | חוקר משתמשים",
+              weeks: ["אריזת מחקר קיים כמקרה בוחן", "בניית מדריך ראיון לדוגמה", "חמישה ראיונות ודוח תובנות", "פנייה לשני עסקים עם הדוח כדוגמה"],
+              miles: ["מקרה בוחן חי", "דוח תובנות פורסם", "פרויקט מחקר ראשון בתשלום"],
+              mets: ["ראיונות בחודש", "פרויקטי מחקר", "פניות מארגונים"],
+              pits: ["להציג דעות במקום ראיות מראיונות", "דוחות ארוכים בלי תובנה אחת חדה"],
+              goal: "תיק מחקרי חי ופרויקט מחקר ראשון בתשלום." }
+          },
+          en: { n: "User Researcher and Depth Interviewer", tag: "Turn curiosity and depth interviews into insights that products and businesses build on.",
+            up: "From casually asking people questions to an ordered research profession: interviews, observation and insight reports that decision makers pay for. An upgrade that turns what your bio already shows into a research product, not another generic role.",
+            lev: "Your experience in interviews and research, and your ability to hear what people do not say outright.",
+            mkt: "Product companies invest in user research before building, and researchers who can interview in depth are in short supply.",
+            day: "A morning preparing an interview guide, two depth interviews at noon, and synthesizing insights into one sharp document in the afternoon.",
+            steps: ["Pack one research you ran as a case study: question, interviews, insights", "Build a sample interview guide for a topic you know", "Offer two businesses an interview-based insight report"],
+            skills: ["Depth interviewing", "Insight synthesis and report writing", "Qualitative research"],
+            inc: "A user researcher role at a product company, or recurring research projects for organizations.",
+            risks: ["You need a proven research portfolio, not just interest", "Demand is concentrated in product and tech companies"],
+            val: "Within two weeks: five interviews on one topic and a two-page insight report. If you enjoyed the synthesis, the direction is alive.",
+            ik: { love: "Research, interviews and people", good: "Listening, deep questions and synthesis", world: "Product decisions based on real people", paid: "Research roles and insight reports" },
+            s2: { verdict: "promising", dem: ["Growing investment in user research at product companies", "A shortage of qualitative researchers with interview experience", "Demand for insight reports before building and launching"],
+              gaps: ["One research case study", "An ordered interview guide", "Sharp insight report writing"],
+              routes: ["User researcher at a product company", "Research projects for startups", "Interview reports as a standalone product"],
+              search: "User Researcher UX Research jobs",
+              weeks: ["Pack existing research as a case study", "Build a sample interview guide", "Five interviews and an insight report", "Reach two businesses with the report as a sample"],
+              miles: ["A live case study", "A published insight report", "First paid research project"],
+              mets: ["Interviews per month", "Research projects", "Organization inquiries"],
+              pits: ["Presenting opinions instead of interview evidence", "Long reports with no single sharp insight"],
+              goal: "A live research portfolio and a first paid research project." }
+          }
+        }),
+        D({
+          id: "opex", interests: ["ops", "data_i", "biz_i"], energizers: ["organize", "data", "business"],
+          kw: ["פחת", "צמצום פחת", "בזבוז", "ייעול", "תפעול", "לוגיסטיקה", "waste reduction", "waste", "lean", "operations", "process improvement", "scrap", "efficiency"],
+          he: { n: "מומחה צמצום פחת ושיפור תפעול", tag: "להפוך ניסיון מוכח בצמצום פחת ובייעול תהליכים למקצוע שמפעלים ועסקים משלמים עליו במספרים.",
+            up: "מניסיון שטח במפעל או במחסן לתפקיד שמודדים אותו בכסף שנחסך. אם כבר הורדת פחת באחוזים, זה לא פרט בביו — זו המומחיות עצמה, ושדרוג מתפעול יומיומי למומחה שמביאים במיוחד.",
+            lev: "התוצאות שכבר הבאת בצמצום פחת, וההיכרות עם קו הייצור, המחסן והלוגיסטיקה מבפנים.",
+            mkt: "עלויות חומרי גלם עולות, וכל מפעל ועסק מזון מחפש מי שיוריד פחת ובזבוז בלי לפגוע בתפוקה.",
+            day: "סיור בוקר בקו עם טבלת מדידה, ניתוח נקודת הבזבוז הגדולה, ניסוי שיפור אחד קטן, ודיווח מספרים בסוף היום.",
+            steps: ["לתעד את מקרה צמצום הפחת שלך במספרים: לפני, אחרי, איך", "לבנות תבנית ביקורת פחת של יום אחד למפעל", "להציע ביקורת פיילוט לשני מפעלים או עסקי מזון"],
+            skills: ["מדידת פחת וניתוח נתוני תפעול", "שיפור תהליכים (Lean)", "הצגת חיסכון במספרים להנהלה"],
+            inc: "משרת שיפור תפעול או מצוינות תפעולית, או פרויקטי צמצום פחת בתשלום לפי תוצאה.",
+            risks: ["התפקיד נמדד במספרים, בלי מקום לסיפורים", "כניסה למפעל חדש דורשת אמון של צוותי שטח"],
+            val: "בתוך שבועיים: ביקורת פחת של יום אחד בעסק אחד. אם מצאת חיסכון מדיד, יש לך מקצוע.",
+            ik: { love: "סדר, מדידה ושיפור מתמיד", good: "צמצום פחת ושיפור תהליכים מוכח", world: "מפעלים ועסקים שמפסידים כסף על בזבוז", paid: "משרות מצוינות תפעולית ופרויקטי חיסכון" },
+            s2: { verdict: "strong", dem: ["עליית עלויות חומרי גלם בכל ענפי הייצור והמזון", "ביקוש למומחי Lean ומצוינות תפעולית", "הנהלות משלמות על חיסכון מדיד בפחת"],
+              gaps: ["מקרה בוחן מתועד במספרים", "תבנית ביקורת פחת", "מושגי Lean מסודרים"],
+              routes: ["מצוינות תפעולית במפעל", "פרויקטי צמצום פחת חיצוניים", "שיפור תפעול בעסקי מזון ולוגיסטיקה"],
+              search: "Operational Excellence Lean Israel | מצוינות תפעולית צמצום פחת",
+              weeks: ["תיעוד מקרה הפחת במספרים", "בניית תבנית ביקורת פחת", "ביקורת פיילוט בעסק אחד", "הצעת פרויקט לשני מפעלים עם הממצאים"],
+              miles: ["מקרה בוחן מתועד", "ביקורת פיילוט הושלמה", "פרויקט חיסכון ראשון בתשלום"],
+              mets: ["אחוז פחת לפני ואחרי", "חיסכון כספי חודשי", "פרויקטים פעילים"],
+              pits: ["להבטיח אחוזי חיסכון לפני מדידה", "לדלג על צוותי השטח שמכירים את הבזבוז"],
+              goal: "מקרה בוחן אחד חזק ופרויקט צמצום פחת ראשון בתשלום." }
+          },
+          en: { n: "Waste Reduction and Operations Improvement Specialist", tag: "Turn proven experience in waste reduction and process improvement into a profession factories and businesses pay for, in numbers.",
+            up: "From field experience in a factory or warehouse to a role measured by money saved. If you already cut waste by percentages, that is not a bio detail — it is the expertise itself, and an upgrade from daily operations to the specialist they bring in on purpose.",
+            lev: "The results you already delivered in waste reduction, and your inside knowledge of the production line, warehouse and logistics.",
+            mkt: "Raw material costs are rising, and every factory and food business is looking for someone who cuts waste and scrap without hurting output.",
+            day: "A morning walk on the line with a measurement sheet, analysis of the biggest waste point, one small improvement experiment, and a numbers report at day's end.",
+            steps: ["Document your waste reduction case in numbers: before, after, how", "Build a one-day waste audit template for a factory", "Offer a pilot audit to two factories or food businesses"],
+            skills: ["Waste measurement and operations data analysis", "Process improvement (Lean)", "Presenting savings in numbers to management"],
+            inc: "An operations improvement or operational excellence role, or waste reduction projects paid by result.",
+            risks: ["The role is measured in numbers, with no room for stories", "Entering a new factory requires the trust of floor teams"],
+            val: "Within two weeks: a one-day waste audit at one business. If you found measurable savings, you have a profession.",
+            ik: { love: "Order, measurement and constant improvement", good: "Proven waste reduction and process improvement", world: "Factories and businesses losing money on waste", paid: "Operational excellence roles and savings projects" },
+            s2: { verdict: "strong", dem: ["Rising raw material costs across manufacturing and food", "Demand for Lean and operational excellence specialists", "Management pays for measurable waste savings"],
+              gaps: ["A case documented in numbers", "A waste audit template", "Ordered Lean concepts"],
+              routes: ["Operational excellence at a factory", "External waste reduction projects", "Operations improvement in food and logistics businesses"],
+              search: "Operational Excellence Lean waste reduction jobs",
+              weeks: ["Document the waste case in numbers", "Build a waste audit template", "A pilot audit at one business", "Offer a project to two factories with the findings"],
+              miles: ["A documented case study", "A completed pilot audit", "First paid savings project"],
+              mets: ["Waste percentage before and after", "Monthly money saved", "Active projects"],
+              pits: ["Promising savings percentages before measuring", "Skipping the floor teams who know the waste"],
+              goal: "One strong case study and a first paid waste reduction project." }
+          }
         })
       ];
 
@@ -1838,8 +2501,361 @@
               pits: ["Starting without insurance", "Pricing so low it burns you out"],
               goal: "Ten steady clients and stable weekly income." }
           }
+        }),
+        D({
+          id: "researchstudio", interests: ["research", "biz_i", "write", "data_i"], energizers: ["data", "business", "create"],
+          kw: ["מחקר", "ראיונות", "מחקר שוק", "תובנות", "research", "interviews", "market research", "insights"],
+          he: { n: "סטודיו מחקר וראיונות — תוצר מחקרי ללקוחות", tag: "עסק שמוכר דוח תובנות מבוסס ראיונות עומק: הלקוח קונה תוצר מחקרי מוגמר, לא שעות ייעוץ גנריות.",
+            up: "מראיונות שאתה עושה ממילא לעסק עם תוצר ברור: מחקר אחד, ראיונות עומק, ודוח תובנות שהלקוח בונה עליו החלטה. הראיות מהביו שלך הן המוצר עצמו.",
+            lev: "יכולת הראיון והסינתזה שלך, והגישה שלך לאנשים שמדברים בכנות.",
+            mkt: "סטארטאפים ועסקים צריכים להבין לקוחות לפני השקה, ומעדיפים לקנות תוצר מחקרי מוגמר מאשר לגייס חוקר.",
+            day: "בוקר כתיבת מדריך ראיון ללקוח, שני ראיונות בצהריים, וערב של סינתזה לדוח שנשלח בסוף השבוע.",
+            steps: ["להגדיר תוצר אחד: מספר ראיונות, דוח תובנות, מחיר", "לבנות דוח דוגמה ממחקר שכבר עשית", "להציע את התוצר לשלושה עסקים לפני השקה"],
+            skills: ["ראיונות עומק", "כתיבת דוחות תובנות", "מכירת תוצר מחקרי, לא שעות"],
+            inc: "תשלום לפרויקט מחקר, וריטיינר תובנות חודשי ללקוחות חוזרים.",
+            risks: ["מחזור מכירה ארוך מול ארגונים", "צריך דוגמה חזקה כדי למכור את הראשון"],
+            val: "בתוך שבועיים: דוח דוגמה אחד ושלוש הצעות. אם לקוח אחד מבקש מחיר, התוצר חי.",
+            ik: { love: "מחקר, ראיונות וסיפורי אנשים", good: "ראיון עומק וסינתזה חדה", world: "עסקים שמחליטים בלי לשמוע לקוחות", paid: "פרויקטי מחקר ודוחות תובנות" },
+            s2: { verdict: "promising", dem: ["עסקים קונים מחקר לפני השקות", "מחסור בספקי מחקר איכותני קטנים ומהירים", "ביקוש לדוחות תובנות כמוצר מוגמר"],
+              gaps: ["דוח דוגמה", "תוצר ומחיר מוגדרים", "תהליך גיוס מרואיינים"],
+              routes: ["סטארטאפים לפני השקה", "עסקים שרוצים להבין לקוחות", "שותפות עם יועצי מוצר"],
+              search: "מחקר שוק ראיונות עומק | Market research interview studio",
+              weeks: ["הגדרת התוצר והמחיר", "בניית דוח דוגמה", "הצעה לשלושה עסקים", "פרויקט מחקר ראשון בתשלום"],
+              miles: ["תוצר מוגדר", "דוח דוגמה חי", "לקוח מחקר ראשון"],
+              mets: ["פרויקטים בחודש", "מחיר לפרויקט", "לקוחות חוזרים"],
+              pits: ["למכור שעות ייעוץ במקום תוצר מחקרי", "דוח בלי המלצה אחת ברורה"],
+              goal: "שלושה לקוחות מחקר ודוח דוגמה שמביא פניות." }
+          },
+          en: { n: "Research and Interview Studio — a research product for clients", tag: "A business that sells an insight report built on depth interviews: the client buys a finished research product, not generic consulting hours.",
+            up: "From interviews you run anyway to a business with a clear product: one research, depth interviews, and an insight report the client builds a decision on. The evidence in your bio is the product itself.",
+            lev: "Your interviewing and synthesis ability, and your access to people who speak honestly.",
+            mkt: "Startups and businesses need to understand customers before launching, and prefer buying a finished research product over hiring a researcher.",
+            day: "A morning writing an interview guide for a client, two interviews at noon, and an evening synthesizing the report that ships at week's end.",
+            steps: ["Define one product: number of interviews, an insight report, a price", "Build a sample report from research you already ran", "Offer the product to three businesses before a launch"],
+            skills: ["Depth interviewing", "Insight report writing", "Selling a research product, not hours"],
+            inc: "Per-research-project fees, and a monthly insights retainer from returning clients.",
+            risks: ["A long sales cycle with organizations", "You need a strong sample to sell the first one"],
+            val: "Within two weeks: one sample report and three offers. If one client asks for a price, the product is alive.",
+            ik: { love: "Research, interviews and people's stories", good: "Depth interviewing and sharp synthesis", world: "Businesses deciding without hearing customers", paid: "Research projects and insight reports" },
+            s2: { verdict: "promising", dem: ["Businesses buy research before launches", "A shortage of small, fast qualitative research providers", "Demand for insight reports as a finished product"],
+              gaps: ["A sample report", "A defined product and price", "An interviewee recruiting process"],
+              routes: ["Startups before launch", "Businesses wanting to understand customers", "Partnerships with product consultants"],
+              search: "Market research interview studio business",
+              weeks: ["Define the product and price", "Build a sample report", "Offer to three businesses", "First paid research project"],
+              miles: ["Product defined", "A live sample report", "First research client"],
+              mets: ["Projects per month", "Price per project", "Returning clients"],
+              pits: ["Selling consulting hours instead of a research product", "A report with no single clear recommendation"],
+              goal: "Three research clients and a sample report that brings inquiries." }
+          }
+        }),
+        D({
+          id: "wasteconsult", interests: ["ops", "biz_i", "data_i"], energizers: ["business", "organize", "data"],
+          kw: ["פחת", "צמצום פחת", "בזבוז", "ייעול", "מפעל", "waste reduction", "waste", "lean", "operations", "factory"],
+          he: { n: "ייעוץ צמצום פחת למפעלים ולעסקי מזון", tag: "ביקורת פחת של יום אחד שהופכת לתוכנית חיסכון במספרים. הלקוח קונה פחות בזבוז, לא מצגת.",
+            up: "מהניסיון שלך בצמצום פחת בתוך מפעל לעסק שמביא את אותה תוצאה למפעלים אחרים. זה לא ייעוץ גנרי: המוצר הוא אחוזי פחת שיורדים, מתועדים לפני ואחרי.",
+            lev: "מקרה הפחת המוכח שלך והעין שרואה בזבוז איפה שאחרים רואים שגרה.",
+            mkt: "מפעלים ועסקי מזון מפסידים אחוזים מהמחזור על פחת, ורובם מעולם לא עשו ביקורת פחת חיצונית.",
+            day: "בוקר סיור ומדידה אצל לקוח, צהריים ניתוח נתונים, ואחר הצהריים מצגת חיסכון קצרה עם שלושה צעדים ראשונים.",
+            steps: ["לארוז את מקרה הפחת שלך כמקרה בוחן עם מספרים", "להגדיר מוצר פתיחה: ביקורת פחת ביום אחד, מחיר קבוע", "להציע את הביקורת לחמישה מפעלים ועסקי מזון"],
+            skills: ["ביקורת ומדידת פחת", "שיפור תהליכים", "מכירה להנהלות תפעול"],
+            inc: "תשלום לביקורת, פרויקטי יישום, וליווי חודשי למדידת פחת.",
+            risks: ["לקוחות מצפים לתוצאה לפני שמשתפים נתונים", "מחזור מכירה ארוך במפעלים"],
+            val: "בתוך שבועיים: חמש הצעות ביקורת. שתי פגישות אומרות שיש שוק למוצר הזה בדיוק.",
+            ik: { love: "מדידה, סדר וחיסכון אמיתי", good: "צמצום פחת מוכח במספרים", world: "מפעלים שמפסידים כסף על בזבוז נסתר", paid: "ביקורות פחת ופרויקטי חיסכון" },
+            s2: { verdict: "strong", dem: ["פחת עולה עם מחירי חומרי הגלם", "רוב המפעלים הקטנים בלי פונקציית מצוינות תפעולית", "הנהלות קונות חיסכון מדיד ומהיר"],
+              gaps: ["מקרה בוחן במספרים", "מוצר ביקורת מוגדר ומתומחר", "גישה למקבלי החלטות תפעול"],
+              routes: ["מפעלי מזון וייצור בינוניים", "מרכזים לוגיסטיים ומחסנים", "ליווי חודשי אחרי ביקורת ראשונה"],
+              search: "ייעוץ צמצום פחת מפעלים | Waste reduction consulting manufacturing",
+              weeks: ["אריזת מקרה הבוחן במספרים", "הגדרת ביקורת הפחת והמחיר", "הצעות לחמישה מפעלים", "ביקורת פיילוט ראשונה בתשלום"],
+              miles: ["מקרה בוחן חי", "מוצר ביקורת מוגדר", "לקוח ראשון בתשלום"],
+              mets: ["ביקורות בחודש", "אחוז חיסכון ממוצע ללקוח", "הכנסה מפרויקט"],
+              pits: ["להבטיח חיסכון לפני שמודדים", "מחיר נמוך מדי לביקורת שדורשת יום שלם"],
+              goal: "שלושה לקוחות ביקורת ופרויקט יישום אחד." }
+          },
+          en: { n: "Waste Reduction Consulting for Factories and Food Businesses", tag: "A one-day waste audit that turns into a savings plan in numbers. The client buys less waste, not a slide deck.",
+            up: "From your experience cutting waste inside a factory to a business that brings the same result to other factories. This is not generic consulting: the product is waste percentages going down, documented before and after.",
+            lev: "Your proven waste case, and the eye that sees waste where others see routine.",
+            mkt: "Factories and food businesses lose percentages of revenue to waste, and most have never run an external waste audit.",
+            day: "A morning walk and measurement at a client, data analysis at noon, and a short savings presentation in the afternoon with three first steps.",
+            steps: ["Pack your waste case as a case study with numbers", "Define an opening product: a one-day waste audit at a fixed price", "Offer the audit to five factories and food businesses"],
+            skills: ["Waste auditing and measurement", "Process improvement", "Selling to operations management"],
+            inc: "Audit fees, implementation projects, and monthly waste measurement support.",
+            risks: ["Clients expect results before sharing data", "A long sales cycle in factories"],
+            val: "Within two weeks: five audit offers. Two meetings mean there is a market for exactly this product.",
+            ik: { love: "Measurement, order and real savings", good: "Waste reduction proven in numbers", world: "Factories losing money on hidden waste", paid: "Waste audits and savings projects" },
+            s2: { verdict: "strong", dem: ["Waste costs rise with raw material prices", "Most small factories have no operational excellence function", "Management buys measurable, fast savings"],
+              gaps: ["A case study in numbers", "A defined, priced audit product", "Access to operations decision makers"],
+              routes: ["Mid-size food and manufacturing plants", "Logistics centers and warehouses", "Monthly support after a first audit"],
+              search: "Waste reduction consulting manufacturing",
+              weeks: ["Pack the case study in numbers", "Define the waste audit and price", "Offers to five factories", "First paid pilot audit"],
+              miles: ["A live case study", "A defined audit product", "First paying client"],
+              mets: ["Audits per month", "Average savings per client", "Project revenue"],
+              pits: ["Promising savings before measuring", "Pricing a full-day audit too low"],
+              goal: "Three audit clients and one implementation project." }
+          }
         })
       ];
+
+      /* ================= QA 1.1 engine upgrades =================
+         1) The bio really steers the result: bio-derived interests and
+            bio topics (research, waste/ops, aviation, sailing) outweigh
+            generic chip picks when the bio adds relevant evidence.
+         2) Domain-specific catalog: research and waste-reduction
+            directions exist and are ranked by topic, not generic cards.
+         3) Smart negation guards: a negated mention ("didn't write a
+            guide") is never positive evidence, and a stated refusal
+            ("don't want to teach") overrides a positive chip pick.
+         4) Licensing path: a missing license is step one of the build
+            plan (see LIC_MAP + steps/weeks helpers), never a rejection. */
+      var TOPIC_MAP = {
+        skipper: ["sea", "sailing"], freedive: ["sea"], uwphoto: ["photo"],
+        product: ["tech"], cs: ["people"], data: ["data"], content: ["content"],
+        coach: ["teach"], ux: ["design"], pilot: ["aviation"],
+        researcher: ["research"], opex: ["ops"],
+        charter: ["sea", "sailing"], chef: ["food"], contentbiz: ["content"],
+        retreats: ["sea", "wellness"], onlineshop: ["design"], consult: ["consulting"],
+        trips: ["travel", "teach"], trainingbiz: ["sport", "teach"],
+        researchstudio: ["research"], wasteconsult: ["ops"]
+      };
+      var BIO_TOPICS = [
+        { v: "research", he: "מחקר וראיונות", en: "Research and interviews",
+          strong: ["מחקר משתמשים", "מחקר וראיונות", "ראיונות עומק", "מחקר שוק", "user research", "depth interviews", "market research", "field research", "ethnography"],
+          any: ["מחקר", "ראיונות", "ראיון", "מראיין", "תובנות", "research", "interview", "interviews", "interviewing", "insights"] },
+        { v: "ops", he: "צמצום פחת ושיפור תפעול", en: "Waste reduction and operations improvement",
+          strong: ["צמצום פחת", "הפחתת פחת", "הורדתי פחת", "הורדת פחת", "waste reduction", "reduced waste", "cut waste", "cutting waste", "lean manufacturing", "process improvement", "שיפור תהליכים"],
+          any: ["פחת", "בזבוז", "ייעול", "תפעול", "לוגיסטיקה", "מפעל", "מחסן", "waste", "lean", "operations", "logistics", "factory", "warehouse", "scrap", "efficiency"] },
+        { v: "aviation", he: "תעופה וטיסה", en: "Aviation and flying",
+          strong: ["רישיון טיס", "קורס טייס", "בית ספר לטיסה", "flight school", "pilot license", "commercial pilot"],
+          any: ["תעופה", "טייס", "טיסה", "מטוסים", "aviation", "pilot", "flying", "airline"] },
+        { v: "sailing", he: "שיט וסקיפר", en: "Sailing and skipper",
+          strong: ["רישיון משיט", "קורס סקיפר", "skipper license", "skipper course", "yacht charter"],
+          any: ["שיט", "יאכטה", "יאכטות", "מפרש", "סקיפר", "sailing", "yacht", "yachts", "skipper", "sailboat"] }
+      ];
+      /* Word-boundary keyword match. Plain substring matching is wrong
+         for short Hebrew keywords: "ים" hides inside "ערבים", "חברים"
+         and "ממשקים", which used to pull sea directions into unrelated
+         profiles. A hit must be a real word (optionally with a Hebrew
+         prefix or plural suffix), or a multi-word phrase, or a long
+         keyword substring. */
+      function kwHit(hay, kw) {
+        kw = String(kw || "").toLowerCase();
+        if (!kw) return false;
+        if (kw.indexOf(" ") !== -1) return hay.indexOf(kw) !== -1;
+        if (kw.length >= 6 && hay.indexOf(kw) !== -1) return true;
+        var esc = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        var isHe = /[\u0590-\u05FF]/.test(kw);
+        var suf = isHe ? "(?:ים|ות|ה)?" : "(?:s|es|ing|ed)?";
+        var re = new RegExp("(^|[^a-zA-Z\u0590-\u05FF])" + esc + suf + "(?=[^a-zA-Z\u0590-\u05FF]|$)");
+        if (re.test(hay)) return true;
+        if (isHe) {
+          var re2 = new RegExp("(^|[^a-zA-Z\u0590-\u05FF])[הבלמושכ]" + esc + suf + "(?=[^a-zA-Z\u0590-\u05FF]|$)");
+          if (re2.test(hay)) return true;
+        }
+        return false;
+      }
+      function detectBioTopics(cleanText) {
+        var hay = String(cleanText || "").toLowerCase();
+        var out = [];
+        BIO_TOPICS.forEach(function (tp) {
+          var strongHit = tp.strong.some(function (p) { return kwHit(hay, p); });
+          var anyHits = 0;
+          tp.any.forEach(function (p) { if (kwHit(hay, p)) anyHits++; });
+          if (strongHit || anyHits >= 2) out.push(tp.v);
+        });
+        return out;
+      }
+      /* Negation domains: stems that, when negated, stop being evidence.
+         Volition negations ("don't want to teach") also block the domain
+         entirely, overriding positive chip selections. */
+      var NEG_DOMAINS = [
+        { energizer: "teach", interest: "teach_i", stems: ["הדרכ", "ללמד", "להדריך", "מדריך", "מורה", "הוראה", "חינוך", "teach", "teaching", "guide", "guiding", "mentor", "mentoring", "coach", "coaching"] },
+        { interest: "write", stems: ["כתבתי", "לכתוב", "כתיבה", "writing", "wrote", "write"] },
+        { interest: "photo", stems: ["צילמתי", "לצלם", "צילום", "photograph", "filmed", "filming"] },
+        { interest: "food", stems: ["בישלתי", "לבשל", "בישול", "cooking", "cooked", "bake", "baking"] },
+        { interest: "sea", stems: ["שטתי", "להפליג", "שיט", "צללתי", "צלילה", "sailing", "sail", "diving", "dove"] },
+        { interest: "research", stems: ["מחקר", "ראיונות", "ראיון", "research", "interview", "interviews"] },
+        { interest: "ops", stems: ["פחת", "תפעול", "waste", "operations"] }
+      ];
+      var NEG_ANY = ["מעולם לא", "אף פעם לא", "לא רוצה", "לא אוהב", "לא אוהבת", "לא מעוניין", "לא מעוניינת", "לא כתבתי", "לא עשיתי", "לא לימדתי", "לא הדרכתי", "לא טסתי", "לא צילמתי", "לא בישלתי", "לא שטתי", "לא", "אין לי", "בלי",
+        "don't want", "do not want", "not interested", "no interest", "never", "don't", "do not", "didn't", "did not", "haven't", "hasn't", "not", "no"];
+      var NEG_VOLITION = ["לא רוצה", "לא אוהב", "לא אוהבת", "לא מעוניין", "לא מעוניינת", "don't want", "do not want", "not interested", "no interest", "never want", "שונא", "שונאת", "hate"];
+      function findNegation(clause, patterns) {
+        var best = -1, bestPat = "";
+        patterns.forEach(function (p) {
+          var re = new RegExp("(^|[\\s\"'״׳(])" + p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[\\s\"'״׳).,!?]|$)", "i");
+          var m = re.exec(clause);
+          if (m) {
+            var idx = m.index + m[1].length;
+            if (best === -1 || idx < best) { best = idx; bestPat = p; }
+          }
+        });
+        return best === -1 ? null : { idx: best, pat: bestPat };
+      }
+      function analyzeBioText(raw) {
+        var text = String(raw || "");
+        var clauses = text.split(/[.!?;:\n\r]+|,\s+|\s+אבל\s+|\s+אך\s+|\s+but\s+/i);
+        var cleanParts = [], blockedEnergizers = [], blockedInterests = [], negated = [];
+        clauses.forEach(function (clauseRaw) {
+          var clause = clauseRaw.toLowerCase();
+          if (!clause.trim()) return;
+          var neg = findNegation(clause, NEG_ANY);
+          if (!neg) { cleanParts.push(clauseRaw); return; }
+          /* Everything from the negation onward in this clause is NOT
+             evidence. Only the part before the negation stays positive. */
+          cleanParts.push(clauseRaw.slice(0, neg.idx));
+          var negPart = clause.slice(neg.idx);
+          var isVolition = NEG_VOLITION.some(function (p) { return negPart.indexOf(p) === 0 || clause.slice(neg.idx, neg.idx + p.length + 4).indexOf(p) !== -1; });
+          NEG_DOMAINS.forEach(function (dom) {
+            var hit = dom.stems.some(function (s) { return negPart.indexOf(s.toLowerCase()) !== -1; });
+            if (hit) {
+              var io = INTERESTS.filter(function (x) { return x.v === dom.interest; })[0];
+              if (io && negated.indexOf(io.v) === -1) negated.push(io.v);
+              if (isVolition) {
+                if (dom.energizer && blockedEnergizers.indexOf(dom.energizer) === -1) blockedEnergizers.push(dom.energizer);
+                if (dom.interest && blockedInterests.indexOf(dom.interest) === -1) blockedInterests.push(dom.interest);
+              }
+            }
+          });
+        });
+        return { cleanText: cleanParts.join(" "), blockedEnergizers: blockedEnergizers, blockedInterests: blockedInterests, negated: negated };
+      }
+      function buildSignals(inp) {
+        var analysis = analyzeBioText(inp.bio || "");
+        var hay = ((inp.ig || "") + " " + analysis.cleanText).toLowerCase();
+        var textHits = [];
+        INTERESTS.forEach(function (it) {
+          var hit = it.kw.some(function (kw) { return kwHit(hay, kw); });
+          if (hit) textHits.push(it);
+        });
+        var interests = (inp.qInterests || []).slice();
+        textHits.forEach(function (it) { if (interests.indexOf(it.v) === -1) interests.push(it.v); });
+        /* A stated refusal overrides a positive pick, in both lists. */
+        interests = interests.filter(function (v) { return analysis.blockedInterests.indexOf(v) === -1; });
+        var energy = (inp.energy || []).filter(function (v) { return analysis.blockedEnergizers.indexOf(v) === -1; });
+        var nowFamilies = familiesOfText(inp.nowRole || "");
+        (inp.fieldPicks || []).forEach(function (fv) {
+          var fo = FIELD_OPTS.filter(function (x) { return x.v === fv; })[0];
+          if (fo) fo.families.forEach(function (f) { if (nowFamilies.indexOf(f) === -1) nowFamilies.push(f); });
+        });
+        return {
+          energy: energy, style: inp.style || "", interests: interests,
+          qInterests: (inp.qInterests || []).slice(), bio: inp.bio || "",
+          textHits: textHits.filter(function (it) { return analysis.blockedInterests.indexOf(it.v) === -1; }),
+          hay: hay, topics: detectBioTopics(analysis.cleanText),
+          blockedEnergizers: analysis.blockedEnergizers, blockedInterests: analysis.blockedInterests,
+          negated: analysis.negated,
+          nowRole: inp.nowRole || "", nowStatus: inp.nowStatus || "",
+          fieldPicks: (inp.fieldPicks || []).slice(), nowFamilies: nowFamilies
+        };
+      }
+      /* License as step one: per direction and language, the exact first
+         build step and first stage-two week when a license is missing. */
+      var LIC_MAP = {
+        pilot: {
+          he: { step: "להירשם לקורס טייס פרטי (PPL) — צעד הרישוי הראשון, לפני הכול", week: "הרשמה ל־PPL ובדיקת כשירות רפואית — צעד הרישוי הראשון" },
+          en: { step: "Enroll in a private pilot course (PPL) — the licensing first step, before everything", week: "Enroll in a PPL and pass the medical check — the licensing first step" }
+        },
+        charter: {
+          he: { step: "להתחיל מסלול רישיון משיט (או לחתום עם סקיפר מוסמך כשותף) — צעד הרישוי הראשון", week: "פתיחת מסלול רישיון משיט או הסכם עם סקיפר מוסמך — צעד הרישוי הראשון" },
+          en: { step: "Start the skipper license track (or sign a certified skipper partner) — the licensing first step", week: "Open the skipper license track or sign a certified skipper partner — the licensing first step" }
+        },
+        trips: {
+          he: { step: "לבדוק אילו מסלולים דורשים רישיון מורה דרך ולהתחיל באלה שלא דורשים — צעד הרישוי הראשון", week: "מיפוי דרישות רישוי לפי מסלול ובחירת מסלולי פתיחה בלי רישיון — צעד ראשון" },
+          en: { step: "Check which routes require a tour guide license and start with those that do not — the licensing first step", week: "Map license requirements per route and pick no-license opening routes — step one" }
+        }
+      };
+      function licEntry(entry) {
+        var m = LIC_MAP[entry.item.id];
+        return m ? (m[lang] || m.en) : null;
+      }
+      function stepsWithLicense(entry) {
+        var c = locOf(entry), steps = c.steps.slice();
+        var le = licEntry(entry);
+        if (le) {
+          var first = (steps[0] || "");
+          if (!/רישיון|הסמכ|משיט|PPL|license|certif/i.test(first)) steps.unshift(le.step);
+        }
+        return steps;
+      }
+      function weeksWithLicense(entry, s2) {
+        var weeks = s2.weeks.slice();
+        var le = licEntry(entry);
+        if (le) {
+          var first = (weeks[0] || "");
+          if (!/רישיון|הסמכ|משיט|PPL|license|certif|רישוי/i.test(first)) {
+            weeks = [le.week].concat(weeks.slice(0, 3));
+          }
+        }
+        return weeks;
+      }
+
+      /* ============ Guard rules, mirrored from the full product's
+         engine/guard.js so this page enforces the same rules in code:
+         - the same daily work in another industry is refused
+         - tired answers are refused (life coach, generic business
+           consultant, content creator, influencer, project manager...)
+         - a direction almost identical to today's title is refused
+         - rejected ideas never come back in the second round
+         - the profession and the business are never the same idea twice
+         A candidate that breaks a rule is skipped for the next one. */
+      var FAMILIES = {
+        sales: /\b(sales|selling|seller|account (executive|manager)|business development|bdr|sdr)\b|מכירות|מוכר|איש מכירות|פיתוח עסקי/i,
+        marketing: /\b(marketing|marketer|growth|ppc|seo|copywriter)\b|שיווק|קופירייט/i,
+        software: /\b(software|developer|programmer|full ?stack|front ?end|back ?end|devops|web engineer)\b|מתכנת|מפתח תוכנה|מפתחת תוכנה/i,
+        teaching: /\b(teacher|lecturer|tutor|school principal)\b|מורה|מרצה|מחנך|מחנכת/i,
+        finance: /\b(accountant|bookkeeper|bookkeeping|controller|cfo|auditor|financial analyst)\b|רואה חשבון|רואת חשבון|הנהלת חשבונות|מנהלת חשבונות|כלכלן|כלכלנית/i,
+        law: /\b(lawyer|attorney|paralegal|legal counsel)\b|עורך דין|עורכת דין|משפטן|משפטנית/i,
+        hr: /\b(recruiter|human resources|talent acquisition)\b|גיוס|משאבי אנוש/i,
+        nursing: /\b(nurse|nursing)\b|אחות|סיעוד/i,
+        service: /\b(customer (service|support)|call cent(er|re))\b|שירות לקוחות|מוקד/i,
+        design: /\b(graphic designer|ui designer|ux designer|product designer)\b|מעצב גרפי|מעצבת גרפי|מעצב מוצר|מעצבת מוצר/i,
+        projects: /\b(project manager|program manager|pmo)\b|מנהל פרויקט|מנהלת פרויקט/i,
+        waiting: /\b(waiter|waitress|bartender|barista)\b|מלצר|מלצרית|ברמן|ברמנית/i,
+        driving: /\b(driver|courier)\b|נהג|שליח/i
+      };
+      var FAMILY_MAP = { cs: ["sales", "service"], content: ["marketing"] };
+      var TIRED_RE = /\b(life coach|business consultant|content creator|influencer|podcaster|blogger|motivational speaker|project manager|digital nomad|dropship\w*|personal brand\w*)\b|מאמן אישי|מאמנת אישי|מאמנת לחיים|קואצ'ר|יועץ עסקי|יועצת עסקי|יוצר תוכן|יוצרת תוכן|משפיען|משפיענית|פודקאסטר|בלוגר|בלוגרית|מנהל פרויקט|מנהלת פרויקט|דרופשיפינג|מיתוג אישי/i;
+      function familiesOfText(s) {
+        return Object.keys(FAMILIES).filter(function (k) { return FAMILIES[k].test(String(s || "")); });
+      }
+      var STOP_WORDS = {};
+      "a an the of for and to in with on at by own של עם על את לפי או גם".split(" ").forEach(function (w) { STOP_WORDS[w] = 1; });
+      function wordsOf(s) {
+        var out = {};
+        String(s || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).forEach(function (w) {
+          var v = w.length > 4 ? w.replace(/^[הובלמכש]/, "") : w;
+          if (v.length > 2 && !STOP_WORDS[v]) out[v] = 1;
+        });
+        return Object.keys(out);
+      }
+      function overlapTitles(a, b) {
+        var A = wordsOf(a), B = wordsOf(b);
+        if (!A.length || !B.length) return 0;
+        var setB = {}; B.forEach(function (w) { setB[w] = 1; });
+        var n = 0; A.forEach(function (w) { if (setB[w]) n++; });
+        return n / Math.min(A.length, B.length);
+      }
+      function checkCandidate(entry, ctx, other) {
+        var breaks = [];
+        var c = entry.item[lang];
+        var titles = entry.item.he.n + " " + entry.item.en.n;
+        if (!c || !c.n || !c.tag || !c.steps || !c.steps.length) breaks.push("missing");
+        if (TIRED_RE.test(titles)) breaks.push("tired");
+        if (ctx.isProf) {
+          var fams = familiesOfText(titles).concat(FAMILY_MAP[entry.item.id] || []);
+          fams.forEach(function (f) { if ((ctx.nowFamilies || []).indexOf(f) !== -1) breaks.push("same-family:" + f); });
+          if (ctx.nowRole && overlapTitles(ctx.nowRole, titles) >= 0.5) breaks.push("same-title");
+        }
+        (ctx.previous || []).forEach(function (p) { if (overlapTitles(p, titles) >= 0.6) breaks.push("repeat"); });
+        if (other && overlapTitles(titles, other.item.he.n + " " + other.item.en.n) >= 0.6) breaks.push("same-world");
+        return breaks;
+      }
+      function pickDirection(scoredPool, ctx, other) {
+        for (var i = 0; i < scoredPool.length; i++) {
+          if (!checkCandidate(scoredPool[i], ctx, other).length) return scoredPool[i];
+        }
+        return scoredPool[0];
+      }
 
       /* ================= State ================= */
       var state = {
@@ -1848,9 +2864,17 @@
         result: null,        // { prof: scoredEntry, biz: scoredEntry, confidence }
         shownProf: [],       // ids already shown, for alternatives
         shownBiz: [],
+        rejectedTitles: [],  // titles the visitor turned down: never offered again
+        stage2Prefs: {},     // stage two opening answers, per direction kind
+        stage2Ready: {},
         deepOpen: false,
         published: false,
-        stage2For: null
+        stage2For: null,
+        fbProfile: null,     // { name, picture } when Facebook login filled the form
+        cardOptIn: false,    // personal share card: explicit opt-in switch, off by default
+        cardConfirmed: false, // visitor saw the card preview and confirmed it
+        cardFile: null,      // confirmed personal card as a File, for mobile Web Share
+        serviceCardFile: null // service-only card as a File, for mobile Web Share
       };
 
       function $(id) { return document.getElementById(id); }
@@ -1912,6 +2936,8 @@
         return vals;
       }
       function refreshChipLabels() {
+        buildChips("q-nowstatus", NOW_OPTS, function (it) { return it[lang]; });
+        buildChips("q-field", FIELD_OPTS, function (it) { return it[lang]; });
         buildChips("q-energy", ENERGY, function (it) { return it[lang]; });
         buildChips("q-style", STYLES, function (it) { return it[lang]; });
         buildChips("q-interests", INTERESTS, function (it) { return it[lang]; });
@@ -1939,7 +2965,17 @@
         });
         $("free-features").innerHTML = t.freeFeatures.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
         $("deep-features").innerHTML = t.deepFeatures.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
-        $("share-caption").value = lang === "he" ? PROMO_HE : PROMO_EN;
+        if ($("ready-list") && t.readyList) $("ready-list").innerHTML = t.readyList.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+        if ($("missing-list") && t.missingList) $("missing-list").innerHTML = t.missingList.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
+        var cmpSlot = $("compare-slot");
+        if (cmpSlot && t.compareRows) {
+          var ch = "<table class=\"cmp-table\"><thead><tr>" + t.compareHead.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>";
+          ch += t.compareRows.map(function (r) { return "<tr><td class=\"feat\">" + esc(r[0]) + "</td><td class=\"us\">" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("");
+          ch += "</tbody></table>";
+          cmpSlot.innerHTML = ch;
+        }
+        updateFbShareLink();
+        var swA = $("card-switch"); if (swA) swA.setAttribute("aria-label", t.cardOptInTitle);
         refreshChipLabels();
         updateSkipNote();
         if (state.result) renderResults(true);
@@ -2004,40 +3040,85 @@
 
       /* ================= Engine ================= */
       function collectSignals(requireMaterial) {
-        var energy = groupValues("q-energy");
-        var style = groupValues("q-style")[0] || "";
-        var interests = groupValues("q-interests").slice();
         var bio = $("f-bio").value.trim();
-        var hay = (state.ig + " " + bio).toLowerCase();
-        var textHits = [];
-        INTERESTS.forEach(function (it) {
-          var hit = it.kw.some(function (kw) { return hay.indexOf(kw.toLowerCase()) !== -1; });
-          if (hit) {
-            textHits.push(it);
-            if (interests.indexOf(it.v) === -1) interests.push(it.v);
-          }
+        var sig = buildSignals({
+          energy: groupValues("q-energy"),
+          style: groupValues("q-style")[0] || "",
+          qInterests: groupValues("q-interests").slice(),
+          bio: bio, ig: state.ig,
+          nowRole: $("f-nowrole").value.trim(),
+          nowStatus: groupValues("q-nowstatus")[0] || "",
+          fieldPicks: groupValues("q-field").slice()
         });
-        if (requireMaterial && interests.length < 2 && bio.length < 20 && !state.hasShot) return null;
-        return { energy: energy, style: style, interests: interests, bio: bio, textHits: textHits, hay: hay };
+        if (requireMaterial && sig.interests.length < 2 && bio.length < 20 && !state.hasShot) return null;
+        return sig;
       }
       function scorePool(pool, sig, excludeIds) {
+        var textHitVals = (sig.textHits || []).map(function (x) { return x.v; });
+        var qInterests = sig.qInterests || sig.interests || [];
+        var topics = sig.topics || [];
+        var blockedE = sig.blockedEnergizers || [];
+        var blockedI = sig.blockedInterests || [];
         var scored = pool.map(function (item) {
           var c = item[lang];
-          var score = 0, ev = [];
+          var score = 0, ev = [], evP = [], evQ = [];
           item.interests.forEach(function (iv) {
-            if (sig.interests.indexOf(iv) !== -1) {
+            if (blockedI.indexOf(iv) !== -1) return;
+            var io = INTERESTS.filter(function (x) { return x.v === iv; })[0];
+            var label = io ? io[lang] : iv;
+            if (textHitVals.indexOf(iv) !== -1) {
+              /* Bio evidence outweighs a chip pick (QA 1.1 fix 1): when the
+                 bio adds this interest, it counts more than tapping it. */
+              score += 8;
+              if (ev.indexOf(label) === -1) ev.push(label);
+              if (evP.indexOf(label) === -1) evP.push(label);
+              if (qInterests.indexOf(iv) !== -1 && evQ.indexOf(label) === -1) evQ.push(label);
+            } else if (qInterests.indexOf(iv) !== -1) {
               score += 5;
-              var io = INTERESTS.filter(function (x) { return x.v === iv; })[0];
-              if (io) ev.push(io[lang]);
+              if (ev.indexOf(label) === -1) ev.push(label);
+              if (evQ.indexOf(label) === -1) evQ.push(label);
             }
           });
-          item.energizers.forEach(function (e) { if (sig.energy.indexOf(e) !== -1) score += 3; });
-          item.kw.forEach(function (kw) {
-            if (sig.hay.indexOf(kw.toLowerCase()) !== -1) { score += 2; if (ev.length < 8 && ev.indexOf(kw) === -1) ev.push(kw); }
+          item.energizers.forEach(function (e) {
+            if (blockedE.indexOf(e) !== -1) return;
+            if (sig.energy.indexOf(e) !== -1) {
+              score += 3;
+              var eo = ENERGY.filter(function (x) { return x.v === e; })[0];
+              var elabel = eo ? eo[lang] : e;
+              if (evQ.indexOf(elabel) === -1) evQ.push(elabel);
+            }
           });
+          item.kw.forEach(function (kw) {
+            if (kwHit(sig.hay, kw)) {
+              score += 3;
+              if (ev.length < 8 && ev.indexOf(kw) === -1) ev.push(kw);
+              if (evP.indexOf(kw) === -1) evP.push(kw);
+            }
+          });
+          /* Bio topic bonus: a detected bio topic (research, waste/ops,
+             aviation, sailing) is the strongest single signal, so a bio
+             that adds a real domain moves the direction, not just the
+             score. This is what makes domain catalog entries win. */
+          var itemTopics = TOPIC_MAP[item.id] || item.topics || [];
+          itemTopics.forEach(function (tp) {
+            if (topics.indexOf(tp) !== -1) {
+              score += 14;
+              var tpo = BIO_TOPICS.filter(function (x) { return x.v === tp; })[0];
+              var tlabel = tpo ? tpo[lang] : tp;
+              if (evP.indexOf(tlabel) === -1) evP.push(tlabel);
+              if (ev.indexOf(tlabel) === -1) ev.push(tlabel);
+            }
+          });
+          /* A stated refusal blocks the domain outright, even against
+             positive picks elsewhere (QA 1.1 fix 3). */
+          var teachBlocked = blockedE.indexOf("teach") !== -1 || blockedI.indexOf("teach_i") !== -1;
+          var blocked = item.energizers.some(function (e) { return blockedE.indexOf(e) !== -1; }) ||
+                        (teachBlocked && itemTopics.indexOf("teach") !== -1) ||
+                        (item.interests.length && blockedI.indexOf(item.interests[0]) !== -1);
+          if (blocked) score -= 40;
           if (sig.style === "solo" && item.energizers.indexOf("business") !== -1) score += 2;
           if (sig.style === "field" && item.energizers.indexOf("nature") !== -1) score += 2;
-          return { item: item, c: c, score: score, ev: ev };
+          return { item: item, c: c, score: score, ev: ev, evP: evP.slice(0, 8), evQ: evQ.slice(0, 8) };
         });
         scored = scored.filter(function (s) { return excludeIds.indexOf(s.item.id) === -1; });
         scored.sort(function (a, b) { return b.score - a.score; });
@@ -2046,7 +3127,13 @@
       function runAnalysis(sig, isAlt) {
         var profPool = scorePool(PROFESSIONS, sig, isAlt ? state.shownProf : []);
         var bizPool = scorePool(BUSINESSES, sig, isAlt ? state.shownBiz : []);
-        var prof = profPool[0], biz = bizPool[0];
+        /* Guard rules pick the first candidate that breaks none of them;
+           the top score only wins if it is also legal. */
+        var ctx = { nowFamilies: sig.nowFamilies || [], nowRole: sig.nowRole || "", previous: state.rejectedTitles || [], isProf: true };
+        var prof = pickDirection(profPool, ctx, null);
+        ctx.isProf = false;
+        var biz = pickDirection(bizPool, ctx, prof);
+        state.lastBreaks = { prof: checkCandidate(prof, { nowFamilies: ctx.nowFamilies, nowRole: ctx.nowRole, previous: ctx.previous, isProf: true }, null), biz: checkCandidate(biz, ctx, prof) };
         var topScore = Math.max(prof.score, biz.score, 1);
         function pct(s) { return Math.max(55, Math.min(97, Math.round(52 + (s.score / topScore) * 45))); }
         prof.pct = pct(prof); biz.pct = pct(biz);
@@ -2055,7 +3142,9 @@
         var material = sig.interests.length * 2 + (sig.bio.length > 60 ? 3 : sig.bio.length > 20 ? 2 : 0) + (state.hasShot ? 1 : 0) + sig.energy.length + (sig.style ? 1 : 0);
         var confidence = Math.max(45, Math.min(96, 38 + material * 4));
         state.result = { prof: prof, biz: biz, sig: sig, confidence: confidence };
+        state.cardConfirmed = false; state.cardFile = null;
         state.stage2For = null;
+        state.stage2Ready = {};
         $("stage2-panel").hidden = true;
         renderResults(false);
       }
@@ -2070,7 +3159,8 @@
       $("skip-btn").addEventListener("click", function () { doAnalyze(false); });
 
       /* ================= Rendering ================= */
-      function ikigaiOf(entry) { return entry.c.ik; }
+      function locOf(entry) { return (entry.item && entry.item[lang]) || entry.c; }
+      function ikigaiOf(entry) { return locOf(entry).ik; }
       function renderSignals(r) {
         var t = T(), sig = r.sig;
         var html = '<div class="signals-box"><h3>' + esc(t.signalsTitle) + "</h3>";
@@ -2085,12 +3175,40 @@
           html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigFromText) + '</span><div class="tags">' +
             sig.textHits.map(function (io) { return '<span class="tag good">' + esc(io[lang]) + "</span>"; }).join("") + "</div></div>";
         }
+        if (sig.topics && sig.topics.length) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigTopics) + '</span><div class="tags">' +
+            sig.topics.map(function (v) {
+              var tp = BIO_TOPICS.filter(function (x) { return x.v === v; })[0];
+              return tp ? '<span class="tag good">' + esc(tp[lang]) + "</span>" : "";
+            }).join("") + "</div></div>";
+        }
+        if (sig.negated && sig.negated.length) {
+          html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigNegated) + '</span><div class="tags">' +
+            sig.negated.map(function (v) {
+              var io = INTERESTS.filter(function (x) { return x.v === v; })[0];
+              return io ? '<span class="tag">' + esc(io[lang]) + "</span>" : "";
+            }).join("") + "</div></div>";
+        }
         if (sig.energy.length) {
           html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigEnergy) + '</span><div class="tags">' +
             sig.energy.map(function (v) {
               var eo = ENERGY.filter(function (x) { return x.v === v; })[0];
               return eo ? '<span class="tag">' + esc(eo[lang]) + "</span>" : "";
             }).join("") + "</div></div>";
+        }
+        if (sig.nowStatus || (sig.fieldPicks && sig.fieldPicks.length)) {
+          var nowBits = [];
+          var no = NOW_OPTS.filter(function (x) { return x.v === sig.nowStatus; })[0];
+          if (no) nowBits.push(no[lang]);
+          (sig.fieldPicks || []).forEach(function (v) {
+            var fo = FIELD_OPTS.filter(function (x) { return x.v === v; })[0];
+            if (fo) nowBits.push(fo[lang]);
+          });
+          if (sig.nowRole) nowBits.push(sig.nowRole);
+          if (nowBits.length) {
+            html += '<div class="sig-group"><span class="sg-label">' + esc(t.sigNow) + '</span><div class="tags">' +
+              nowBits.map(function (b) { return '<span class="tag">' + esc(b) + "</span>"; }).join("") + "</div></div>";
+          }
         }
         var styleObj = STYLES.filter(function (x) { return x.v === sig.style; })[0];
         if (styleObj) {
@@ -2101,13 +3219,35 @@
         return html;
       }
       function dirCard(entry, kindLabel, kindKey) {
-        var t = T(), c = entry.c;
+        var t = T(), c = locOf(entry);
         var html = '<article class="dir-card">';
         html += '<div class="dir-head"><div><div class="dir-kicker">' + esc(kindLabel) + "</div>";
         html += "<h3>" + esc(c.n) + "</h3>";
         html += '<p class="tagline">' + esc(c.tag) + "</p></div>";
         html += '<div class="match"><div class="pct">' + entry.pct + '%</div><div class="mlabel">' + esc(t.matchLabel) + "</div></div></div>";
         html += '<div class="matchbar"><i style="width:' + entry.pct + '%"></i></div>';
+
+        /* Transparent evidence trace — always visible, free and deep alike:
+           which profile signals and which question signals led here, plus
+           market demand. This is the core of the evidence-based engine. */
+        html += '<div class="trace-box"><h4>' + esc(t.traceTitle) + "</h4>";
+        html += '<div class="trace-row"><span class="tr-label">' + esc(t.traceProfile) + "</span>";
+        if (entry.evP && entry.evP.length) {
+          html += '<div class="tags">' + entry.evP.map(function (h) { return '<span class="tag prof">' + esc(h) + "</span>"; }).join("") + "</div>";
+        } else {
+          html += "<p>" + esc(t.traceNoneProfile) + "</p>";
+        }
+        html += "</div>";
+        html += '<div class="trace-row"><span class="tr-label">' + esc(t.traceQuestions) + "</span>";
+        if (entry.evQ && entry.evQ.length) {
+          html += '<div class="tags">' + entry.evQ.map(function (h) { return '<span class="tag">' + esc(h) + "</span>"; }).join("") + "</div>";
+        } else {
+          html += "<p>" + esc(t.traceNoneQuestions) + "</p>";
+        }
+        html += "</div>";
+        html += '<div class="trace-row"><span class="tr-label">' + esc(t.traceMarket) + "</span><p>" + esc(c.mkt) + "</p>";
+        if (c.s2 && c.s2.dem && c.s2.dem[0]) html += '<p style="margin-top:4px"><b>' + esc(t.traceDemandFirst) + "</b> " + esc(c.s2.dem[0]) + "</p>";
+        html += "</div></div>";
 
         if (state.deepOpen) {
           html += "<h4>" + esc(t.whyFit) + "</h4>";
@@ -2122,7 +3262,7 @@
           html += "<p><b>" + esc(t.marketLabel) + "</b> " + esc(c.mkt) + "</p>";
           html += "<p><b>" + esc(t.dayInLife) + "</b> " + esc(c.day) + "</p>";
           if (c.lic) html += '<div class="license-note"><b>' + esc(t.licenseLabel) + "</b> " + esc(c.lic) + "</div>";
-          html += "<h4>" + esc(t.firstSteps) + "</h4><ol>" + c.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
+          html += "<h4>" + esc(t.firstSteps) + "</h4><ol>" + stepsWithLicense(entry).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>";
           html += "<h4>" + esc(t.skillsToBuild) + '</h4><div class="tags">' + c.skills.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</div>";
           html += "<h4>" + esc(t.incomePath) + "</h4><p>" + esc(c.inc) + "</p>";
           html += "<h4>" + esc(t.risks) + "</h4><ul>" + c.risks.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
@@ -2159,6 +3299,17 @@
         $("ikigai-slot").innerHTML = state.deepOpen ? renderIkigai(r) : "";
         $("share-locked").hidden = state.deepOpen;
         $("share-open").hidden = !state.deepOpen;
+        if (!state.deepOpen) { var fbBox2 = $("share-fallback"); if (fbBox2) fbBox2.hidden = true; }
+        prepareServiceCardFile();
+        if (state.cardOptIn) {
+          if (!state.cardConfirmed) {
+            var cb2 = $("card-confirm-btn");
+            if (cb2) { cb2.textContent = t.cardConfirmBtn; cb2.disabled = false; }
+            var cn2 = $("card-confirmed-note"); if (cn2) cn2.hidden = true;
+          }
+          refreshPersonalCard();
+        }
+        renderShareStats();
         updatePublishPanel();
         document.querySelectorAll("[data-choose]").forEach(function (btn) {
           btn.addEventListener("click", function () { renderStage2(btn.getAttribute("data-choose")); });
@@ -2171,13 +3322,57 @@
       function renderStage2(kind, keepScroll) {
         var t = T(), r = state.result; if (!r) return;
         var entry = kind === "prof" ? r.prof : r.biz;
-        var s2 = entry.c.s2;
+        var s2 = locOf(entry).s2;
         state.stage2For = kind;
         $("stage2-panel").hidden = false;
-        $("stage2-sub").textContent = t.stage2Sub(entry.c.n);
+        $("stage2-sub").textContent = t.stage2Sub(locOf(entry).n);
+        if (!state.stage2Ready[kind]) {
+          /* Stage two opens with three questions, like the full product:
+             hours a week, budget, and area. Nothing is checked live in
+             this static page, and the form says so. */
+          var prefs = state.stage2Prefs[kind] || (state.stage2Prefs[kind] = {});
+          function chipRow(key, list) {
+            return '<div class="chips" style="margin-bottom:16px">' + list.map(function (o) {
+              return '<button type="button" class="chip-btn" data-s2="' + key + '" data-val="' + o.v + '" aria-pressed="' + (prefs[key] === o.v ? "true" : "false") + '">' + esc(o[lang]) + "</button>";
+            }).join("") + "</div>";
+          }
+          var ah = "";
+          ah += '<span class="flabel" style="display:block;font-weight:800;margin-bottom:8px">' + esc(t.s2Hours) + "</span>" + chipRow("hours", S2_HOURS);
+          ah += '<span class="flabel" style="display:block;font-weight:800;margin-bottom:8px">' + esc(t.s2Budget) + "</span>" + chipRow("budget", S2_BUDGET);
+          ah += '<span class="flabel" style="display:block;font-weight:800;margin-bottom:8px">' + esc(t.s2Area) + "</span>";
+          if (lang === "he") ah += chipRow("area", S2_AREAS);
+          ah += '<div class="field"><label for="s2-areatext">' + esc(t.s2AreaText) + '</label><input type="text" id="s2-areatext" value="' + esc(prefs.areaText || "") + '" /></div>';
+          ah += '<p class="hint" style="color:var(--ink-faint);font-size:0.9rem">' + esc(t.s2AskNote) + "</p>";
+          ah += '<div class="btn-row"><button type="button" class="btn primary" id="s2-run">' + esc(t.s2Run) + "</button></div>";
+          $("stage2-body").innerHTML = ah;
+          $("stage2-body").querySelectorAll("[data-s2]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              prefs[b.getAttribute("data-s2")] = b.getAttribute("data-val");
+              if (b.getAttribute("data-s2") === "area") prefs.areaText = "";
+              renderStage2(kind, true);
+            });
+          });
+          var at = $("s2-areatext");
+          if (at) at.addEventListener("input", function () { prefs.areaText = at.value; if (at.value.trim()) prefs.area = ""; });
+          $("s2-run").addEventListener("click", function () {
+            var at2 = $("s2-areatext"); if (at2) prefs.areaText = at2.value;
+            state.stage2Ready[kind] = true;
+            renderStage2(kind, false);
+          });
+          if (!keepScroll) $("stage2-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
         var search = s2.search;
         var liUrl = "https://www.linkedin.com/jobs/search/?keywords=" + encodeURIComponent(search.replace(/\|/g, " "));
         var html = "";
+        var prefs2 = state.stage2Prefs[kind] || {};
+        var prefBits = [];
+        [["hours", S2_HOURS], ["budget", S2_BUDGET], ["area", S2_AREAS]].forEach(function (pr) {
+          var o = pr[1].filter(function (x) { return x.v === prefs2[pr[0]]; })[0];
+          if (o) prefBits.push(o[lang]);
+        });
+        if (prefs2.areaText) prefBits.push(prefs2.areaText);
+        if (prefBits.length) html += '<p style="margin:0 0 14px;color:var(--ink-soft)">' + esc(t.s2PrefsLine(prefBits.join(" · "))) + "</p>";
         html += "<h4 style='margin:0 0 8px;font-size:1.05rem;font-weight:800'>" + esc(t.feasibilityTitle) + "</h4>";
         html += '<span class="verdict">' + esc(t.verdicts[s2.verdict] || s2.verdict) + "</span>";
         html += "<h4 style='margin:18px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.demandSignals) + "</h4><ul>" +
@@ -2190,7 +3385,7 @@
         html += '<div class="searchline"><code>' + esc(search) + '</code><button type="button" data-copysearch="' + esc(search) + '">' + esc(t.copySearch) + '</button><a href="' + liUrl + '" target="_blank" rel="noopener">' + esc(t.openSearch) + "</a></div>";
         html += '<p style="color:var(--ink-faint);font-size:0.88rem;margin-top:6px">' + esc(t.jobsNote) + "</p>";
         html += "<h4 style='margin:20px 0 8px;font-size:1.02rem;font-weight:800'>" + esc(t.buildPlanTitle) + "</h4>";
-        html += '<ul class="week-list">' + s2.weeks.map(function (w, i) {
+        html += '<ul class="week-list">' + weeksWithLicense(entry, s2).map(function (w, i) {
           return '<li><span class="wk">' + esc(t.week(i + 1)) + "</span><span>" + esc(w) + "</span></li>";
         }).join("") + "</ul>";
         html += "<p><b>" + esc(t.goal90) + "</b> " + esc(s2.goal) + "</p>";
@@ -2211,15 +3406,246 @@
         if (!keepScroll) $("stage2-panel").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      /* ================= Share gate ================= */
-      $("copy-caption-btn").addEventListener("click", function () {
-        copyText($("share-caption").value, T().captionCopied);
-      });
-      $("confirm-share-btn").addEventListener("click", function () {
+      /* ================= One-button share: real share from the visitor's
+         own account, and the deep version opens at once =================
+         Default payload: only the approved service text plus the live site
+         link. It never contains the visitor's name, email, profile text,
+         answers, or screenshot. The two directions join the share only
+         through the personal card, and only when the visitor switches the
+         opt-in on, sees the card preview, and confirms it personally.
+         Paths: on mobile, the Web Share API opens the device share sheet
+         (Facebook, Instagram and more), carrying the card image file when
+         the browser supports files. On desktop, the official FB.ui Share
+         Dialog runs when the SDK and an App ID exist, and otherwise the
+         official sharer.php window opens. The deep version unlocks
+         immediately in every path, and every step is counted locally. */
+      function siteShareUrl() { return SITE_URL; }
+      function promoText() { return lang === "he" ? PROMO_HE : PROMO_EN; }
+      function sharerUrl() {
+        return "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL) + "&quote=" + encodeURIComponent(promoText());
+      }
+      function updateFbShareLink() {
+        var fb = $("share-fb-link"); if (!fb) return;
+        fb.href = sharerUrl();
+      }
+      function showShareFallback() {
+        updateFbShareLink();
+        var fbBox = $("share-fallback");
+        if (fbBox) fbBox.hidden = false;
+      }
+      function unlockDeep() {
+        if (state.deepOpen) return;
         state.deepOpen = true;
         renderResults(true);
         toast(T().unlockedBanner);
-        $("directions-slot").scrollIntoView({ behavior: "smooth", block: "start" });
+        var slot = $("directions-slot");
+        if (slot) slot.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ---------- Designed share card, drawn in the browser (canvas) ----------
+         Same design in both modes: service branding, the English headline,
+         and the live site address. Personal mode adds the two direction
+         titles, and it is built only after the opt-in switch is on. */
+      function drawShareCard(personal) {
+        var t = T();
+        var cv = document.createElement("canvas");
+        cv.width = 1200; cv.height = 630;
+        var g = cv.getContext("2d");
+        var rtl = lang === "he";
+        g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1200, 630);
+        g.strokeStyle = "#161a2e"; g.lineWidth = 6; g.strokeRect(10, 10, 1180, 610);
+        g.fillStyle = "#ffd21f"; g.fillRect(34, 34, 1132, 116);
+        g.strokeStyle = "#161a2e"; g.lineWidth = 4; g.strokeRect(34, 34, 1132, 116);
+        g.fillStyle = "#161a2e"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "900 62px Heebo, Arial, sans-serif";
+        g.fillText(lang === "he" ? "קריירה מהפרופיל" : "Career from Profile", 600, 94);
+        g.textAlign = rtl ? "right" : "left";
+        var x = rtl ? 1140 : 60;
+        g.fillStyle = "#161a2e"; g.font = "900 72px Heebo, Arial, sans-serif";
+        g.fillText("What's your next", x, 225);
+        g.fillStyle = "#2f3fc4";
+        g.fillText("career move?", x, 305);
+        g.font = "700 40px Heebo, Arial, sans-serif";
+        function fitLine(text, weight, size) {
+          var s = size;
+          g.font = weight + " " + s + "px Heebo, Arial, sans-serif";
+          while (s > 22 && g.measureText(text).width > 1060) {
+            s -= 2;
+            g.font = weight + " " + s + "px Heebo, Arial, sans-serif";
+          }
+          g.fillText(text, x, arguments[3]);
+        }
+        if (personal && state.result) {
+          g.fillStyle = "#161a2e";
+          g.fillText(state.name ? t.cardForWhom(state.name) : t.cardMyDirs, x, 395);
+          g.fillStyle = "#2f3fc4";
+          fitLine(t.cardProfLabel + ": " + locOf(state.result.prof).n, "800", 44, 460);
+          g.fillStyle = "#c2410c";
+          fitLine(t.cardBizLabel + ": " + locOf(state.result.biz).n, "800", 44, 520);
+        } else {
+          g.fillStyle = "#4b5470";
+          g.fillText(t.cardServiceLine, x, 420);
+        }
+        g.textAlign = rtl ? "right" : "left";
+        g.fillStyle = "#2f3fc4"; g.font = "700 32px Heebo, Arial, sans-serif";
+        g.fillText("pelegndv-hue.github.io/career-profile", x, 578);
+        return cv;
+      }
+      function canvasToFile(cv, name, done) {
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) { done(null); return; }
+            var f = null;
+            try { f = new File([blob], name, { type: "image/png" }); } catch (e) { f = null; }
+            done(f);
+          }, "image/png");
+        } else { done(null); }
+      }
+      function prepareServiceCardFile() {
+        canvasToFile(drawShareCard(false), "career-from-profile.png", function (f) { state.serviceCardFile = f; });
+      }
+      function refreshPersonalCard() {
+        if (!state.cardOptIn || !state.result) return;
+        var cv = drawShareCard(true);
+        var img = $("card-preview-img");
+        try { img.src = cv.toDataURL("image/png"); } catch (e) { /* preview is best effort */ }
+        img.alt = T().cardPreviewAlt;
+        canvasToFile(cv, "my-career-card.png", function (f) { state.cardFile = f; });
+      }
+      function setCardOptIn(on) {
+        state.cardOptIn = on;
+        state.cardConfirmed = false;
+        state.cardFile = null;
+        var sw = $("card-switch");
+        sw.setAttribute("aria-checked", on ? "true" : "false");
+        $("card-preview").hidden = !on;
+        $("card-confirmed-note").hidden = true;
+        var cb = $("card-confirm-btn");
+        cb.textContent = T().cardConfirmBtn;
+        cb.disabled = false;
+        if (on) refreshPersonalCard();
+      }
+      $("card-switch").addEventListener("click", function () { setCardOptIn(!state.cardOptIn); });
+      $("card-confirm-btn").addEventListener("click", function () {
+        state.cardConfirmed = true;
+        refreshPersonalCard();
+        var cb = $("card-confirm-btn");
+        cb.textContent = T().cardConfirmedBtn;
+        cb.disabled = true;
+        var note = $("card-confirmed-note");
+        note.textContent = T().cardConfirmedNote;
+        note.hidden = false;
+      });
+
+      /* ---------- Share stats on the feedback screen ---------- */
+      function renderShareStats() {
+        var slot = $("share-stats-slot");
+        if (!slot) return;
+        var t = T();
+        var arr = readShareLog();
+        var counts = { attempt: 0, dialog_open: 0, fb_callback: 0, mobile_return: 0 };
+        arr.forEach(function (e) { if (typeof counts[e.type] === "number") counts[e.type]++; });
+        var last = arr.length ? arr[arr.length - 1].ts : 0;
+        var lastTxt = "";
+        if (last) {
+          try {
+            lastTxt = new Intl.DateTimeFormat(lang === "he" ? "he-IL" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(last));
+          } catch (e) { lastTxt = new Date(last).toLocaleString(); }
+        }
+        var html = '<div class="share-stats"><h3>' + esc(t.shareStatsTitle) + "</h3>";
+        html += "<p>" + esc(t.shareStatsNote) + "</p>";
+        html += arr.length
+          ? "<p><b>" + esc(t.shareStatsLine(counts.attempt, counts.dialog_open, counts.fb_callback, counts.mobile_return, lastTxt)) + "</b></p>"
+          : "<p>" + esc(t.shareStatsEmpty) + "</p>";
+        html += "</div>";
+        slot.innerHTML = html;
+      }
+
+      /* ---------- The one share button ---------- */
+      function isMobileShare() {
+        try {
+          var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+          return !!navigator.share && (coarse || "ontouchstart" in window);
+        } catch (e) { return !!navigator.share; }
+      }
+      $("share-unlock-btn").addEventListener("click", function () {
+        if (state.cardOptIn && !state.cardConfirmed) {
+          var pv = $("card-preview");
+          if (pv) pv.scrollIntoView({ behavior: "smooth", block: "center" });
+          toast(T().cardConfirmFirst);
+          return;
+        }
+        logShareEvent("attempt");
+        var usePersonal = state.cardOptIn && state.cardConfirmed;
+        unlockDeep();
+        if (isMobileShare()) {
+          var file = usePersonal ? state.cardFile : state.serviceCardFile;
+          var data = { title: document.title, text: promoText(), url: SITE_URL };
+          var withFiles = null;
+          if (file && navigator.canShare) {
+            var fd = { title: data.title, text: data.text, url: data.url, files: [file] };
+            try { if (navigator.canShare(fd)) withFiles = fd; } catch (e) { withFiles = null; }
+          }
+          var payload = withFiles || data;
+          if (!withFiles && navigator.canShare) {
+            try { if (!navigator.canShare(payload)) { payload = { title: data.title, text: data.text }; } } catch (e) { /* keep payload */ }
+          }
+          try {
+            var p = navigator.share(payload);
+            if (p && p.then) {
+              p.then(function () { logShareEvent("mobile_return"); }, function (err) {
+                if (err && err.name === "AbortError") { logShareEvent("mobile_return"); }
+                else { showShareFallback(); }
+              });
+            }
+          } catch (e) { showShareFallback(); }
+          return;
+        }
+        if (fbSdkReady && window.FB && FACEBOOK_APP_ID) {
+          logShareEvent("dialog_open");
+          try {
+            FB.ui({ method: "share", href: SITE_URL, quote: promoText() }, function () { logShareEvent("fb_callback"); });
+          } catch (e) {
+            var w2 = window.open(sharerUrl(), "_blank", "width=640,height=560,noopener");
+            if (!w2) showShareFallback();
+          }
+          return;
+        }
+        var w = window.open(sharerUrl(), "_blank", "width=640,height=560,noopener");
+        if (w) { logShareEvent("dialog_open"); } else { showShareFallback(); }
+      });
+      $("copy-link-btn").addEventListener("click", function () {
+        var url = siteShareUrl();
+        copyText(url || promoText(), T().linkCopied);
+      });
+
+      /* ================= Facebook login (fills name + picture only) =================
+         Runs only when an App ID is configured and the SDK loaded. Any
+         other case, a decline, a closed dialog, a missing Facebook, is a
+         silent no-op: manual entry stays exactly as it was, and the
+         visitor never sees an error. */
+      $("fb-login-btn").addEventListener("click", function () {
+        if (!fbSdkReady || !window.FB || !FACEBOOK_APP_ID) {
+          var zone = $("fb-login-zone"); if (zone) zone.hidden = true;
+          return;
+        }
+        try {
+          FB.login(function (resp) {
+            if (!resp || resp.status !== "connected") return;
+            FB.api("/me", { fields: "name,picture.type(large)" }, function (me) {
+              if (!me || !me.name) return;
+              state.fbProfile = { name: me.name, picture: (me.picture && me.picture.data && me.picture.data.url) || "" };
+              $("f-name").value = me.name;
+              if (state.fbProfile.picture) {
+                $("fb-avatar").src = state.fbProfile.picture;
+                $("fb-avatar").alt = T().fbAvatarAlt;
+              }
+              $("fb-profile-name").textContent = T().fbConnected(me.name);
+              $("fb-profile-row").classList.add("show");
+              updateSkipNote();
+            });
+          }, { scope: "public_profile" });
+        } catch (e) { /* silent fallback to manual entry */ }
       });
 
       /* ================= Not satisfied -> alternatives ================= */
@@ -2228,6 +3654,12 @@
         var picks = groupValues("q-refine");
         if (!picks.length) { $("refine-note").textContent = t.refineNeed; return; }
         if (!state.result) return;
+        /* Rejected ideas are recorded by title and never come back,
+           exactly like the server engine's previous-titles rule. */
+        [state.result.prof, state.result.biz].forEach(function (e) {
+          var tt = e.item.he.n + " " + e.item.en.n;
+          if (state.rejectedTitles.indexOf(tt) === -1) state.rejectedTitles.push(tt);
+        });
         var sig = state.result.sig;
         /* Adjust: "more creative" boosts create energizers, "more money"
            boosts business-flavored candidates, "too far" prefers candidates
@@ -2271,26 +3703,51 @@
         var slot = $("published-slot");
         if (state.published && state.result) {
           slot.innerHTML = '<h3 style="margin:0 0 6px;font-size:1.05rem">' + esc(t.publishedTitle) + '</h3><ul class="published-list"><li><span class="pname">' +
-            esc(state.name) + '</span><div class="pdirs">' + esc(state.result.prof.c.n) + " · " + esc(state.result.biz.c.n) + "</div></li></ul>";
+            esc(state.name) + '</span><div class="pdirs">' + esc(locOf(state.result.prof).n) + " · " + esc(locOf(state.result.biz).n) + "</div></li></ul>";
         } else { slot.innerHTML = ""; }
       }
       $("publish-btn").addEventListener("click", function () {
         state.published = !state.published;
         updatePublishPanel();
       });
+      /* Delete: wipes everything typed or picked on this page, now.
+         Nothing was ever stored or sent, so nothing remains anywhere. */
+      $("wipe-btn").addEventListener("click", function () {
+        ["f-name", "f-email", "f-ig", "f-invite", "f-bio", "f-nowrole", "fb-improve"].forEach(function (id) { var el = $(id); if (el) el.value = ""; });
+        var shot = $("f-shot"); if (shot) shot.value = "";
+        $("shot-img").src = ""; $("shot-preview").classList.remove("show");
+        state = { name: "", email: "", ig: "", invite: "", hasShot: false, result: null, shownProf: [], shownBiz: [], rejectedTitles: [], stage2Prefs: {}, stage2Ready: {}, deepOpen: false, published: false, stage2For: null, fbProfile: null, cardOptIn: false, cardConfirmed: false, cardFile: null, serviceCardFile: null };
+        clearShareLog();
+        renderShareStats();
+        var swW = $("card-switch"); if (swW) swW.setAttribute("aria-checked", "false");
+        var pvW = $("card-preview"); if (pvW) pvW.hidden = true;
+        var prW = $("fb-profile-row"); if (prW) prW.classList.remove("show");
+        var avW = $("fb-avatar"); if (avW) avW.src = "";
+        refreshChipLabels();
+        $("results").hidden = true;
+        $("stage2-panel").hidden = true;
+        $("wizard-panel").hidden = true;
+        updatePublishPanel();
+        toast(T().wipeDone);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
       $("restart-btn").addEventListener("click", function () {
         state.result = null; state.resultAlt = false;
         state.deepOpen = false; state.published = false; state.stage2For = null;
+        setCardOptIn(false);
         state.shownProf = []; state.shownBiz = [];
+        state.rejectedTitles = []; state.stage2Prefs = {}; state.stage2Ready = {};
         $("results").hidden = true;
         $("stage2-panel").hidden = true;
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       /* ================= Init ================= */
-      ["q-energy", "q-style", "q-interests", "q-refine", "fb-worked", "fb-liked"].forEach(wireChipGroup);
+      ["q-nowstatus", "q-field", "q-energy", "q-style", "q-interests", "q-refine", "fb-worked", "fb-liked"].forEach(wireChipGroup);
       lang = detectLang();
       applyLang();
+      loadFacebookSdk();
+      renderShareStats();
     </script>
   </body>
 </html>
